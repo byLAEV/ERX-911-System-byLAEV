@@ -404,20 +404,20 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 **Activities**
 - [x] 0.12.1 Consolidate deliverables — current WP-0.1 through WP-0.11 acceptance/approval evidence gathered; conditional limitations preserved.
 - [x] 0.12.2 Verify repository — current recursive main tree non-truncated; 208 entries at the verification snapshot.
-- [ ] 0.12.3 Verify sources — confirm all five original PDF objects, source register, provenance and unresolved referenced sources against current main.
+- [x] 0.12.3 Verify sources — five accepted baseline PDFs present; supplemental ERX-CONSENSUS-001 text/PDF separately catalogued as proposal-for-review; ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED.
 - [x] 0.12.4 Verify master index/catalogue — 112 catalogue records, 112 unique IDs, 109 unique active paths; all 109 active paths present in current non-truncated tree; zero duplicate IDs/active paths. Three historical rows are explicitly non-path references.
-- [ ] 0.12.5 Verify requirements — audit current 85 source candidates/110 individual records, 79 open gaps, eight open decisions and all linked evidence/owners.
-- [ ] 0.12.6 Verify decisions — reconcile ADR-001–ADR-008, decision register, scope limitations and receiving work packages.
-- [ ] 0.12.7 Verify risks and dependencies — revalidate authoritative row counts, status, owners, impact/likelihood, mitigations and closure criteria; do not infer closure from conditional acceptance.
-- [ ] 0.12.8 Verify responsibilities — distinguish approved role model from actual named institutional appointments and independent reviewer designation.
-- [ ] 0.12.9 Verify version control — procedure v0.1.0 approved; reconcile change-log/register/index and keep PR #39 explicitly OPEN/unmerged; verify live branch/access/backup controls or retain as limitations.
-- [ ] 0.12.10 Record pending comments — identify unresolved review comments, objections, exceptions and disposition owners.
-- [ ] 0.12.11 Issue compliance report — preliminary v0.2.0 only; final report requires all evidence and gates.
+- [x] 0.12.5 Verify requirements — 85 unique candidates, 110 unique child records, zero orphan parents; all candidates remain review-pending and unassigned; gaps remain open/routed.
+- [x] 0.12.6 Verify decisions — eight ADR entries are ADOPTED_SCOPE_LIMITED; deferred production/institutional limits remain explicit.
+- [x] 0.12.7 Verify risks and dependencies — 88 risks all OPEN / likelihood NOT_ASSESSED; 79 gap-risk records have role-only unappointed execution owners; nine residual-risk records have incomplete assessment fields; 152 dependencies include 146 LAEV-approved semantic dispositions with receiving gates pending.
+- [x] 0.12.8 Verify responsibilities — role model/RACI and appointment register checked; LAEV project authority recorded; institutional and independent-review appointments remain unassigned.
+- [x] 0.12.9 Verify version control — procedure v0.1.0 approved; change log through ERX-CHG-2026-020; catalogue/tree structural check PASS; PR #39 remains OPEN/unmerged; branch/access/backup limitations retained.
+- [x] 0.12.10 Record pending comments — only open PR is #39; no review comments recorded; PR remains unmerged and excluded from accepted history.
+- [x] 0.12.11 Issue compliance report — v0.3.0 final audit determination issued: Phase 0 NOT READY FOR CLOSURE.
 - [ ] 0.12.12 Obtain LAEV approval — no final closure approval yet.
 - [ ] 0.12.13 Formally record closure — not authorized until prerequisites and deferrals meet the approved criteria.
 - [ ] 0.12.14 Authorize the start of the next phase — separate decision; not granted.
 
-**Deliverables:** `docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md` v0.2.0 PRELIMINARY; `docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md` v0.1.0 TEMPLATE — NOT APPROVED; WP-0.11 approval/acceptance record; synchronized change log and catalogue updates.
+**Deliverables:** `docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md` v0.3.0 FINAL AUDIT DETERMINATION — NOT READY FOR CLOSURE; `docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md` v0.1.0 TEMPLATE — NOT APPROVED; WP-0.11 approval/acceptance record; synchronized change log and catalogue updates.
 **Acceptance:** NOT SATISFIED. WP-0.12 remains IN_PROGRESS. Conditional documentary acceptance of WP-0.9/WP-0.10/WP-0.11 does not satisfy institutional, risk-acceptance, independent-review or operational gates. Full verification and express LAEV closure decision remain outstanding. Phase 0 remains OPEN; Phase 1 NOT AUTHORIZED.
 **Dependencies:** WP-0.1 through WP-0.11.
 

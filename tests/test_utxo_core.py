@@ -64,6 +64,7 @@ class UTXOTests(unittest.TestCase):
         self.assertIsNone(self.e.call_utxos("call-1")[2]["spent_by"])
         self.assertEqual(6, len(self.e.call_events("call-1")))
         self.assertEqual(3, three["phase"])
+        self.assertEqual("COMPLETED", __import__("json").loads(self.e.ots_status("call-1")[1]["manifest_json"])["state"])
 
     def test_ots01_is_not_queued_until_transfer_acceptance(self):
         self.incoming()

@@ -4,7 +4,7 @@
 - **Project:** ERX-911-System-byLAEV
 - **Identifier:** ERX-WP-PHASE-0-001
 - **Phase:** 0 — Project Governance and Preparation
-- **Version:** 1.5.7
+- **Version:** 1.5.8
 - **Status:** APPROVED — WORK-PACKAGE SCOPE AUTHORIZATION, 2026-11-24
 - **Design and Approval Authority:** LAEV
 
@@ -265,24 +265,34 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 
 ### WP-0.8 — Architecture Decision Register (ADR)
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_PROGRESS — initiated 2026-11-29 on `wp-0.8-architecture-decisions`; initial eight ADR drafts and decision register created. All decisions remain PENDING / NOT APPROVED. See `docs/decisions/ERX-WP-0.8-INITIATION-AND-WORKPLAN-001.md`.
+**Execution status:** IN_PROGRESS — initial architecture baseline corrected on 2026-11-29 to match UTXO-911-001 v1.0 and LAEV's clarified operational flow. Eight ADRs are at v0.3.0; all remain PENDING / NOT APPROVED. See `docs/decisions/ERX-WP-0.8-INITIATION-AND-WORKPLAN-001.md`.
+
+**Controlling requirement baseline**
+- Each incoming call has exactly three call UTXO stages and three corresponding OTS commitments.
+- UTXO-01: unique incoming call request and authorized regional transfer; consumed once on successful authenticated acceptance by the authorized destination.
+- UTXO-02: authorized operator answers, identifies themselves, completes the initial prescribed protocol and begins receiving the caller's declaration.
+- UTXO-03: operator ends the conversation; closure state commits to the ordered call log containing declaration, dialogue, agent responses/actions and final event.
+- OTS-01/02/03 anchor the three phase manifests asynchronously. OTS is not on the emergency critical path.
+- Operator ONLINE/OFFLINE and its separate availability UTXO lifecycle are not a fourth call UTXO.
 
 **Activities**
-- [ ] 0.8.1 ADR purpose and format.
-- [ ] 0.8.2 Identify decisions.
-- [ ] 0.8.3 Record context.
-- [ ] 0.8.4 Describe the problem being solved.
-- [ ] 0.8.5 Record alternatives considered.
-- [ ] 0.8.6 Record adopted or pending decision.
-- [ ] 0.8.7 Document rationale.
-- [ ] 0.8.8 Document consequences.
-- [ ] 0.8.9 Identify approved decisions.
-- [ ] 0.8.10 Identify pending decisions.
-- [ ] 0.8.11 Maintain history and supersessions.
+- [x] 0.8.1 ADR purpose and format documented.
+- [x] 0.8.2 Eight decisions mapped one-to-one to WP-0.7 candidates.
+- [x] 0.8.3 Context recorded in all eight ADR drafts.
+- [x] 0.8.4 Decision problems recorded.
+- [x] 0.8.5 Alternatives recorded.
+- [ ] 0.8.6 Formal decisions adopted or explicitly left pending by LAEV.
+- [x] 0.8.7 Rationale documented.
+- [x] 0.8.8 Consequences and dependencies documented.
+- [x] 0.8.9 Approved decisions distinguished from pending decisions.
+- [x] 0.8.10 Pending decisions identified.
+- [x] 0.8.11 History and superseded versions retained in ADR histories.
 
-**Deliverable:** `docs/decisions/` and `registers/decision-register.csv`.  
-**Acceptance:** each material decision contains context, alternatives, decision, rationale, consequences, sources, owner, and status; superseded decisions remain accessible.  
-**Dependencies:** WP-0.3, WP-0.6, and WP-0.7.
+**Deliverables:** eight ADRs in `docs/decisions/`, `registers/decision-register.csv`, and the controlling clarification `ERX-WP-0.8-CLARIFICATION-001-UTXO-OTS-BOUNDARY.md`.
+
+**Acceptance:** all eight ADRs map to the eight decision candidates; register versions/statuses match; the three-call-UTXO/three-OTS model and separate availability lifecycle are consistent; no pending decision is represented as approved. WP-0.8 cannot close until LAEV resolves the pending decisions and all required review evidence is recorded.
+
+**Dependencies:** WP-0.3, WP-0.6, WP-0.7.
 
 ### WP-0.9 — Risk and Dependency Register
 **Approval status:** APPROVED — LAEV, 2026-11-24

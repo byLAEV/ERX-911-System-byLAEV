@@ -15,6 +15,11 @@ class UTXOTests(unittest.TestCase):
   with self.assertRaises(TransitionError): self.e.receive_call(event_id="receive-1",call_id="call-1",endpoint_id="fake",destination_id="center-A",endpoint_authorized=True,destination_authorized=True)
  def test_unauthorized_endpoint_rejected(self):
   with self.assertRaises(TransitionError): self.e.receive_call(event_id="x",call_id="c",endpoint_id="fake",destination_id="x",endpoint_authorized=False,destination_authorized=True)
+ def test_cannot_spend_another_calls_output_by_spoofing_reference(self):
+  a=self.start()
+  self.e.receive_call(event_id="receive-2",call_id="call-2",endpoint_id="911-main",destination_id="center-A",endpoint_authorized=True,destination_authorized=True)
+  forged={"txid":a["utxo"]["txid"],"vout":0,"call_id":"call-2","phase":1}
+  with self.assertRaises(TransitionError): self.e.advance_call(event_id="cross-call",call_id="call-2",previous=forged,next_phase=2,actor_id="op",actor_authorized=True)
  def test_double_spend_rejected(self):
   a=self.start(); self.e.advance_call(event_id="p1",call_id="call-1",previous=a["utxo"],next_phase=2,actor_id="op",actor_authorized=True)
   with self.assertRaises(TransitionError): self.e.advance_call(event_id="p2",call_id="call-1",previous=a["utxo"],next_phase=2,actor_id="op",actor_authorized=True)

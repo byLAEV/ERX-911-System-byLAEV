@@ -322,7 +322,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.9.3 Initial architectural risk inventory seeded; completeness review remains open.
 - [x] 0.9.4 Initial technical risk inventory seeded; completeness review remains open.
 - [x] 0.9.5 Initial institutional risk inventory seeded; completeness review remains open.
-- [ ] 0.9.6 LAEV severity/priority review pending; proposed rating framework v0.1.0 published for decision. All 79 gap-risk ratings remain UNASSESSED.
+- [ ] 0.9.6 LAEV severity/priority review pending; proposed rating framework v0.1.0 published for decision. All 79 gap-risk ratings remain UNASSESSED. Existing-control and residual-exposure fields added to the register.
 - [x] 0.9.7 Mitigation proposals and objective closure evidence drafted for all 79 gap-risk records; effectiveness is not verified.
 - [x] 0.9.8 Documentary source/requirement references recorded; semantic dependency review remains open.
 - [x] 0.9.9 Extracted and structurally validated 152 source-declared dependency tokens across 79 gaps; three directed cycles and 61 cross-phase candidates identified. Semantic direction, criticality and failure-propagation review remain open.

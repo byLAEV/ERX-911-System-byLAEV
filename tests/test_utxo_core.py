@@ -1,42 +1,280 @@
-import threading, unittest
+import os
+import tempfile
+import threading
+import unittest
+
 from erx_utxo import ERXUTXOEngine, TransitionError
+
+
 class UTXOTests(unittest.TestCase):
- def setUp(self): self.e=ERXUTXOEngine()
- def tearDown(self): self.e.close()
- def start(self): return self.e.receive_call(event_id="receive-1",call_id="call-1",endpoint_id="911-main",destination_id="center-A",endpoint_authorized=True,destination_authorized=True)
- def test_three_phase_lifecycle_and_three_ots(self):
-  a=self.start(); b=self.e.advance_call(event_id="protocol-1",call_id="call-1",previous=a["utxo"],next_phase=2,actor_id="operator-7",actor_authorized=True)
-  self.e.append_call_event(call_id="call-1",event_id="dialogue-1",event_type="CALLER_DECLARATION",payload={"record_ref":"private-1"})
-  self.e.advance_call(event_id="close-1",call_id="call-1",previous=b["utxo"],next_phase=3,actor_id="operator-7",actor_authorized=True)
-  self.assertEqual([1,2,3],[x["phase"] for x in self.e.call_utxos("call-1")]); self.assertEqual([1,2,3],[x["phase"] for x in self.e.ots_status("call-1")]); self.assertEqual(4,len(self.e.call_events("call-1")))
- def test_idempotent_retry(self): self.assertEqual(self.start(),self.start()); self.assertEqual(1,len(self.e.call_utxos("call-1")))
- def test_event_id_payload_collision_rejected(self):
-  self.start()
-  with self.assertRaises(TransitionError): self.e.receive_call(event_id="receive-1",call_id="call-1",endpoint_id="fake",destination_id="center-A",endpoint_authorized=True,destination_authorized=True)
- def test_unauthorized_endpoint_rejected(self):
-  with self.assertRaises(TransitionError): self.e.receive_call(event_id="x",call_id="c",endpoint_id="fake",destination_id="x",endpoint_authorized=False,destination_authorized=True)
- def test_cannot_spend_another_calls_output_by_spoofing_reference(self):
-  a=self.start()
-  self.e.receive_call(event_id="receive-2",call_id="call-2",endpoint_id="911-main",destination_id="center-A",endpoint_authorized=True,destination_authorized=True)
-  forged={"txid":a["utxo"]["txid"],"vout":0,"call_id":"call-2","phase":1}
-  with self.assertRaises(TransitionError): self.e.advance_call(event_id="cross-call",call_id="call-2",previous=forged,next_phase=2,actor_id="op",actor_authorized=True)
- def test_double_spend_rejected(self):
-  a=self.start(); self.e.advance_call(event_id="p1",call_id="call-1",previous=a["utxo"],next_phase=2,actor_id="op",actor_authorized=True)
-  with self.assertRaises(TransitionError): self.e.advance_call(event_id="p2",call_id="call-1",previous=a["utxo"],next_phase=2,actor_id="op",actor_authorized=True)
- def test_concurrent_spend_one_winner(self):
-  a=self.start(); results=[]; barrier=threading.Barrier(2)
-  def go(i):
-   barrier.wait()
-   try: self.e.advance_call(event_id=f"p{i}",call_id="call-1",previous=a["utxo"],next_phase=2,actor_id="op",actor_authorized=True); results.append("ok")
-   except TransitionError: results.append("rejected")
-  ts=[threading.Thread(target=go,args=(i,)) for i in range(2)]
-  [t.start() for t in ts]; [t.join() for t in ts]; self.assertCountEqual(["ok","rejected"],results)
- def test_dialogue_does_not_mint_utxo_or_ots(self):
-  self.start(); self.e.append_call_event(call_id="call-1",event_id="loc-1",event_type="LOCATION_UPDATE",payload={"ref":"location-1"})
-  self.assertEqual(1,len(self.e.call_utxos("call-1"))); self.assertEqual(1,len(self.e.ots_status("call-1")))
- def test_ots_pending_does_not_block(self): self.assertEqual("PENDING",self.start()["ots"]["status"])
- def test_agent_availability_separate_and_single_use(self):
-  x=self.e.set_agent_availability(agent_id="op",online=True,institution_confirmed_ready=False); self.assertEqual("UNAVAILABLE",x["status"])
-  self.e.set_agent_availability(agent_id="op",online=True,institution_confirmed_ready=True); self.e.assign_agent(agent_id="op",assignment_id="assign-1")
-  with self.assertRaises(TransitionError): self.e.assign_agent(agent_id="op",assignment_id="assign-2")
-if __name__=="__main__": unittest.main()
+    def setUp(self):
+        self.e = ERXUTXOEngine()
+
+    def tearDown(self):
+        self.e.close()
+
+    def incoming(self, call_id="call-1", event_id="receive-1"):
+        return self.e.receive_call(
+            event_id=event_id, call_id=call_id, endpoint_id="911-main",
+            destination_id="center-A", endpoint_authorized=True,
+            destination_authorized=True,
+        )
+
+    def accepted(self, call_id="call-1", event_id="accept-1", incoming=None):
+        incoming = incoming or self.incoming(call_id)
+        return self.e.accept_transfer(
+            event_id=event_id, call_id=call_id, previous=incoming["utxo"],
+            destination_acceptance_authorized=True,
+            payload={"route_id": "regional-route-A"},
+        )
+
+    def protocol(self, call_id="call-1", event_id="protocol-1"):
+        return self.e.complete_operator_protocol(
+            event_id=event_id, call_id=call_id, actor_id="operator-7",
+            actor_authorized=True, operator_name="Operator Seven",
+            protocol_id="911-INITIAL-01", greeting_completed=True,
+            intake_started=True,
+        )
+
+    def test_three_utxo_three_ots_complete_call_lifecycle(self):
+        one = self.incoming()
+        accepted = self.accepted(incoming=one)
+        two = self.protocol()
+        self.e.append_call_event(
+            call_id="call-1", event_id="dialogue-1",
+            event_type="CALLER_DECLARATION",
+            payload={"record_ref": "protected-record-1"},
+        )
+        self.e.append_call_event(
+            call_id="call-1", event_id="location-1",
+            event_type="LOCATION_CONFIRMED",
+            payload={"location_ref": "protected-location-1"},
+        )
+        three = self.e.close_call(
+            event_id="close-1", call_id="call-1", previous=two["utxo"],
+            actor_id="operator-7", actor_authorized=True,
+            closure_event="OPERATOR_ENDED_CALL",
+        )
+        self.assertTrue(accepted["consumed"])
+        self.assertEqual([1, 2, 3], [x["phase"] for x in self.e.call_utxos("call-1")])
+        self.assertEqual([1, 2, 3], [x["phase"] for x in self.e.ots_status("call-1")])
+        self.assertEqual(["PENDING"] * 3, [x["status"] for x in self.e.ots_status("call-1")])
+        self.assertTrue(self.e.call_utxos("call-1")[0]["spent_by"])
+        self.assertTrue(self.e.call_utxos("call-1")[1]["spent_by"])
+        self.assertIsNone(self.e.call_utxos("call-1")[2]["spent_by"])
+        self.assertEqual(5, len(self.e.call_events("call-1")))
+        self.assertEqual(3, three["phase"])
+
+    def test_ots01_is_not_queued_until_transfer_acceptance(self):
+        self.incoming()
+        self.assertEqual([], self.e.ots_status("call-1"))
+        self.accepted()
+        self.assertEqual([1], [x["phase"] for x in self.e.ots_status("call-1")])
+
+    def test_transfer_requires_authorized_destination_acceptance(self):
+        one = self.incoming()
+        with self.assertRaises(TransitionError):
+            self.e.accept_transfer(
+                event_id="accept-denied", call_id="call-1",
+                previous=one["utxo"],
+                destination_acceptance_authorized=False,
+            )
+        self.assertIsNone(self.e.call_utxos("call-1")[0]["spent_by"])
+        self.assertEqual([], self.e.ots_status("call-1"))
+
+    def test_operator_protocol_requires_transfer_and_required_steps(self):
+        self.incoming()
+        with self.assertRaises(TransitionError):
+            self.protocol()
+        self.accepted()
+        with self.assertRaises(TransitionError):
+            self.e.complete_operator_protocol(
+                event_id="bad-protocol", call_id="call-1", actor_id="operator-7",
+                actor_authorized=True, operator_name="Operator Seven",
+                protocol_id="911-INITIAL-01", greeting_completed=False,
+                intake_started=True,
+            )
+
+    def test_operator_protocol_requires_real_operator_authorization(self):
+        self.accepted()
+        with self.assertRaises(TransitionError):
+            self.e.complete_operator_protocol(
+                event_id="unauthorized", call_id="call-1", actor_id="fake",
+                actor_authorized=False, operator_name="Fake",
+                protocol_id="911-INITIAL-01", greeting_completed=True,
+                intake_started=True,
+            )
+
+    def test_closure_requires_phase_two_utxo(self):
+        self.accepted()
+        with self.assertRaises(TransitionError):
+            self.e.close_call(
+                event_id="close-too-early", call_id="call-1",
+                previous={"txid": "fake", "vout": 0},
+                actor_id="operator-7", actor_authorized=True,
+                closure_event="OPERATOR_ENDED_CALL",
+            )
+
+    def test_idempotent_receive_and_transfer(self):
+        one = self.incoming()
+        self.assertEqual(one, self.incoming())
+        a = self.accepted(incoming=one)
+        self.assertEqual(a, self.accepted(incoming=one))
+        self.assertEqual(1, len(self.e.ots_status("call-1")))
+
+    def test_event_id_collision_with_different_payload_rejected(self):
+        self.incoming()
+        with self.assertRaises(TransitionError):
+            self.e.receive_call(
+                event_id="receive-1", call_id="call-1", endpoint_id="fake",
+                destination_id="center-A", endpoint_authorized=True,
+                destination_authorized=True,
+            )
+
+    def test_event_id_collision_between_log_events_rejected(self):
+        self.incoming()
+        self.e.append_call_event(
+            call_id="call-1", event_id="loc-1", event_type="LOCATION",
+            payload={"value": "A"},
+        )
+        with self.assertRaises(TransitionError):
+            self.e.append_call_event(
+                call_id="call-1", event_id="loc-1", event_type="LOCATION",
+                payload={"value": "B"},
+            )
+
+    def test_double_spend_of_incoming_utxo_rejected(self):
+        one = self.incoming()
+        self.accepted(incoming=one)
+        with self.assertRaises(TransitionError):
+            self.e.accept_transfer(
+                event_id="accept-again", call_id="call-1",
+                previous=one["utxo"],
+                destination_acceptance_authorized=True,
+            )
+
+    def test_cross_call_outpoint_substitution_rejected(self):
+        one = self.incoming()
+        self.incoming(call_id="call-2", event_id="receive-2")
+        forged = dict(one["utxo"], call_id="call-2", phase=1)
+        with self.assertRaises(TransitionError):
+            self.e.accept_transfer(
+                event_id="cross-call", call_id="call-2", previous=forged,
+                destination_acceptance_authorized=True,
+            )
+
+    def test_wrong_phase_reference_rejected(self):
+        one = self.incoming()
+        self.accepted(incoming=one)
+        two = self.protocol()
+        with self.assertRaises(TransitionError):
+            self.e.close_call(
+                event_id="wrong-phase", call_id="call-1",
+                previous=one["utxo"], actor_id="operator-7",
+                actor_authorized=True, closure_event="END",
+            )
+
+    def test_concurrent_transfer_has_one_winner(self):
+        one = self.incoming()
+        barrier = threading.Barrier(2)
+        outcomes = []
+
+        def attempt(index):
+            barrier.wait()
+            try:
+                self.e.accept_transfer(
+                    event_id=f"accept-{index}", call_id="call-1",
+                    previous=one["utxo"],
+                    destination_acceptance_authorized=True,
+                )
+                outcomes.append("accepted")
+            except TransitionError:
+                outcomes.append("rejected")
+
+        workers = [threading.Thread(target=attempt, args=(i,)) for i in range(2)]
+        for worker in workers:
+            worker.start()
+        for worker in workers:
+            worker.join()
+        self.assertCountEqual(["accepted", "rejected"], outcomes)
+        self.assertEqual(1, len(self.e.ots_status("call-1")))
+
+    def test_dialogue_location_events_do_not_create_extra_utxos_or_ots(self):
+        self.incoming()
+        self.e.append_call_event(
+            call_id="call-1", event_id="location-1",
+            event_type="LOCATION_UPDATE", payload={"ref": "private-location"},
+        )
+        self.assertEqual(1, len(self.e.call_utxos("call-1")))
+        self.assertEqual(0, len(self.e.ots_status("call-1")))
+
+    def test_ots_outage_state_does_not_block_call_progress(self):
+        self.incoming()
+        self.accepted()
+        self.protocol()
+        self.assertEqual("PENDING", self.e.ots_status("call-1")[0]["status"])
+        self.assertEqual(2, len(self.e.call_utxos("call-1")))
+
+    def test_agent_online_requires_institutional_readiness(self):
+        result = self.e.set_agent_availability(
+            agent_id="operator-7", online=True,
+            institution_confirmed_ready=False,
+        )
+        self.assertEqual("OFFLINE", result["status"])
+        self.assertIsNone(result["utxo"])
+
+    def test_agent_availability_utxo_is_separate_and_single_use(self):
+        available = self.e.set_agent_availability(
+            agent_id="operator-7", online=True,
+            institution_confirmed_ready=True,
+        )
+        self.assertEqual("AVAILABLE", available["status"])
+        assigned = self.e.assign_agent(
+            agent_id="operator-7", assignment_id="assign-1",
+        )
+        self.assertEqual("BUSY", assigned["status"])
+        with self.assertRaises(TransitionError):
+            self.e.assign_agent(agent_id="operator-7", assignment_id="assign-2")
+
+    def test_assignment_id_cannot_be_reused_for_another_agent(self):
+        self.e.set_agent_availability(
+            agent_id="operator-A", online=True,
+            institution_confirmed_ready=True,
+        )
+        self.e.set_agent_availability(
+            agent_id="operator-B", online=True,
+            institution_confirmed_ready=True,
+        )
+        self.e.assign_agent(agent_id="operator-A", assignment_id="assignment-1")
+        with self.assertRaises(TransitionError):
+            self.e.assign_agent(agent_id="operator-B", assignment_id="assignment-1")
+
+    def test_persistent_database_reopens_with_spent_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "erx.sqlite")
+            first = ERXUTXOEngine(path)
+            one = first.receive_call(
+                event_id="receive-persist", call_id="persisted",
+                endpoint_id="911-main", destination_id="center-A",
+                endpoint_authorized=True, destination_authorized=True,
+            )
+            first.accept_transfer(
+                event_id="accept-persist", call_id="persisted",
+                previous=one["utxo"], destination_acceptance_authorized=True,
+            )
+            first.close()
+            second = ERXUTXOEngine(path)
+            try:
+                self.assertTrue(second.call_utxos("persisted")[0]["spent_by"])
+                self.assertEqual([1], [x["phase"] for x in second.ots_status("persisted")])
+                with self.assertRaises(TransitionError):
+                    second.accept_transfer(
+                        event_id="replay-after-restart", call_id="persisted",
+                        previous=one["utxo"], destination_acceptance_authorized=True,
+                    )
+            finally:
+                second.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

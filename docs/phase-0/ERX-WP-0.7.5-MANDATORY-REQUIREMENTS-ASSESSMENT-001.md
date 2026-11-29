@@ -106,4 +106,4 @@ End of ERX-WP-0.7.5-MANDATORY-REQUIREMENTS-ASSESSMENT-001 v0.7.0.
 
 ## Unified reconciliation addendum — 2026-11-28
 
-Three candidates omitted from the PR #4 branch were restored and reviewed against their cited source documents: `ERX-REQ-OPS-0006` (ERX-PROT-001 §16.9), `ERX-REQ-AVAIL-0003` (ERX-ROADMAP-001 §3.1), and `ERX-REQ-INV-0005` (UTXO-911-001 §§5–6). The controlling population is 85 source candidates and 110 individual records. All remain NOT_APPROVED; the three restored phase allocations remain pending WP-0.7.10. The deterministic 85/110 gate passed on run #40, commit `eab873eff3ac3e354765fba60aae022a8a2400c1`.
+Three candidates omitted from the PR #4 branch were restored and reviewed against their cited source documents: `ERX-REQ-OPS-0006` (ERX-PROT-001 §16.9), `ERX-REQ-AVAIL-0003` (ERX-ROADMAP-001 §3.1), and `ERX-REQ-INV-0005` (UTXO-911-001 §§5–6). The controlling population is 85 source candidates and 110 individual records. All remain NOT_APPROVED; the three restored phase allocations remain pending WP-0.7.10. The deterministic 85/110 gate passed on run #65, commit `c168eac5fcb33adad4c7fe72020c3bd2a7532148`.

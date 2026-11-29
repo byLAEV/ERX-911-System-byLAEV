@@ -51,7 +51,7 @@ PR #4 contains:
 - the deterministic WP-0.7.5 evidence workflow and validator;
 - the WP-0.7.5 completion and review records.
 
-The three omitted PR #3 records were restored with row-level source-fidelity and independent child-semantic reviews. The unified matrices now contain 85 source-fidelity records and 110 individual semantic records; the deterministic 85/110 gate passed on run #40 (commit `eab873eff3ac3e354765fba60aae022a8a2400c1`). Their review status does not approve them as baseline requirements. Their phase allocations remain pending WP-0.7.10.
+The three omitted PR #3 records were restored with row-level source-fidelity and independent child-semantic reviews. The unified matrices now contain 85 source-fidelity records and 110 individual semantic records; the deterministic 85/110 gate passed on run #65 (commit `c168eac5fcb33adad4c7fe72020c3bd2a7532148`). Their review status does not approve them as baseline requirements. Their phase allocations remain pending WP-0.7.10.
 
 The PR descriptions also state that WP-0.7.9 bidirectional source linkage remains open, 76 detailed specification gaps remain open, eight design decisions remain open for WP-0.8, and overall WP-0.7 acceptance remains outstanding. These boundaries remain in force.
 

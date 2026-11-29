@@ -25,7 +25,7 @@ The map preserves the exact dependency token text and source/target requirement 
 - Cycle tokens previously dispositioned by LAEV: 6 across three pairs.
 - Remaining tokens proposed for semantic disposition: 146.
 
-The 146 remaining tokens comprise 57 cross-phase candidates, 67 same-phase relationships and 16 external/non-gap references. The 61 cross-phase and 75 same-phase totals include the six tokens already covered by the three cycle dispositions.
+The 146 remaining tokens comprise 59 cross-phase candidates, 71 same-phase relationships and 16 external/non-gap references. The 61 cross-phase and 75 same-phase totals include the six tokens already covered by the three cycle dispositions.
 
 ## 3. Semantic disposition
 

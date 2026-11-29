@@ -100,7 +100,7 @@ The Phase 0 exit criteria are **not yet satisfied**. In particular:
 - Risk/dependency completeness and accountable named owners/competent acceptance authorities are not demonstrated by documentary role definitions alone.
 - Institutional appointments, privacy/legal/regulatory authority, 911 service ownership and independent review remain unassigned or unevidenced.
 - Repository access reconciliation, branch protection enforcement and independent backup/restore remain unverified.
-- Current master-index/document-register structural comparison: PASS for the checked snapshot (non-truncated tree, 208 entries; 112 unique catalogue IDs; 109 unique active paths; all active paths present; zero duplicate IDs/paths). This does not establish semantic completeness or external assurance.
+- Current master-index/document-register structural comparison: PASS for the checked snapshot (non-truncated tree, 209 entries; 112 unique catalogue IDs; 110 unique active paths; all active paths present; zero duplicate IDs/paths). This does not establish semantic completeness or external assurance.
 - Open requirements/gaps and architecture decisions must remain explicitly routed; a recorded deferral is not closure without a competent authority, accountable owner, impact, mitigation, review date and fallback.
 - PR #39 remains open and excluded from the accepted main history.
 
@@ -146,7 +146,7 @@ The following Phase 0 documentary inventories and state snapshots were directly 
 5. **Risks:** 88 records are present and all remain OPEN; all 88 likelihood values are NOT_ASSESSED. The 79 gap-risk records have a LAEV-approved rating baseline and pass the existing structural validator's required-field checks. Nine residual-risk records have incomplete assessment/execution-owner fields. The 79 execution-owner values are role-only and explicitly NOT_APPOINTED; no named institutional risk owner or residual-risk accepting authority is evidenced.
 6. **Responsibilities:** the role/appointment register defines the required roles. LAEV's project authority is recorded; institutional operations, privacy/legal, security, software, protocol, risk-treatment and independent-review appointments remain unassigned/not evidenced.
 7. **Version and change control:** procedure v0.1.0 is approved; the log is reconciled through ERX-CHG-2026-020; the document register/master index structural check passed on the current snapshot. PR #39 is the only open PR, remains unmerged, and has no review comments recorded. It is excluded from the accepted main history.
-8. **Repository/index:** current recursive tree is non-truncated (208 entries). The catalogue has 112 records and 112 unique IDs; 109 unique active paths are present, with zero duplicate IDs or active paths. This is structural verification only; branch protection, access roster and independent backup/restore are not proven.
+8. **Repository/index:** current recursive tree is non-truncated (209 entries). The catalogue has 112 records and 112 unique IDs; 110 unique active paths are present, with zero duplicate IDs or active paths. This is structural verification only; branch protection, access roster and independent backup/restore are not proven.
 
 ### 10.2 Conditions preventing Phase 0 closure
 
@@ -191,7 +191,7 @@ This final determination applies that Phase 0-specific criterion. It does not wa
 - Risk register: 88 records; all 88 OPEN; all 88 likelihood values NOT_ASSESSED. The 79 gap risks have a LAEV-approved provisional qualitative rating baseline and recorded mitigations/closure conditions/receiving-phase routes. Nine residual WP-0.8 risks now have explicit required role, impact domain, assessment boundary, receiving phase and review requirement; none is closed.
 - Governance: WP-0.10 governance model, RACI, approval classes and appointment-control register approved. Institutional/functional appointments and independent reviewer remain unassigned.
 - Change control: WP-0.11 procedure v0.1.0 approved; PR #39 remains OPEN/unmerged and excluded from accepted main history.
-- Repository: recursive main tree non-truncated, 208 entries. Document catalogue: 112 records, 112 unique IDs, 109 unique active paths, all active paths present, no duplicate active IDs or paths.
+- Repository: recursive main tree non-truncated, 209 entries. Document catalogue: 113 records, 113 unique IDs, 110 unique active paths, all active paths present, no duplicate active IDs or paths.
 - The repository snapshot does not prove live branch protection, complete access-roster reconciliation, license, backup/restore, independent review or institutional authorization.
 
 ### 11.3 Phase 0 exit-criteria determination

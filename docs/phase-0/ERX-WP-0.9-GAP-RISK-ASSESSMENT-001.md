@@ -1,67 +1,80 @@
-# ERX-WP-0.9-GAP-RISK-ASSESSMENT-001
+# ERX-WP-0.9-RISK-INVENTORY-RECONCILIATION-001
 
 | Field | Value |
 |---|---|
-| Work package | WP-0.9 — Risk and Dependency Register |
 | Version | 0.1.0 |
-| Status | WORKING ASSESSMENT — LAEV REVIEW REQUIRED |
+| Status | WORKING INVENTORY RECONCILIATION |
 | Date | 2026-11-29 |
 | Authority | LAEV |
-| Source baseline | WP-0.7 accepted register v0.8.0 and canonical CSVs |
 
-## 1. Purpose and boundary
+## 1. Population
 
-This derivative assessment translates the 79 OPEN WP-0.7 specification gaps into traceable risk records for WP-0.9. It does not alter, close, approve or replace any WP-0.7 requirement or gap. The canonical source remains `docs/phase-0/ERX-WP-0.7-PENDING-SPECIFICATION-REGISTER-001.md`.
+- Total register: 88 records.
+- WP-0.8 residual records: 9.
+- Individual WP-0.7 gap-risk records: 79.
+- Parent gaps still OPEN: 79.
+- Child requirement links: 110.
+- Source-declared dependency tokens: 152.
+- Direct requirement edges: 136.
+- Non-gap prerequisite/external references: 16.
 
-## 2. Population and reconciliation
+## 2. Gap-risk categories
 
-- 79/79 open parent gaps imported exactly once from the canonical routing table.
-- 110/110 individual requirement records mapped to their parent gap or a source-backed NO_GAP_WITH_EVIDENCE disposition.
-- Six candidate-level no-gap findings remain excluded from the open-gap risk population.
-- Each gap retains its source locator and receiving primary phase.
-- Child records are linked to a parent risk ID; parent risks are not cloned into duplicate child risks.
+| Primary category | Count |
+|---|---:|
+| ARCHITECTURAL | 7 |
+| INSTITUTIONAL | 15 |
+| TECHNICAL | 57 |
+| **Total** | **79** |
 
-## 3. Preliminary assessment
+## 3. Impact-domain tags
 
-Each gap has an individual record containing its canonical gap summary, source locator, receiving phase, impact domain, potential consequence, mitigation proposal, closure evidence, accountable authority, and child-record count.
+| Domain | Count |
+|---|---:|
+| AGENT_IDENTITY_AND_AVAILABILITY | 2 |
+| AUTHORITY_AND_CREDENTIAL_TRUST | 3 |
+| AVAILABILITY_STATE_AND_SINGLE_ASSIGNMENT | 3 |
+| COMPONENT_BOUNDARIES_AND_PRIVILEGE | 2 |
+| CORE_READINESS_AND_COMPONENT_SEPARATION | 2 |
+| CORRECTION_AND_EVIDENCE_INTEGRITY | 1 |
+| CRYPTOGRAPHIC_PROFILE_AND_CANONICALIZATION | 2 |
+| DATA_SCHEMA_AND_INTEROPERABILITY | 1 |
+| HOMOLOGATION_AND_REGULATORY_ACCEPTANCE | 2 |
+| IDENTITY_AND_AUTHENTICATION | 2 |
+| INDEPENDENT_EVIDENCE_VERIFICATION | 5 |
+| INGRESS_AUTHENTICITY_AND_REPLAY | 1 |
+| INTEGRATION_AND_TRUST_BOUNDARY | 2 |
+| INVARIANTS_AND_RECOVERY | 5 |
+| KEY_CUSTODY_AND_VERIFICATION | 3 |
+| LOCATION_EVIDENCE_AND_ROUTING | 1 |
+| OPERATIONAL_CONTINUITY_AND_AUDIT | 6 |
+| PRIVACY_AND_DATA_PROTECTION | 5 |
+| SECURITY_CONTROLS | 1 |
+| SHADOW_PILOT_SAFETY | 2 |
+| SINGLE_SPEND_AND_STATE_INTEGRITY | 13 |
+| STATE_MACHINE_AND_TRANSITIONS | 2 |
+| TERMINAL_LIFECYCLE_SEPARATION | 1 |
+| TEST_COVERAGE_AND_ASSURANCE | 5 |
+| TIMESTAMP_EVIDENCE_LIFECYCLE | 3 |
+| TIME_SOURCE_AND_CHRONOLOGY | 2 |
+| TRANSFER_AUTHORITY_AND_REPLAY | 2 |
 
-The impact domains are descriptive classifications derived from requirement identifiers and source subjects. They are not severity scores. The project sources do not provide incident frequencies, operational exposure data or an approved quantitative risk matrix. Accordingly:
-- Severity: UNASSESSED.
-- Likelihood: NOT_ASSESSED.
-- Priority: UNASSESSED.
-- Accountable design authority: LAEV.
-- Receiving-phase execution owner: TO_BE_DESIGNATED_BY_LAEV.
+## 4. Review findings
 
-No numerical probability, risk score, institutional role or mitigation effectiveness has been invented.
+- The nine initial residual risks include prototype authorization, single-authority storage, OTS live-proof gap, schema/canonicalization, sensitive-data controls, telecom/CAD integration, operator availability, independent audit and the 79-gap dependency population.
+- The 79 gap-risk records are individually traceable to source gap IDs and receiving phases.
+- 136 source dependency tokens map to requirement IDs within the open-gap population; 16 tokens point to non-gap prerequisites or external/documentary references.
+- The dependency map identifies cross-phase candidates, but their direction, criticality and hard-gate meaning have not yet been approved.
+- Severity, likelihood and priority remain unassessed for the 79 gap risks. Existing controls have not been evidenced for those records; proposed mitigations are not counted as controls.
+- Risk categories describe the primary concern inferred from the gap subject. A single gap can have secondary impacts not captured by its primary category.
 
-## 4. Required LAEV review
+## 5. Remaining work
 
-Before WP-0.9 acceptance, LAEV must review and decide:
-1. Severity and priority criteria and their application to each of the 79 records.
-2. Whether each proposed impact and mitigation is complete and proportionate.
-3. Execution-owner appointments and due points at the receiving-phase gates.
-4. Cross-gap and cross-phase dependencies not explicit in the canonical source rows.
-5. Whether any entry should be split, linked or consolidated without losing source traceability.
-
-## 5. Closure rule
-
-A gap-risk record may move to MITIGATED_PENDING_VERIFICATION only when its mitigation has been implemented as a controlled specification/decision or other approved control. It may move to CLOSED only after the linked WP-0.7 gap itself is closed by approved receiving-phase evidence and LAEV accepts that evidence. A WP-0.9 risk assessment alone never closes the underlying specification gap.
-
-## 6. Files
-
-- `registers/risk-dependency-register.csv` — combined baseline and 79 gap-risk records.
-- `registers/wp-0.9-child-risk-linkage.csv` — 110 child-to-parent-risk links.
-- `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md` — this method and reconciliation report.
-
----
-LAEV / byLAEV
+LAEV review of the proposed rating framework; individual consequence-chain validation; existing-control inventory; priority decisions; institutional execution-owner appointments; semantic dependency review; cross-risk duplication and aggregation review; final completion matrix and acceptance record.
 
 
-## 7. Documentary dependency extraction
+## 6. Existing-control and residual-exposure reconciliation
 
-The companion dependency map `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` and CSV `registers/wp-0.9-dependency-map.csv` preserve source-declared dependency tokens for all 79 gap rows. Only exact requirement IDs inside the 79-gap population are classified as direct requirement edges. Non-gap prerequisites remain verbatim and unresolved. This extraction is documentary, not semantic approval.
+The risk register now distinguishes proposed mitigation from existing/evidenced controls. For the 79 gap-risk records, the accepted WP-0.7 baseline proves source identification, routing and child applicability mapping, but does not prove that the missing receiving-phase technical control exists. Accordingly, those records state `NOT_EVIDENCED_IN_ACCEPTED_WP-0.7_BASELINE`; this is not an assertion that no informal or external control exists.
 
-
-## 8. Risk rating proposal and inventory reconciliation
-
-The proposed severity/likelihood/priority scale is documented in `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md`. It remains a proposal requiring LAEV approval. Inventory reconciliation is recorded in `docs/phase-0/ERX-WP-0.9-RISK-INVENTORY-RECONCILIATION-001.md`. No rating has been assigned to the 79 gap risks pending approval of the scale and individual consequence review.
+The nine WP-0.8 residual risks record the limited prototype or documentary controls actually evidenced and their residual limitations. Proposed mitigations remain separate from existing controls. All 79 gap-risk residual exposures remain OPEN and unscored pending LAEV review.

@@ -10,7 +10,7 @@
 | Authority | LAEV |
 
 ## 1. Purpose
-Execute WP-0.8 by converting the eight WP-0.7 decision candidates into controlled ADRs. This update corrects the ADR baseline against UTXO-911-001 v1.0, ERX-ROADMAP-001 v1.0, the technical response to roadmap observations and LAEV's explicit clarification of the call flow.
+Execute WP-0.8 by converting the eight WP-0.7 decision candidates into controlled ADRs. This update corrects the ADR baseline against UTXO-911-001 v1.0, ERX-ROADMAP-001 v1.0, the technical response to roadmap observations and LAEV's explicit clarification of the call flow. The source UTXO specification is preserved; the interpretation of its earlier 'acceptance UTXO' wording is made traceable in UTXO-911-001-ERRATA-001.
 
 ## 2. Entry gate
 WP-0.7 is recorded COMPLETED / ACCEPTED under its acceptance determination. WP-0.8 scope was approved 2026-11-24. ADR drafts and repository commits are not equivalent to formal approval.
@@ -48,6 +48,7 @@ After the operator ends the call, they choose ONLINE or OFFLINE. If ONLINE and i
 
 ## 7. Completed WP-0.8 refinement work
 - Eight ADRs mapped one-to-one to ERX-DEC-CAND-001 through -008.
+- Added UTXO-911-001-ERRATA-001 to preserve the original UTXO-911-001 v1.0 while clarifying the three-call-output interpretation.
 - Corrected all eight ADRs to version 0.3.0 against the source model.
 - Updated the controlling UTXO/OTS clarification.
 - Synchronized the machine-readable decision register.

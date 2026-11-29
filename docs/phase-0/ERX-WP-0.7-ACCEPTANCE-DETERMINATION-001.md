@@ -4,7 +4,7 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-ACCEPTANCE-DETERMINATION-001 |
-| Version | 1.1.0 |
+| Version | 1.2.0 |
 | Status | REVIEWED — ACCEPTANCE NOT GRANTED; CORRECTIVE ACTION REQUIRED |
 | Date | 2026-11-28 |
 | Work Package | WP-0.7 — Requirements Identification and Classification |
@@ -76,4 +76,13 @@ End of acceptance determination.
 
 ## Unified reconciliation addendum — 2026-11-28
 
-This determination supersedes the earlier 82/107 snapshot. The unified branch now contains 85 source candidates and 110 individual records; WP-0.7.5 technical evidence gate passed at 85/110 (GitHub Actions run #117). Candidate-level source linkage (0.7.9) and phase allocation (0.7.10) are completed and documented. The determination remains **ACCEPTANCE NOT GRANTED** because 79 specification gaps remain open, eight architecture decisions remain unresolved, child-level phase mapping and decision ownership/deadlines remain incomplete, verification criteria remain unapproved/unexecuted, and LAEV has not approved the exact requirements baseline version and commit. WP-0.8 remains NOT_STARTED.
+This determination supersedes the earlier 82/107 snapshot. The unified branch now contains 85 source candidates and 110 individual records; WP-0.7.5 technical evidence gate passed at 85/110 (GitHub Actions run #117). Candidate-level source linkage (0.7.9) and primary phase allocation for all 85 source candidates (0.7.10) are completed and documented. A new individual allocation register now maps all 110 child records to their parent's preliminary phase, with zero unallocated records; this is inherited planning data only, and child-specific phase divergence/dependency validation remains open. The deterministic WP-0.7.5 evidence gate passed on the current branch head `046eb0a273c5bdd7caeb9a658096adfeb55fbfa5` (GitHub Actions run #125: https://github.com/byLAEV/ERX-911-System-byLAEV/actions/runs/46222384440). The determination remains **ACCEPTANCE NOT GRANTED**: 79 specification gaps are routed but not technically closed; eight architecture decision candidates remain open for WP-0.8; accountable owner/closure-evidence and due-point synchronization is incomplete; verification criteria remain unapproved and unexecuted; and the exact canonical requirements baseline has not been formally approved by LAEV. WP-0.8 remains NOT_STARTED.
+
+
+## Reconciliation update — 2026-11-28
+
+- Current evidence head: `046eb0a273c5bdd7caeb9a658096adfeb55fbfa5`.
+- WP-0.7.5 deterministic acceptance gate: PASS, run #125; 85 source candidates / 110 individual records.
+- Child allocation artifact: `registers/wp-0.7-individual-phase-allocation.csv`; 110/110 provisionally mapped by parent inheritance; zero unallocated. Child-level validation remains OPEN.
+- Pending-specification register corrected to v0.7.0 and 79 OPEN gaps; no gap is represented as technically closed.
+- Formal WP-0.7 acceptance remains NOT GRANTED until every gate in Sections 4–5 is satisfied. This update does not change the acceptance decision or release WP-0.8.

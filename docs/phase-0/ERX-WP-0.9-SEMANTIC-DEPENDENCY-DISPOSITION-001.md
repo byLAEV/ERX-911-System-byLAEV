@@ -28,7 +28,7 @@ The six cycle-pair tokens retain their previously recorded LAEV-directed joint-s
 | Remaining same-phase relationships | 67 | Proposed co-specification/traceability; no intra-phase order inferred |
 | Remaining external/non-gap references | 16 | Proposed satisfied documentary reference, deferred reference or external prerequisite |
 
-The 146 total is therefore 57 + 67 + 16. The full 152-token map still contains 61 cross-phase and 75 same-phase direct requirement references plus 16 external references; six of those direct references belong to the already dispositioned cycle pairs.
+The 146 total is therefore 59 + 71 + 16. The full 152-token map still contains 61 cross-phase and 75 same-phase direct requirement references plus 16 external references; six of those direct references belong to the already dispositioned cycle pairs.
 
 ## 3. Semantic classification rules
 

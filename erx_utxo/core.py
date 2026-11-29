@@ -300,9 +300,10 @@ class ERXUTXOEngine:
             ev = self._event(
                 call_id, event_id, "OPERATOR_INITIAL_PROTOCOL_COMPLETED",
                 {
+                    **(payload or {}),
                     "actor_id": actor_id, "operator_name": operator_name,
                     "protocol_id": protocol_id, "greeting_completed": True,
-                    "intake_started": True, **(payload or {}),
+                    "intake_started": True,
                 },
             )
             utxo = self._create_utxo(call_id, 2, ev["event_hash"])
@@ -343,6 +344,11 @@ class ERXUTXOEngine:
             old = self._existing_operation(event_id, request)
             if old is not None:
                 return old
+            if self.db.execute(
+                "SELECT 1 FROM call_events WHERE call_id=? AND event_type='CONVERSATION_CLOSED'",
+                (call_id,),
+            ).fetchone():
+                raise TransitionError("call is already terminally closed")
             incoming = self.db.execute(
                 "SELECT txid,output_index,spent_by FROM utxos WHERE call_id=? AND phase=1",
                 (call_id,),
@@ -398,9 +404,9 @@ class ERXUTXOEngine:
                 self._queue_ots(call_id, 2, phase_two_manifest)
             ev = self._event(
                 call_id, event_id, "CONVERSATION_CLOSED",
-                {"actor_id": actor_id, "closure_event": closure_event,
-                 "phase_01": phase_one_state, "phase_02": phase_two_state,
-                 **(payload or {})},
+                {**(payload or {}), "actor_id": actor_id,
+                 "closure_event": closure_event,
+                 "phase_01": phase_one_state, "phase_02": phase_two_state},
             )
             log_rows = self.db.execute(
                 "SELECT sequence,event_hash FROM call_events WHERE call_id=? ORDER BY sequence",
@@ -462,6 +468,8 @@ class ERXUTXOEngine:
             old = self.db.execute(
                 "SELECT * FROM agents WHERE agent_id=?", (agent_id,)
             ).fetchone()
+            if old and old["status"] == "BUSY" and online and institution_confirmed_ready:
+                raise TransitionError("BUSY agent cannot become AVAILABLE without an explicit release transition")
             status = "AVAILABLE" if online and institution_confirmed_ready else "OFFLINE"
             if old and old["utxo_txid"]:
                 self.db.execute(

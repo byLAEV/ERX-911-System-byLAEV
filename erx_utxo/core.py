@@ -211,7 +211,7 @@ class ERXUTXOEngine:
                 raise TransitionError("call_id already has an incoming-call UTXO")
             ev = self._event(
                 call_id, event_id, "INCOMING_911_REQUEST",
-                {"endpoint_id": endpoint_id, "destination_id": destination_id, **body},
+                {**body, "endpoint_id": endpoint_id, "destination_id": destination_id},
             )
             utxo = self._create_utxo(call_id, 1, ev["event_hash"])
             result = {
@@ -239,7 +239,7 @@ class ERXUTXOEngine:
             self._spend(call_id, 1, previous, event_id)
             ev = self._event(
                 call_id, event_id, "REGIONAL_TRANSFER_ACCEPTED",
-                {"destination_acceptance": "AUTHENTICATED", **(payload or {})},
+                {**(payload or {}), "destination_acceptance": "AUTHENTICATED"},
             )
             initial = self.db.execute(
                 "SELECT event_hash,payload FROM call_events WHERE call_id=? AND event_type='INCOMING_911_REQUEST'",
@@ -292,7 +292,7 @@ class ERXUTXOEngine:
             self._spend(call_id, 1, previous, event_id)
             ev = self._event(
                 call_id, event_id, "REGIONAL_TRANSFER_FAILED_FINAL",
-                {"reason_code": reason_code, **(payload or {})},
+                {**(payload or {}), "reason_code": reason_code},
             )
             manifest = {
                 "schema": "ERX-CALL-PHASE-MANIFEST-0.1",

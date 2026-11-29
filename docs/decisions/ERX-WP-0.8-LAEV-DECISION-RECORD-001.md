@@ -10,20 +10,20 @@
 
 ## Purpose
 
-Provide one controlled place for LAEV to adopt or reject the eight ADR alternatives. This document is a decision aid only. No selection below is recorded as approved. A recommendation is not an approval.
+Record LAEV's authorization, on 2026-11-29, to adopt the eight recommended ADR directions on a scope-limited basis. The exact adopted ADR versions and blob identifiers are recorded below. Deferred implementation profiles and the unresolved incomplete/aborted-call policy remain open.
 
-## Recommended decision package
+## Adopted decision package
 
-| ADR | Recommended default | Explicit decision required from LAEV |
+| ADR | Adopted direction | Scope boundary / deferred detail |
 |---|---|---|
-| ADR-001 — Call lifecycle | Adopt exactly three call-stage UTXOs: incoming/authorized transfer; operator initial protocol completed; conversation closure. Treat successful transfer acceptance as an event in phase 1, not a fourth output. | APPROVE / REJECT / RETURN FOR REVISION |
-| ADR-002 — Availability | Adopt a separate agent-availability UTXO lifecycle. Issue only after operator selects ONLINE and the institution confirms readiness; consume once on assignment. | APPROVE / REJECT / RETURN FOR REVISION |
-| ADR-003 — Manifests and OTS | Adopt three phase JSON manifests, one append-only call log, and exactly three phase commitments. Keep OTS asynchronous and outside emergency path. Defer exact schema, canonicalization and signature profile to Phase 2 decisions. | APPROVE / REJECT / RETURN FOR REVISION |
-| ADR-004 — Identity and trust | Require institution-managed trust anchors and signed endpoint, destination, operator and workstation events. Do not freeze a specific algorithm or certificate profile until institutional interoperability review. | APPROVE / REJECT / RETURN FOR REVISION |
-| ADR-005 — Transfer | Limit initial demonstrator to one institutional authority domain. Defer inter-center federation until mutual authentication, destination acceptance, origin relinquishment, timeout, partition and reconciliation are formally specified. | APPROVE / REJECT / RETURN FOR REVISION |
-| ADR-006 — Atomicity and recovery | Require atomic spend/create/history/idempotency/outbox, append-only logs, and quarantine/reconciliation after stale restore. Leave production database, replication, checkpoint authority and RPO/RTO open for later design. | APPROVE / REJECT / RETURN FOR REVISION |
-| ADR-007 — Verification | Require an independently executable verifier with separate results for UTXO, identity, log integrity and OTS. OTS pending must report INCOMPLETE, not INVALID. | APPROVE / REJECT / RETURN FOR REVISION |
-| ADR-008 — Consensus boundary | Adopt local institutional transaction authority for the first demonstrator; do not introduce distributed consensus or a blockchain of its own without a demonstrated multi-center need. | APPROVE / REJECT / RETURN FOR REVISION |
+| ADR-001 — Call lifecycle | Adopt exactly three call-stage UTXOs: incoming/authorized transfer; operator initial protocol completed; conversation closure. Treat successful transfer acceptance as an event in phase 1, not a fourth output. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
+| ADR-002 — Availability | Adopt a separate agent-availability UTXO lifecycle. Issue only after operator selects ONLINE and the institution confirms readiness; consume once on assignment. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
+| ADR-003 — Manifests and OTS | Adopt three phase JSON manifests, one append-only call log, and exactly three phase commitments. Keep OTS asynchronous and outside emergency path. Defer exact schema, canonicalization and signature profile to Phase 2 decisions. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
+| ADR-004 — Identity and trust | Require institution-managed trust anchors and signed endpoint, destination, operator and workstation events. Do not freeze a specific algorithm or certificate profile until institutional interoperability review. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
+| ADR-005 — Transfer | Limit initial demonstrator to one institutional authority domain. Defer inter-center federation until mutual authentication, destination acceptance, origin relinquishment, timeout, partition and reconciliation are formally specified. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
+| ADR-006 — Atomicity and recovery | Require atomic spend/create/history/idempotency/outbox, append-only logs, and quarantine/reconciliation after stale restore. Leave production database, replication, checkpoint authority and RPO/RTO open for later design. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
+| ADR-007 — Verification | Require an independently executable verifier with separate results for UTXO, identity, log integrity and OTS. OTS pending must report INCOMPLETE, not INVALID. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
+| ADR-008 — Consensus boundary | Adopt local institutional transaction authority for the first demonstrator; do not introduce distributed consensus or a blockchain of its own without a demonstrated multi-center need. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
 
 ## Cross-cutting unresolved item
 

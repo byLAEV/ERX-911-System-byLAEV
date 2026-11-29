@@ -82,3 +82,8 @@ End of ERX-WP-0.7.5-COMPLETION-RECORD-001 v1.1.0.
 ## Reconciliation addendum — v1.2.0 — 2026-11-28
 
 The unified PR #3 / PR #4 reconciliation restored three previously omitted source candidates (`ERX-REQ-OPS-0006`, `ERX-REQ-AVAIL-0003`, `ERX-REQ-INV-0005`) to the canonical traceability register and added corresponding source-fidelity and independent child-semantic review records. The controlling populations are now 85 source candidates and 110 individual records. The three restored candidates retain `NOT_APPROVED` status; their preliminary phase allocation remains `UNALLOCATED_PENDING_WP-0.7.10`. GitHub Actions run #105 passed the deterministic 85/110 gate on commit `b621ca622a2ebe7614ecaa602ff210f34ad31b43`. The final branch-wide verification also passed after workflow and document-trigger corrections (run #105). This addendum supersedes earlier 82/107 counts; it does not change the separate WP-0.7 acceptance or LAEV baseline-approval gates.
+
+
+## Reconciliation addendum — phase-allocation consistency — 2026-11-28
+
+The unified reconciliation now assigns the three restored source candidates in the canonical traceability register: `ERX-REQ-OPS-0006` → PHASE_3, `ERX-REQ-AVAIL-0003` → PHASE_1, and `ERX-REQ-INV-0005` → PHASE_9. Their 110-child allocation and verification mappings are checked by `scripts/validate_wp_0_7_reconciliation.py`. This is a WP-0.7 cross-register planning correction; it does not change the WP-0.7.5 evidence result, approve any requirement, or close the separate WP-0.7 acceptance gates.

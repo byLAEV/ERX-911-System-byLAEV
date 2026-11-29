@@ -76,3 +76,8 @@ LAEV review of the proposed rating framework; individual consequence-chain valid
 ## 6. Existing controls versus proposed mitigation
 
 The combined risk register now contains separate fields for existing controls, control evidence, residual exposure and review date. Prototype-only controls are not represented as production controls. Where the accepted baseline does not evidence a control, the record states NOT_EVIDENCED_IN_ACCEPTED_WP-0.7_BASELINE rather than claiming the control does not exist anywhere.
+
+
+## 7. Rating and owner-role reconciliation
+
+The 79 parent-gap risks now have provisional severity/priority assessments and a required accountable role by receiving phase. No likelihood is inferred. The role field is not a personnel appointment: all named institutional execution-owner appointments remain pending. No parent gap has been closed by this assessment.

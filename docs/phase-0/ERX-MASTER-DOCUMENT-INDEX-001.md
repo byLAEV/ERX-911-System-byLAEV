@@ -216,7 +216,7 @@ This section supersedes earlier dated work-package status snapshots where they c
 - WP-0.11: IN_PROGRESS. Version/change-control procedure v0.1.0 and initial change log merged; LAEV approval and full historical reconciliation remain open.
 - WP-0.12: IN_PROGRESS. Preliminary compliance report and closure-record template are present; full verification and LAEV closure decision remain open.
 
-New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance model, WP-0.11 change-control procedure/log, WP-0.12 preliminary compliance/closure records and WP-0.1 completion record. Earlier duplicate paths IDX-096/IDX-099 and IDX-097/IDX-100 are retained as explicit historical/superseded lineage; IDX-099/IDX-100 are the controlling current records for those document paths.
+New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance model, WP-0.11 change-control procedure/log, WP-0.12 preliminary compliance/closure records and WP-0.1 completion record. Historical catalogue entries IDX-096 and IDX-097 are retained as GIT_HISTORY_ONLY aliases with no current repository path; IDX-099 and IDX-100 are the sole controlling current paths. The canonical register has unique index IDs and unique active repository paths.
 
 **Phase 0 status: OPEN — NOT READY FOR FORMAL CLOSURE.** No independent audit, institutional residual-risk acceptance or Phase 1 authorization is claimed.
 

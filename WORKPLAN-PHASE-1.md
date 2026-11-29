@@ -146,10 +146,10 @@ A draft, repository commit or completed checklist alone is not acceptance. Indep
 | Activity | Status | Exit evidence |
 |---|---|---|
 | Phase 1 authorization and initiation | COMPLETED | Initiation record |
-| WP-1.1 UTXO definition | IN_PROGRESS | UTXO model specification |
-| WP-1.2 State machines | IN_PROGRESS | State-machine specification |
+| WP-1.1 UTXO definition | DRAFTED — REVIEW REQUIRED | ERX-UTXO-ENGINE-001 v0.1.0 |
+| WP-1.2 State machines | DRAFTED — REVIEW REQUIRED | ERX-STATE-MACHINES-001 v0.1.0 |
 | WP-1.3 Transition catalogue | DRAFTED — REVIEW REQUIRED | ERX-TRANSITIONS-001 v0.1.0 |
 | WP-1.4 Special scenarios | DRAFTED — REVIEW REQUIRED | ERX-EXCEPTIONS-001 v0.1.0 |
-| WP-1.5 Invariants | DRAFTED — REVIEW REQUIRED | ERX-INVARIANTS-001 v0.1.0 |
+| WP-1.5 Invariants | DRAFTED — REVIEW REQUIRED | ERX-INVARIANTS-001 v0.1.0 |\n| Source conflict SC-01 | OPEN — LAEV DECISION REQUIRED | ERX-SOURCE-CONFLICTS-001 v0.1.0 |
 
 **Phase 1 status: IN_PROGRESS.** WP-1.1 through WP-1.5 have draft documents, not accepted deliverables. SC-01 is an open source conflict; assignment binding, institutional authority, no-answer/retry policy, recovery freshness and cross-centre rules remain open. No Phase 1 completion or Phase 2 authorization is claimed.

@@ -105,6 +105,8 @@ class ERXUTXOEngine:
                 raise
 
     def _event(self, call_id: str, event_id: str, event_type: str, payload: dict):
+        if self.db.execute("SELECT 1 FROM operations WHERE event_id=?", (event_id,)).fetchone():
+            raise TransitionError("event_id already used by a transition operation")
         row = self.db.execute(
             "SELECT sequence,event_hash FROM call_events WHERE call_id=? "
             "ORDER BY sequence DESC LIMIT 1",
@@ -375,6 +377,11 @@ class ERXUTXOEngine:
                 "SELECT 1 FROM utxos WHERE call_id=? AND phase=1", (call_id,)
             ).fetchone():
                 raise TransitionError("unknown call_id")
+            if self.db.execute(
+                "SELECT 1 FROM call_events WHERE call_id=? AND event_type='CONVERSATION_CLOSED'",
+                (call_id,),
+            ).fetchone():
+                raise TransitionError("call log is closed; append a linked correction record separately")
             ref = self._event(call_id, event_id, event_type, payload)
             return {**ref, "duplicate": False}
 

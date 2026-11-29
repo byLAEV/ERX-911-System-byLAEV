@@ -33,14 +33,14 @@ Provide one controlled place for LAEV to adopt or reject the eight ADR alternati
 
 | ADR | LAEV decision | Exact approved version / blob | Date | Evidence |
 |---|---|---|---|---|
-| ADR-001 | APPROVED — SCOPE-LIMITED | v0.4.0 / bdedca5fc52457a669805feab06f6cdee5af4315 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-002 | APPROVED — SCOPE-LIMITED | v0.4.0 / 847eec274ff1444e860c4d4c50549ea7cb4a6ca1 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-003 | APPROVED — SCOPE-LIMITED | v0.4.0 / 22442d8c668b8d7d24becf7c5a1820eeddb8a481 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-004 | APPROVED — SCOPE-LIMITED | v0.4.0 / dcdf8ad23ee67865cdf66a818cc658e87a1e3d95 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-005 | APPROVED — SCOPE-LIMITED | v0.4.0 / c7a13de58de0aea2a5f7b5894f0dc202f97fcb05 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-006 | APPROVED — SCOPE-LIMITED | v0.4.0 / ebdb5f6e0c00aebdd7f3e684e97686cab6e25f6a | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-007 | APPROVED — SCOPE-LIMITED | v0.4.0 / be42aca4a5dcf6a0513f3fe601b7edca40b4bb43 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-008 | APPROVED — SCOPE-LIMITED | v0.4.0 / c31f3f1ed0eb62f75fe09be445b2c4d035ec5677 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-001 | APPROVED — SCOPE-LIMITED | v0.4.0 / b04d19f66dbeae7e61aa57bab533e3d9df8ab5aa | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-002 | APPROVED — SCOPE-LIMITED | v0.4.0 / 821c0301ba8b43a988b1cc25ea5d3e14e706336b | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-003 | APPROVED — SCOPE-LIMITED | v0.4.0 / 8fb1e0fc2f4eb6945a5b13cf3931e5c8d541e25d | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-004 | APPROVED — SCOPE-LIMITED | v0.4.0 / 5128785a71b5ad0a520ae369ca2d1d1a8227d4b7 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-005 | APPROVED — SCOPE-LIMITED | v0.4.0 / 12b3bade58a8e6562860bf6c76bb48eb6b4795f0 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-006 | APPROVED — SCOPE-LIMITED | v0.4.0 / 69f952bce3af14f7ac616dd693547e7e37b0ff18 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-007 | APPROVED — SCOPE-LIMITED | v0.4.0 / 0f77c337175b1424420b2d2c3709606831acf54e | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-008 | APPROVED — SCOPE-LIMITED | v0.4.0 / b9116641af0a76e5a437060f8e1c7bf12a335bbc | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 
 ## Closeout rule
 

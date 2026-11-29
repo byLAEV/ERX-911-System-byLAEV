@@ -1,61 +1,56 @@
-# ERX-ADR-005 — Authorized inter-center call transfer and coordination
+# ERX-ADR-005 — Authorized regional and inter-center call transfer
 
 | Field | Value |
 |---|---|
-| Version | 0.2.0 |
-| Status | PENDING — TRANSFER INVARIANTS CLARIFIED; COORDINATION MODEL NOT APPROVED |
+| Version | 0.3.0 |
+| Status | PENDING — TRANSFER REQUIREMENTS CLARIFIED; FEDERATION MODEL NOT APPROVED |
 | Authority | LAEV |
 | Date | 2026-11-29 |
 
 ## 1. Context
-The call lifecycle has exactly three UTXO purposes: authorized 911 reception, authorized operator/initial protocol and conversation closure. If an institution transfers or reroutes an active call to another authorized center, the system must preserve one authoritative active communication and prevent two centers from independently accepting or closing the same call as if each owned a separate original call.
+UTXO-01 authorizes one incoming 911 request to be transferred through an institution-authorized route to a real, certified 911 operator/center in the appropriate region. Transfer is a real call-routing operation, not merely a database label. The incoming-call UTXO is consumed once when the authorized destination has successfully accepted the transfer. A failed attempt must not be represented as a completed transfer.
 
-A transfer is not an extra call UTXO purpose. It is an authenticated, auditable event/authorization within the existing call lifecycle, unless LAEV later approves a different model.
+## 2. Required transfer sequence
+1. Receive and uniquely identify the incoming request.
+2. Determine the best available location/region and its confidence/provenance.
+3. Resolve the destination against institution-authorized 911 centers/operators.
+4. Initiate the telephone/network transfer through the institutional routing interface.
+5. Receive authenticated destination acceptance/transfer result.
+6. Atomically consume the incoming-call authorization and record the successful transfer result, preventing a second successful use.
+7. If transfer fails or times out, retain an explicit failed/pending attempt and invoke institution-approved emergency fallback; retries must be idempotent and must not create parallel accepted calls.
 
-## 2. Decision problem
-Define who can authorize transfer, how the receiving center accepts it, how the origin center relinquishes authority, and how duplicate acceptance, split-brain, replay and network partition are handled without interrupting emergency response.
-
-## 3. Alternatives
-1. **Origin-authorized one-time transfer capability:** origin institution signs a unique capability bound to call/session, receiving institution, scope, nonce and expiry; receiving center consumes it once and returns authenticated acceptance.
-2. **Shared coordination service:** a trusted service serializes ownership/transfer state between centers.
-3. **Federated authority protocol:** centers exchange signed transfer proposals and acknowledgments under an explicitly approved conflict-resolution and quorum policy.
+## 3. Multi-center authority
+Where the destination belongs to another center/institution, origin and destination must authenticate each other. A transfer capability is unique, scoped to one CALL_ID, destination, permitted action, nonce and validity window. Destination acceptance and origin relinquishment must be linked. The design must prevent two centers from both believing they are the authoritative handler.
 
 ## 4. Required invariants
-- At most one institution is the authoritative owner of the active call state at any instant.
-- A transfer authorization is unique, scoped to one call/session and consumable at most once.
-- Receiving center identity and jurisdiction/authority are verified before transfer acceptance.
-- Origin and receiving records are linked; transfer does not erase the original receipt, operator events or evidence.
-- Retries are idempotent; duplicate transfer messages do not create a second active call.
-- A communication/network partition must not result in two conflicting authoritative owners.
-- Emergency continuity is maintained under institutionally approved fallback procedures even when ERX coordination is unavailable.
-- Transfer does not depend on OTS confirmation. Transfer evidence may be timestamped asynchronously.
+- No destination outside the institutional trust/routing policy receives an ERX-authorized transfer.
+- One incoming-call authorization results in at most one successful authorized transfer.
+- Duplicate callbacks, retries or delayed acknowledgements cannot create a second accepted call.
+- Network partition cannot silently create two authoritative owners.
+- Transfer and OTS anchoring are independent; OTS confirmation is never required to route/transfer.
+- Institutional emergency fallback remains available when ERX coordination fails.
+- Transfers and handoffs are recorded in the call's append-only event log; they do not create a fourth call-stage UTXO.
 
-## 5. Alternatives evaluation
-- Alternative 1 has explicit authority and single-use semantics but needs a safe origin authorization and defined fallback if origin is unreachable.
-- Alternative 2 simplifies serialization but introduces a coordination service dependency and availability risk.
-- Alternative 3 supports federation but requires a formal fault model, membership, quorum and finality rules.
+## 5. Alternatives
+- Origin-issued single-use transfer capability with authenticated destination acknowledgement.
+- Institution-controlled routing/coordination service serializing ownership.
+- Federated protocol with explicit membership, quorum and partition behavior.
 
-## 6. Decision
-**PENDING — coordination model not approved.** The invariants above are the evaluation baseline. The authorized transfer mechanism, ownership handoff point, partition behavior and emergency fallback require explicit LAEV decision and institutional policy.
+## 6. Decision status
+**PENDING.** The transfer sequence and invariants are clarified. The cross-institution authority mechanism, handoff finality, timeout/retry behavior and partition policy need approval before multi-center operation.
 
-## 7. Rationale
-The purpose of UTXO is to prevent duplicate use of a call-stage authorization. Cross-center transfer is therefore a high-risk boundary: an incorrectly designed handoff can create two apparent active sessions. It must be represented as one controlled, authenticated transition rather than an informal copy of call data.
+## 7. Dependencies
+ADR-001 defines UTXO-01; ADR-004 defines endpoint/center trust; ADR-006 defines idempotency and recovery; ADR-008 defines whether consensus is needed for multi-center coordination.
 
-## 8. Consequences and dependencies
-- ADR-001 defines transfer as an event within the three-stage call lifecycle.
-- ADR-004 defines signatures and trust for both institutions.
-- ADR-006 defines recovery and prevention of stale ownership resurrection.
-- ADR-008 determines whether any distributed consensus is needed for multi-center coordination.
-- Institutional jurisdiction, routing, mutual recognition and fallback procedures must be documented before multi-center operation.
+## 8. Sources
+- UTXO-911-001 v1.0, section 2.
+- ERX-ROADMAP-001 v1.0, Phases 1, 3 and 8.
+- Respuesta técnica a las observaciones de ERX-ROADMAP-001.
+- LAEV clarification in this project conversation, 2026-11-29.
 
-## 9. Sources
-- ERX-ROADMAP-001, Phase 1.4 and integration requirements.
-- ERX-WP-0.8-CLARIFICATION-001.
-- ERX-DEC-CAND-005.
-- ERX-CONSENSUS-001 v0.1 remains a proposal, not an approved operational consensus.
-
-## 10. History
-- 2026-11-29 — v0.1.0 initial draft.
-- 2026-11-29 — v0.2.0 clarified single authoritative owner, one-time transfer and OTS non-dependence; coordination decision remains pending.
+## 9. History
+- 2026-11-29 — v0.1.0 initial.
+- 2026-11-29 — v0.2.0 prior transfer model.
+- 2026-11-29 — v0.3.0 clarifies successful authorized destination acceptance as the UTXO-01 consumption boundary.
 
 ---

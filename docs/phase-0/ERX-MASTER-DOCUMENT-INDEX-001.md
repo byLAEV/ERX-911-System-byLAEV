@@ -137,7 +137,7 @@ WP-0.7 is IN_PROGRESS under the previously approved scope and the released depen
 
 ## 12. WP-0.7 supplemental index update — 2026-11-25
 
-The catalogue companion `registers/document-register.csv` now includes IDX-084, `ERX-WP-0.7-STATUS-RECONCILIATION-001 v0.1.0`. WP-0.7 working evidence also includes regenerated `ERX-REQ-TRACEABILITY-MATRIX-001 v0.3.0` (82 source candidates; 26 columns in the canonical CSV), alongside the 107-row individual requirement register.
+The catalogue companion `registers/document-register.csv` now includes IDX-084, `ERX-WP-0.7-STATUS-RECONCILIATION-001 v0.1.0`. WP-0.7 working evidence also includes regenerated `ERX-REQ-TRACEABILITY-MATRIX-001 v0.3.0` (85 source candidates; 26 columns in the canonical CSV), alongside the 110-row individual requirement register.
 
 This is a targeted catalogue addition, not a full recursive repository-tree refresh. The previous 79-live-path snapshot remains historical and must not be represented as the current path count. Full path synchronization and final WP-0.6 index refresh are tracked separately from the WP-0.7 requirements acceptance gate.
 
@@ -149,9 +149,9 @@ Document register version 1.3.2 now records IDX-085 through IDX-091 for the reco
 
 Corrected controlled snapshots:
 - 82 source candidates / 26 canonical CSV columns.
-- 107 individual records linked to 82 parents.
+- 110 individual records linked to 82 parents.
 - Classification v0.2.0 covers 82 candidates.
-- Phase allocation v0.3.2 assigns all 82 source candidates preliminary phases; 107 child mappings remain open.
+- Phase allocation v0.3.2 assigns all 85 source candidates preliminary phases; 107 child mappings remain open.
 - Verification proposal v0.2.0 covers 82; 17 late-extraction candidates have criterion design pending.
 - Semantic review v0.2.0 distinguishes the 82 source layer from 107 individual records.
 - Gap register v0.2.0 has 63 mapped gap IDs; 19 candidate IDs absent from that gap table are explicitly UNASSESSED.
@@ -165,7 +165,7 @@ This is a targeted WP-0.7 catalogue correction. The recursive repository tree/pa
 
 Document register version 1.2.7 now contains IDX-092 for ERX-WP-0.7.6-DESIGN-REQUIREMENTS-ASSESSMENT-001 v0.1.0. Catalogue total: 89 records.
 
-Current WP-0.7 canonical state: 82 source candidates / 26 CSV columns / 107 individual records. The latest candidate CSV is regenerated into traceability matrix v0.4.1. Mandatory screening: 76 MANDATORY_CANDIDATE and six MODALITY_UNRESOLVED. Design assessment: 82/82 candidates. Preliminary phase allocation: 82/82 candidates, planning-only. Verification criteria proposal v0.3.0 covers 82 candidates; proposed criteria remain unapproved and unexecuted. The specification-gap register v0.3.0 retains 63 detailed gap records and explicitly tracks 19 additional candidates awaiting individual dispositions. Exact source fidelity, child-level acceptance, open-decision acceptance and LAEV baseline approval remain open.
+Current WP-0.7 canonical state: 85 source candidates / 26 CSV columns / 110 individual records. The latest candidate CSV is regenerated into traceability matrix v0.4.1. Mandatory screening: 76 MANDATORY_CANDIDATE and six MODALITY_UNRESOLVED. Design assessment: 82/82 candidates. Preliminary phase allocation: 82/82 candidates, planning-only. Verification criteria proposal v0.3.0 covers 82 candidates; proposed criteria remain unapproved and unexecuted. The specification-gap register v0.3.0 retains 63 detailed gap records and explicitly tracks 19 additional candidates awaiting individual dispositions. Exact source fidelity, child-level acceptance, open-decision acceptance and LAEV baseline approval remain open.
 
 
 ## 15. WP-0.7 register synchronization — 2026-11-25
@@ -193,3 +193,8 @@ This section is the controlling current WP-0.7 snapshot and supersedes earlier d
 - Activity 0.7.9 remains unchecked. WP-0.7 remains IN_PROGRESS — ACCEPTANCE NOT GRANTED. No WP-0.8 execution, Phase 1, implementation, deployment or institutional operation is authorized.
 
 The current WP-0.7.4 classification authority is `ERX-WP-0.7.4-REQUIREMENT-CLASSIFICATION-RECORD-001 v1.0.0`. The earlier `ERX-WP-0.7.4-CLASSIFICATION-RECORD-001` is retained as historical supporting evidence.
+
+
+## Unified WP-0.7 reconciliation snapshot — 2026-11-28
+
+The canonical registers now contain 85 source candidates and 110 individual records. Three candidates restored from PR #3 have source-fidelity and semantic review evidence in WP-0.7.5; their primary phase allocation remains pending WP-0.7.10. Earlier 82/107 figures in historical entries are retained as dated history; this reconciliation snapshot is controlling for the unified branch. WP-0.7 remains IN_PROGRESS.

@@ -214,18 +214,10 @@ class ERXUTXOEngine:
                 {"endpoint_id": endpoint_id, "destination_id": destination_id, **body},
             )
             utxo = self._create_utxo(call_id, 1, ev["event_hash"])
-            manifest = {
-                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
-                "call_id": call_id, "phase": 1,
-                "state": "INCOMING_REQUEST_RECEIVED",
-                "transfer_state": "PENDING",
-                "incoming_utxo": {"txid": utxo["txid"], "vout": utxo["vout"]},
-                "event": ev,
-            }
-            ots = self._queue_ots(call_id, 1, manifest)
             result = {
                 "call_id": call_id, "phase": 1, "utxo": utxo,
-                "event": ev, "ots": ots, "state": PHASES[1],
+                "event": ev, "ots": None, "state": PHASES[1],
+                "evidence_state": "AWAITING_TRANSFER_OUTCOME",
             }
             self._save_operation(event_id, request, utxo["txid"], result)
             return result
@@ -249,19 +241,71 @@ class ERXUTXOEngine:
                 call_id, event_id, "REGIONAL_TRANSFER_ACCEPTED",
                 {"destination_acceptance": "AUTHENTICATED", **(payload or {})},
             )
-            ots_row = self.db.execute(
-                "SELECT commitment_id,manifest_hash,status FROM ots_outbox WHERE call_id=? AND phase=1",
+            initial = self.db.execute(
+                "SELECT event_hash,payload FROM call_events WHERE call_id=? AND event_type='INCOMING_911_REQUEST'",
                 (call_id,),
             ).fetchone()
-            ots = None if ots_row is None else {
-                "commitment_id": ots_row["commitment_id"],
-                "manifest_hash": ots_row["manifest_hash"],
-                "status": ots_row["status"],
+            manifest = {
+                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                "call_id": call_id, "phase": 1,
+                "state": "TRANSFER_ACCEPTED", "transfer_state": "ACCEPTED",
+                "incoming_utxo": {"txid": previous["txid"], "vout": previous["vout"]},
+                "incoming_event_hash": initial["event_hash"] if initial else None,
+                "acceptance_event": ev,
+                "transfer_payload": payload or {},
             }
+            ots = self._queue_ots(call_id, 1, manifest)
             result = {
                 "call_id": call_id, "phase": 1, "consumed": True,
                 "event": ev, "ots": ots, "state": "TRANSFER_ACCEPTED",
             }
+            self._save_operation(event_id, request, previous["txid"], result)
+            return result
+
+
+    def finalize_transfer_failure(self, *, event_id: str, call_id: str,
+                                  previous: dict, reason_code: str,
+                                  payload: dict | None = None):
+        """Seal OTS-01 for a terminal failed transfer without spending UTXO-01.
+
+        This records a final failed handoff. It does not authorize emergency
+        routing or replace the institution's fallback procedure.
+        """
+        if not reason_code or not reason_code.strip():
+            raise TransitionError("a non-empty failure reason_code is required")
+        request = {"call_id": call_id, "previous": previous,
+                   "reason_code": reason_code, "payload": payload or {}}
+        with self._transaction():
+            old = self._existing_operation(event_id, request)
+            if old is not None:
+                return old
+            if self.db.execute(
+                "SELECT 1 FROM ots_outbox WHERE call_id=? AND phase=1", (call_id,)
+            ).fetchone():
+                raise TransitionError("OTS-01 already sealed for this call")
+            row = self.db.execute(
+                "SELECT event_hash FROM call_events WHERE call_id=? AND event_type='INCOMING_911_REQUEST'",
+                (call_id,),
+            ).fetchone()
+            if row is None:
+                raise TransitionError("unknown incoming call")
+            self._spend(call_id, 1, previous, event_id)
+            ev = self._event(
+                call_id, event_id, "REGIONAL_TRANSFER_FAILED_FINAL",
+                {"reason_code": reason_code, **(payload or {})},
+            )
+            manifest = {
+                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                "call_id": call_id, "phase": 1,
+                "state": "TRANSFER_FAILED_FINAL", "transfer_state": "FAILED",
+                "incoming_utxo": {"txid": previous["txid"], "vout": previous["vout"]},
+                "incoming_event_hash": row["event_hash"],
+                "failure_event": ev, "reason_code": reason_code,
+                "failure_payload": payload or {},
+            }
+            ots = self._queue_ots(call_id, 1, manifest)
+            result = {"call_id": call_id, "phase": 1, "consumed": True,
+                      "event": ev, "ots": ots, "state": "TRANSFER_FAILED_FINAL"}
             self._save_operation(event_id, request, previous["txid"], result)
             return result
 

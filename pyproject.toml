@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Proprietary — byLAEV" }
 authors = [{ name = "LAEV / byLAEV" }]
-dependencies = []
+dependencies = ["cryptography>=42.0"]
 
 [project.optional-dependencies]
 ots = ["opentimestamps-client>=0.7"]

@@ -6,11 +6,11 @@
 | Date | 2026-11-29 |
 | Status | READY FOR FORMAL REVIEW — ACCEPTANCE GATES OPEN |
 | Authority | LAEV |
-| Repository baseline | main after PR #20 |
+| Repository baseline | main after PR #22 |
 
 ## 1. Executive finding
 
-WP-0.9 has a traceable documentary risk inventory, provisional source-based qualitative ratings for all 79 WP-0.7 gap risks, existing-control/residual-exposure fields, a 152-token dependency map, a recorded disposition for the three identified cycles, and deterministic structural validators. It is ready for formal review, but it is not yet objectively complete or accepted.
+WP-0.9 has a traceable documentary risk inventory, LAEV-approved qualitative severity/provisional-priority baseline for all 79 WP-0.7 gap risks, existing-control/residual-exposure fields, a 152-token dependency map, a recorded disposition for the three identified cycles, and deterministic structural validators. It is ready for formal review, but it is not yet objectively complete or accepted.
 
 ## 2. Evidence established
 
@@ -26,7 +26,7 @@ WP-0.9 has a traceable documentary risk inventory, provisional source-based qual
 
 | Gate | Status | Evidence needed |
 |---|---|---|
-| LAEV final approval of 79 provisional severity/priority ratings | OPEN | Dated approval or amended ratings |
+| LAEV approval of 79 severity/priority classifications | SATISFIED | Rating decision recorded 2026-11-29; likelihood remains NOT_ASSESSED |
 | Likelihood | NOT_ASSESSED | Operational exposure, incident or reliability data; no estimate is invented |
 | Remaining cross-phase dependency semantics | OPEN | Edge-by-edge relationship type, direction, receiving gate and rationale |
 | Non-gap prerequisites/external references | OPEN | Authoritative source, deliverable, version and accountable owner |
@@ -42,3 +42,12 @@ This report does not authorize ERX deployment, call routing, dispatch, shadow op
 ## 5. Recommendation
 
 Keep WP-0.9 in IN_REVIEW / READY FOR FORMAL REVIEW. Do not mark COMPLETED until the open gates are resolved or explicitly accepted by a competent, named authority with due dates and fallback. Do not start dependent implementation gates on the assumption that a documentary risk register proves technical readiness.
+
+
+## 6. Baseline approval synchronization — 2026-11-29
+
+LAEV approved the qualitative severity/provisional-priority baseline for all 79 gap risks. The rating-approval gate is SATISFIED and the canonical risk register reflects the decision. Likelihood remains NOT_ASSESSED; all 79 risks and parent requirements remain OPEN.
+
+The three detected cycles have documented joint-specification/contract dispositions. Six dependency tokens are covered by those three cycle pairs. The remaining 146 source dependency tokens require semantic review: 55 cross-phase candidates and 91 same-phase/non-gap references. No topological implementation order is claimed.
+
+This readiness report remains a review document, not final WP-0.9 acceptance.

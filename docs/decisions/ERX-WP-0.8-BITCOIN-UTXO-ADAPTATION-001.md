@@ -35,7 +35,7 @@ The prototype only queues a pending commitment. It does not submit to OpenTimest
 
 ## 7. Files and tests
 - erx_utxo/core.py: UTXO state, transitions, idempotency, event log, OTS outbox and availability lifecycle.
-- tests/test_utxo_core.py: lifecycle, replay, double spend, concurrent spend, authorization, OTS non-blocking and availability tests.
+- tests/test_utxo_core.py: lifecycle, replay, cross-call reference substitution, double spend, concurrent spend, authorization, OTS non-blocking and availability tests.
 - Run: python -m unittest discover -s tests -v
 
 ## 8. Limitations and security gates

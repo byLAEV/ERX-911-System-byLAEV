@@ -7,7 +7,6 @@ on:
     paths:
       - 'erx_utxo/**'
       - 'tests/**'
-      - '.github/workflows/wp-0.8-utxo-prototype.yml'
       - '.github/workflows/wp-0.8-conformance.yml'
 jobs:
   unit-tests:

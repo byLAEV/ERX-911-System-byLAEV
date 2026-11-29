@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erx-utxo-ots"
+version = "0.1.0"
+description = "ERX UTXO-01 single-use transfer authorization and OTS-01 evidence package"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary — byLAEV" }
+authors = [{ name = "LAEV / byLAEV" }]
+dependencies = []
+
+[project.optional-dependencies]
+ots = ["opentimestamps-client>=0.7"]
+
+[project.scripts]
+erx-ots = "erx_utxo.ots_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["erx_utxo*"]

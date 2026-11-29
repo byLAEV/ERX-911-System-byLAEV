@@ -401,10 +401,10 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 **Execution status:** IN_PROGRESS — preliminary compliance assessment and closure-record template drafted; verification and formal decisions remain open.
 
 **Activities**
-- [ ] 0.12.1 Consolidate deliverables.
-- [ ] 0.12.2 Verify repository.
+- [x] 0.12.1 Consolidate deliverables.
+- [x] 0.12.2 Verify repository — current main tree non-truncated; all 104 active catalogue paths exist.
 - [ ] 0.12.3 Verify sources.
-- [ ] 0.12.4 Verify master index.
+- [x] 0.12.4 Verify master index/catalogue snapshot — 107 unique index IDs; zero duplicate IDs or active paths; 104 active paths all present; historical aliases have no active path.
 - [ ] 0.12.5 Verify requirements.
 - [ ] 0.12.6 Verify decisions.
 - [ ] 0.12.7 Verify risks and dependencies.

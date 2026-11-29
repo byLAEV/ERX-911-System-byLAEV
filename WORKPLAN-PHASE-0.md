@@ -314,44 +314,44 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 ### WP-0.9 — Risk and Dependency Register
 **Approval status:** APPROVED — LAEV, 2026-11-24.
-**Execution status:** IN_PROGRESS — initiated 2026-11-29; 79-risk qualitative severity/priority baseline approved by LAEV; remaining dependency semantics, institutional appointments and final acceptance remain open.
+**Execution status:** ANALYTICAL/DOCUMENTARY DRAFT COMPLETE — LAEV SEMANTIC REVIEW AND FORMAL ACCEPTANCE OPEN.
 
 **Activities**
-- [x] 0.9.1 Risk identification method prepared as WORKING DRAFT v0.1.0.
-- [x] 0.9.2 Initial documentary risk inventory seeded; completeness review remains open.
-- [x] 0.9.3 Initial architectural risk inventory seeded; completeness review remains open.
-- [x] 0.9.4 Initial technical risk inventory seeded; completeness review remains open.
-- [x] 0.9.5 Initial institutional risk inventory seeded; completeness review remains open.
-- [x] 0.9.6 Applied the qualitative severity/priority framework to all 79 gap risks; LAEV approved the baseline 2026-11-29; likelihood NOT_ASSESSED.
-- [x] 0.9.7 Mitigation proposals and objective closure evidence drafted for all 79 gap-risk records; effectiveness is not verified.
-- [x] 0.9.8 Documentary source/requirement references recorded; semantic dependency review remains open.
-- [x] 0.9.9 Extracted and structurally validated 152 source-declared dependency tokens; three cycles dispositioned as joint specification/contract relationships without deleting source edges. The 146 remaining tokens have role/phase triage; their semantic validation remains open.
-- [ ] 0.9.10 Institutional dependency review remains open. Required roles and receiving gates have been mapped for all 146 remaining dependency tokens; actual institutional execution-owner appointments, authoritative external-source evidence and semantic validation remain open.
-- [x] 0.9.11 Primary receiving-phase routes imported for all 79 gaps; source-declared cross-phase edge candidates mapped, not approved as execution order.
-- [x] 0.9.12 Draft closure conditions recorded for all 79 gap-risk records; approval of the closure criteria and their receiving-phase verification remains pending.
-- [x] 0.9.13 Produce 79-row risk treatment completion matrix and readiness report; all open risks remain visible.
-- [x] 0.9.14 Prepare formal acceptance record with explicit unresolved gates; no acceptance is self-issued.
+- [x] 0.9.1 Risk identification method prepared and controlled.
+- [x] 0.9.2 Documentary risk inventory reconciled.
+- [x] 0.9.3 Architectural risk inventory reconciled.
+- [x] 0.9.4 Technical risk inventory reconciled.
+- [x] 0.9.5 Institutional risk inventory reconciled.
+- [x] 0.9.6 Applied qualitative severity/provisional-priority framework to all 79 gap risks; LAEV approved baseline 2026-11-29; likelihood remains NOT_ASSESSED.
+- [x] 0.9.7 Recorded mitigation proposals, existing-control evidence boundaries, residual exposure and objective closure conditions for all 79 gap risks.
+- [x] 0.9.8 Preserved source/requirement references and documentary provenance.
+- [x] 0.9.9 Extracted 152 dependency tokens; preserved the three previously dispositioned cycles; prepared individual semantic dispositions for the remaining 146 tokens.
+- [ ] 0.9.10 Obtain LAEV approval/revision of the 146 proposed semantic dispositions and receiving-gate confirmation; obtain institutional appointments/control evidence or competent documented deferrals.
+- [x] 0.9.11 Reconciled receiving-phase routes for all 79 gap risks; semantic relationship types are proposed, not approved execution order.
+- [x] 0.9.12 Recorded individual risk closure conditions; actual risk closure remains with receiving phases and competent authority.
+- [x] 0.9.13 Produced 79-row gap-risk treatment matrix and consolidated 88-risk disposition report.
+- [x] 0.9.14 Prepared readiness report and formal acceptance draft; no self-acceptance or authorization issued.
 
 **Controlled deliverables**
-- `docs/phase-0/ERX-RISK-METHOD-001.md` v0.1.1 CONTROLLED WORKING METHOD.
+- `docs/phase-0/ERX-RISK-METHOD-001.md` v0.1.1.
 - `docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md`.
-- `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md` v0.1.0 WORKING ASSESSMENT.
-- `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` and `registers/wp-0.9-dependency-map.csv`.
+- `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md`.
+- `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` v0.2.0 and `registers/wp-0.9-dependency-map.csv`.
+- `docs/phase-0/ERX-WP-0.9-SEMANTIC-DEPENDENCY-DISPOSITION-001.md`.
 - `docs/phase-0/ERX-WP-0.9-DEPENDENCY-CYCLE-REVIEW-001.md`.
-- `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md` — LAEV-approved baseline 2026-11-29.
+- `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md` and `ERX-WP-0.9-RATING-DECISION-001.md`.
 - `docs/phase-0/ERX-WP-0.9-RISK-INVENTORY-RECONCILIATION-001.md`.
-- `docs/phase-0/ERX-WP-0.9-RATING-DECISION-001.md` v0.1.1 — LAEV baseline approval recorded 2026-11-29.
 - `docs/phase-0/ERX-WP-0.9-RISK-TREATMENT-COMPLETION-MATRIX-001.md`.
-- `docs/phase-0/ERX-WP-0.9-READINESS-REPORT-001.md`.
-- `docs/phase-0/ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001.md` — structural count reconciliation; semantic review remains open.
-- `docs/phase-0/ERX-WP-0.9-FORMAL-ACCEPTANCE-RECORD-001.md` DRAFT — NOT SIGNED.
-- `registers/risk-dependency-register.csv`: nine WP-0.8 residual risks plus 79 parent-gap risks.
-- `registers/wp-0.9-child-risk-linkage.csv`: 110 individual requirement links.
-- `scripts/validate_wp_0_9_risk_register.py` and `scripts/validate_wp_0_9_dependency_map.py`, with passing GitHub Actions workflows.
+- `docs/phase-0/ERX-WP-0.9-RISK-DISPOSITION-REPORT-001.md`.
+- `docs/phase-0/ERX-WP-0.9-READINESS-REPORT-001.md` v0.2.0.
+- `docs/phase-0/ERX-WP-0.9-FORMAL-ACCEPTANCE-RECORD-001.md` v0.2.0 — DRAFT / NOT SIGNED.
+- `registers/risk-dependency-register.csv`: 9 residual + 79 gap risks.
+- `registers/wp-0.9-child-risk-linkage.csv`: 110 child links.
+- `scripts/validate_wp_0_9_risk_register.py` and `scripts/validate_wp_0_9_dependency_map.py` with GitHub Actions workflows.
 
-**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges: 75 same-phase and 61 cross-phase; plus 16 non-gap prerequisite/external references). Six tokens in three cycle pairs have documented joint-specification/contract dispositions. The remaining 146 are 71 same-phase, 59 cross-phase and 16 non-gap/external references; all remain semantically open. See `docs/phase-0/ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001.md` for the reconciled count baseline. The 79 underlying WP-0.7 gaps remain OPEN. 79 gap risks have LAEV-approved qualitative severity and provisional priority baseline; likelihood remains NOT_ASSESSED. Three cycles have documented semantic dispositions; 146 remaining dependency tokens have role/phase triage but remain under semantic review. Actual receiving-phase appointments remain pending. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
+**Current baseline:** 88 risks (9 WP-0.8 residual + 79 WP-0.7 gap risks); all 88 remain OPEN. Severity/priority baseline for 79 gap risks is LAEV-approved; likelihood remains NOT_ASSESSED. There are 152 dependency tokens: 6 cycle tokens already dispositioned and 146 remaining tokens individually proposed as 59 cross-phase, 71 same-phase and 16 external/non-gap references. The 146 proposals await LAEV approval; receiving-phase evidence, institutional appointments, residual-risk authority and independent review remain open. No mitigation effectiveness, probability, institutional acceptance or production readiness is claimed.
 
-**Acceptance:** READY FOR FORMAL REVIEW — NOT YET COMPLETED. Three cycles have a documented semantic disposition. Remaining gates: semantic validation of 146 role-triaged dependency tokens; confirm actual institutional execution-owner appointments or approved deferral; obtain institutional control evidence where required; complete and sign the formal acceptance record.
+**Acceptance:** ANALYTICAL/DOCUMENTARY DRAFT COMPLETE — FINAL WP-0.9 ACCEPTANCE NOT ISSUED. Remaining gates: LAEV semantic decision; receiving-phase contract/gate confirmation; institutional appointments and control evidence or authorized deferrals; risk acceptance by competent authorities; independent review; passing validators on final head; signed acceptance record.
 
 **Dependencies:** WP-0.6, WP-0.7 and WP-0.8 — COMPLETED / ACCEPTED within their recorded boundaries.
 

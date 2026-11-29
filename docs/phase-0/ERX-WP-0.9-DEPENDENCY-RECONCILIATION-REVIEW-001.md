@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-WP-0.9-DEPENDENCY-RECONCILIATION-REVIEW-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Date | 2026-11-29 |
 | Status | RECONCILIATION FINDINGS — SEMANTIC ACCEPTANCE OPEN |
 | Work package | WP-0.9 |
@@ -22,25 +22,28 @@ Record a reproducible reconciliation of the current dependency-map population ag
 - `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md`
 - `WORKPLAN-PHASE-0.md`
 
-The dependency map contains 152 data rows. Six tokens are the three previously dispositioned cycle pairs: ERX-DEP-001, ERX-DEP-003, ERX-DEP-005, ERX-DEP-006, ERX-DEP-009 and ERX-DEP-011. The remaining population is 146 rows.
+The dependency map contains 152 data rows. Six tokens are the three previously dispositioned cycle pairs: ERX-DEP-004, ERX-DEP-005, ERX-DEP-006, ERX-DEP-008, ERX-DEP-014 and ERX-DEP-015. The remaining population is 146 rows.
 
 ## 3. Reproduced current CSV classification
+
+The classification below is calculated from the 146 rows whose status is not `SOURCE_DECLARED — SEMANTICALLY DISPOSITIONED; NOT A PRECEDENCE EDGE`.
 
 | Current CSV dependency_type | Remaining rows |
 |---|---:|
 | REQUIREMENT_CROSS_PHASE | 59 |
-| REQUIREMENT_SAME_PHASE | 72 |
-| NON_GAP_PREREQUISITE_OR_EXTERNAL_REFERENCE | 15 |
+| REQUIREMENT_SAME_PHASE | 71 |
+| NON_GAP_PREREQUISITE_OR_EXTERNAL_REFERENCE | 16 |
 | **Total** | **146** |
 
-A referential check against `registers/requirements-traceability.csv` found no populated `target_requirement_id` in the remaining 146 rows that was absent from the requirement register.
+A referential check against `registers/requirements-traceability.csv` found no populated `target_requirement_id` among the remaining 146 rows that was absent from the requirement register. This is only an identifier-integrity check; it does not establish semantic relevance or authority.
 
-The 15 non-gap/external-reference tokens are:
+The 16 non-gap/external-reference tokens are:
 
 | Dependency | Source requirement | Exact source token |
 |---|---|---|
 | ERX-DEP-002 | ERX-REQ-UTXO-0001 | WP-0.7 source review |
 | ERX-DEP-007 | ERX-REQ-UTXO-0004 | DOC-ISS-010 |
+| ERX-DEP-009 | ERX-REQ-UTXO-0006 | Cryptography/serialization ADR required |
 | ERX-DEP-012 | ERX-REQ-UTXO-0008 | OTS interface specification |
 | ERX-DEP-022 | ERX-REQ-INT-0001 | Adapter specification |
 | ERX-DEP-023 | ERX-REQ-INST-0001 | WP-0.7 source review |
@@ -59,13 +62,13 @@ These are inventory facts, not semantic approval. Each external token still need
 
 ## 4. Reconciliation discrepancy
 
-The current CSV classifies the 146 remaining rows as 59 cross-phase, 72 same-phase and 15 external. The existing cycle-review narrative instead states 55 cross-phase and 91 same-phase/non-gap references.
+The canonical CSV row-level distribution for the 146 remaining tokens is 59 cross-phase, 71 same-phase and 16 non-gap/external. The previous draft of this report incorrectly stated 59/72/15 and omitted ERX-DEP-009 from the external-reference inventory. This version corrects that arithmetic and restores the omitted row.
 
-These distributions are not equivalent. The current CSV is the reproducible row-level population; the narrative count must be reconciled against it. No count is silently substituted and no source token is deleted.
+The existing cycle-review narrative instead states 55 cross-phase and 91 same-phase/non-gap references. That narrative remains inconsistent with the current CSV and must be reconciled against the canonical row-level population. No count is silently substituted and no source token is deleted.
 
 Required correction:
 1. Recompute all population totals from the canonical CSV.
-2. Reconcile the four-row cross-phase difference and the combined same-phase/external difference.
+2. Reconcile the cycle-review narrative's 55/91 split against the current 59/71/16 classification.
 3. Preserve the six cycle-token dispositions separately.
 4. Update the cycle review, dependency map, risk inventory, readiness report, acceptance record and Workplan consistently.
 5. Rerun structural validation and retain the output.
@@ -87,8 +90,9 @@ Where source text does not support a conclusion, retain `UNRESOLVED` and identif
 ## 6. Disposition
 
 - Structural population: REPRODUCED — 152 total, 6 cycle tokens, 146 remaining.
+- Remaining type distribution: 59 cross-phase, 71 same-phase, 16 non-gap/external.
 - Populated target requirement references: no dangling IDs found in the remaining population.
-- Current type distribution: 59 cross-phase, 72 same-phase, 15 external.
+- Previous draft arithmetic: CORRECTED — one omitted external token (ERX-DEP-009) and one same-phase/external count allocation error.
 - Existing narrative distribution: INCONSISTENT — correction required.
 - Semantic validation of the 146: OPEN.
 - Institutional appointments and external-source evidence: OPEN.

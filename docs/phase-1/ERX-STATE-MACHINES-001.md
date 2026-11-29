@@ -36,7 +36,7 @@ This is a normative model draft, not production implementation or authorization 
 
 | State ID | State | Meaning | Terminal |
 |---|---|---|---|
-| CALL-RECEIVED | RECEIVED | Authorized ingress event recorded and UTXO-01 issued; transfer not yet accepted | No |
+| CALL-RECEIVED | RECEIVED | Authorized ingress event recorded and UTXO-01 issued; operator contact outcome not yet finalized | No |
 | CALL-CONTACT | CONTACT_OUTCOME_RECORDED | Contact outcome is recorded under LAEV-approved SC-01 policy; UTXO-01 is consumed and UTXO-02 is created atomically | No |
 | CALL-DEVELOPMENT | DEVELOPMENT | Initial protocol and ongoing call development are recorded against active UTXO-02; no additional call UTXO is created | No |
 | CALL-CLOSED | CLOSED | Device-to-center communication disconnected; UTXO-03 issued and closure manifest sealed | Yes |
@@ -64,7 +64,7 @@ The communication disconnect is the terminal trigger for UTXO-03. Closure of the
 
 1. One CALL_ID identifies one incoming call lifecycle.
 2. UTXO-01 is created at most once for that CALL_ID.
-3. Transfer acceptance consumes UTXO-01 at most once.
+3. The contact-outcome transition consumes UTXO-01 at most once under the LAEV-approved SC-01 rule.
 4. UTXO-02 issuance follows the LAEV-approved SC-01 rule: accepted operator only (Option A), or recorded contact-attempt outcome including NO_RESPONSE (Option B). The output must never imply a human operator responded when none did.
 5. OTS-02 records the operator acceptance and initial-protocol phase. It may be COMPLETED, ACCEPTED_PROTOCOL_INCOMPLETE or NOT_REACHED depending on the events that actually occurred.
 6. Every communication disconnect produces exactly one UTXO-03 closure output.
@@ -127,9 +127,9 @@ The machines communicate only through explicit references and authorized events:
 - A call may be CLOSED while the CAD incident remains open.
 - A call can be handled without ERX if institutional fallback is active; such handling must not be falsely represented as an ERX-authorized transition.
 
-## 6. Open normative issue
+## 6. Open normative issue — SC-01
 
-The source model resolves this interval: authenticated operator acceptance consumes UTXO-01 and creates UTXO-02 immediately. Initial protocol and call development are events associated with the active UTXO-02; they do not create another call output. The implementation must align with this rule. No fourth call UTXO is introduced.
+The source documents conflict on whether UTXO-02 is created only after an identified operator accepts the call, or after any completed contact-attempt outcome including NO_RESPONSE. See ERX-SOURCE-CONFLICTS-001. The state machine's contact-outcome transition remains conditional on LAEV's decision. No fourth call UTXO is introduced.
 
 ## 7. Traceability
 
@@ -144,7 +144,7 @@ The source model resolves this interval: authenticated operator acceptance consu
 
 ## 8. Acceptance status
 
-WP-1.2 remains DRAFT / REVIEW REQUIRED. The call states are aligned to the three outputs in the source model; remaining source traceability, transition completeness and policy review are required.
+WP-1.2 remains DRAFT / REVIEW REQUIRED. The two independent machines are drafted; SC-01 and the retry/rerouting consequences remain open for LAEV.
 
 ---
 End of ERX-STATE-MACHINES-001.

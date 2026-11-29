@@ -1,5 +1,5 @@
 decision_id,title,status,decision_authority,source_candidate,version
-ERX-ADR-001,"Three call UTXO stages and single-use transitions",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-001,0.5.0
+ERX-ADR-001,"Three call UTXO stages and single-use transitions",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-001,0.6.0
 ERX-ADR-002,"Independent operator availability UTXO lifecycle",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-002,0.4.0
 ERX-ADR-003,"Three phase JSON manifests sequential logs and OTS",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-003,0.5.0
 ERX-ADR-004,"Institutional endpoint regional routing and operator authentication",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-004,0.4.0

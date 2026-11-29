@@ -265,7 +265,7 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 
 ### WP-0.8 — Architecture Decision Register (ADR)
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_PROGRESS — initial architecture baseline corrected on 2026-11-29 to match UTXO-911-001 v1.0 and LAEV's clarified operational flow. Eight ADRs are at v0.3.0; all remain PENDING / NOT APPROVED. See `docs/decisions/ERX-WP-0.8-INITIATION-AND-WORKPLAN-001.md`.
+**Execution status:** IN_PROGRESS — eight ADR directions formally ADOPTED — SCOPE-LIMITED by LAEV on 2026-11-29; final WP-0.8 acceptance remains pending. ADR-001–008 are v0.4.0. See `docs/decisions/ERX-WP-0.8-LAEV-DECISION-RECORD-001.md` and `registers/decision-register.csv`.
 
 **Controlling requirement baseline**
 - Each incoming call has exactly three call UTXO stages and three corresponding OTS commitments.
@@ -281,16 +281,16 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 - [x] 0.8.3 Context recorded in all eight ADR drafts.
 - [x] 0.8.4 Decision problems recorded.
 - [x] 0.8.5 Alternatives recorded.
-- [ ] 0.8.6 Formal decisions adopted or explicitly left pending by LAEV.
+- [x] 0.8.6 Formal adoption of the eight ADR directions recorded by LAEV on 2026-11-29; incomplete/aborted-call handling explicitly remains open.
 - [x] 0.8.7 Rationale documented.
 - [x] 0.8.8 Consequences and dependencies documented.
-- [x] 0.8.9 Approved decisions distinguished from pending decisions.
+- [x] 0.8.9 Adopted decisions distinguished from deferred technical specifications and unresolved cross-cutting policy.
 - [x] 0.8.10 Pending decisions identified.
 - [x] 0.8.11 History and superseded versions retained in ADR histories.
 
 **Deliverables:** eight ADRs in `docs/decisions/`, `registers/decision-register.csv`, and the controlling clarification `ERX-WP-0.8-CLARIFICATION-001-UTXO-OTS-BOUNDARY.md`.
 
-**Acceptance:** all eight ADRs map to the eight decision candidates; register versions/statuses match; the three-call-UTXO/three-OTS model and separate availability lifecycle are consistent; no pending decision is represented as approved. WP-0.8 cannot close until LAEV resolves the pending decisions and all required review evidence is recorded.
+**Acceptance:** all eight ADRs map to the eight decision candidates; ADR v0.4.0 and the decision register record LAEV's scope-limited adoption; the three-call-UTXO/three-OTS model and separate availability lifecycle are consistent; deferred technical specifications and the unresolved incomplete/aborted-call policy remain explicit. WP-0.8 cannot close until the incomplete/aborted-call policy is resolved, final traceability/consistency and CI checks pass, and acceptance/closeout evidence is recorded.
 
 **Dependencies:** WP-0.3, WP-0.6, WP-0.7.
 

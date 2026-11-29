@@ -1,0 +1,21 @@
+name: WP-0.8 ERX UTXO conformance tests
+on:
+  push:
+    branches: [wp-0.8-conformance-closeout]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'erx_utxo/**'
+      - 'tests/**'
+      - '.github/workflows/wp-0.8-utxo-prototype.yml'
+      - '.github/workflows/wp-0.8-conformance.yml'
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run UTXO conformance tests
+        run: python -m unittest discover -s tests -v

@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.1.0 |
-| Status | TECHNICAL REVIEW — RECOMMENDATIONS ONLY / LAEV DECISIONS PENDING |
+| Version | 0.2.0 |
+| Status | TECHNICAL REVIEW — EIGHT ADR DIRECTIONS ADOPTED; CLOSEOUT GATES PENDING |
 | Work package | WP-0.8 — Architecture Decision Register |
 | Date | 2026-11-29 |
 | Authority | LAEV |
@@ -11,7 +11,7 @@
 
 ## 1. Purpose
 
-Record a bounded engineering review of ADR-001 through ADR-008 v0.3.0. This review identifies coherent implementation directions and unresolved decision variables. It does not adopt any ADR on LAEV's behalf. All eight ADR statuses remain PENDING until LAEV approves or rejects the exact alternatives and the register is updated.
+Record a bounded engineering review of ADR-001 through ADR-008. LAEV adopted the recommended directions on 2026-11-29; ADRs and decision register are now v0.4.0 / ADOPTED_SCOPE_LIMITED. This review retains all deferred technical decisions and the unresolved incomplete/aborted-call policy.
 
 ## 2. Controlling requirements
 
@@ -30,14 +30,14 @@ The review preserves the controlling sources: UTXO-911-001 v1.0, ERX-PROT-001 v1
 
 | ADR | Review finding | Recommended direction for LAEV's consideration | Decision still required |
 |---|---|---|---|
-| ADR-001 — Call UTXO lifecycle | Three-stage model is consistent across the source set and clarification. | Adopt the three defined call stages; keep intermediate events in the call log; specify exact predecessor/successor transaction envelope in the later implementation specification. | Formal adoption of transition semantics and treatment of incomplete/aborted calls. |
-| ADR-002 — Agent availability | Correctly separated from call lifecycle. | Adopt explicit ONLINE/OFFLINE after call closure, gated by institutional readiness; one availability output consumed once on assignment. | State vocabulary, expiry/lease, revocation and recovery details. |
-| ADR-003 — Manifests, log and OTS | Three manifests and one ordered call log preserve the three-phase model. | Adopt three phase manifests; keep canonicalization, digest, signature and OTS worker contracts as explicit later decisions. | Exact schema, canonical JSON profile, hash/signature envelope, outbox/retry policy. |
-| ADR-004 — Institutional identity | Endpoint, region, operator, workstation and protocol authority are separate trust claims. | Use institution-managed trust roots and signed source events; do not select a cryptographic algorithm or certificate format before institutional interoperability review. | Trust-anchor governance, credential profile, revocation, key custody and event-time validation. |
-| ADR-005 — Regional/inter-center transfer | Transfer acceptance is a real telecom event; ambiguous acknowledgement risks dual ownership. | Initial demonstrator should remain within one institutional authority domain. Defer cross-center federation until mutual authentication, destination acceptance, origin relinquishment, timeout and partition handling are specified. | Single-use transfer capability vs institution-controlled coordinator; cross-center finality and fallback. |
-| ADR-006 — Atomicity and recovery | Atomic local spend and append-only log are necessary but not enough for anti-rollback recovery. | Keep consumption, successor creation, event, idempotency result and outbox in one authoritative transaction. Require restore quarantine and reconciliation against a trusted monotonic checkpoint before writes resume. | Production store, replication, checkpoint authority, RPO/RTO, backup and retention. |
-| ADR-007 — Independent verifier | UTXO, identity, log and OTS are independent verification dimensions. | Build a standalone verifier that reports VALID, INVALID, INCOMPLETE, UNVERIFIABLE and NOT_APPLICABLE separately; OTS pending must not invalidate a call. | Evidence-bundle format, trust-root distribution, supported schema versions and report contract. |
-| ADR-008 — Consensus boundary | The initial single-institution prototype does not need distributed consensus to demonstrate single-use state. | Keep the initial demonstrator under one institution-controlled transactional authority. Defer any consensus protocol until the topology requires it and ADR-005 is settled. | Explicit single-institution scope adoption and conditions for later federation. |
+| ADR-001 — Call UTXO lifecycle | Three-stage model is consistent across the source set and clarification. | Adopt the three defined call stages; keep intermediate events in the call log; specify exact predecessor/successor transaction envelope in the later implementation specification. | Incomplete/aborted-call handling remains open; transaction envelope deferred. |
+| ADR-002 — Agent availability | Correctly separated from call lifecycle. | Adopt explicit ONLINE/OFFLINE after call closure, gated by institutional readiness; one availability output consumed once on assignment. | State vocabulary, expiry/lease, revocation and recovery details deferred. |
+| ADR-003 — Manifests, log and OTS | Three manifests and one ordered call log preserve the three-phase model. | Adopt three phase manifests; keep canonicalization, digest, signature and OTS worker contracts as explicit later decisions. | Exact schema, canonical JSON profile, hash/signature envelope, outbox/retry policy deferred. |
+| ADR-004 — Institutional identity | Endpoint, region, operator, workstation and protocol authority are separate trust claims. | Use institution-managed trust roots and signed source events; do not select a cryptographic algorithm or certificate format before institutional interoperability review. | Trust-anchor governance, credential profile, revocation, key custody and event-time validation deferred. |
+| ADR-005 — Regional/inter-center transfer | Transfer acceptance is a real telecom event; ambiguous acknowledgement risks dual ownership. | Initial demonstrator should remain within one institutional authority domain. Defer cross-center federation until mutual authentication, destination acceptance, origin relinquishment, timeout and partition handling are specified. | Cross-center authority, finality and fallback deferred; initial demonstrator remains single authority domain. |
+| ADR-006 — Atomicity and recovery | Atomic local spend and append-only log are necessary but not enough for anti-rollback recovery. | Keep consumption, successor creation, event, idempotency result and outbox in one authoritative transaction. Require restore quarantine and reconciliation against a trusted monotonic checkpoint before writes resume. | Production store, replication, checkpoint authority, RPO/RTO, backup and retention deferred. |
+| ADR-007 — Independent verifier | UTXO, identity, log and OTS are independent verification dimensions. | Build a standalone verifier that reports VALID, INVALID, INCOMPLETE, UNVERIFIABLE and NOT_APPLICABLE separately; OTS pending must not invalidate a call. | Evidence-bundle format, trust-root distribution, supported schema versions and report contract deferred. |
+| ADR-008 — Consensus boundary | The initial single-institution prototype does not need distributed consensus to demonstrate single-use state. | Keep the initial demonstrator under one institution-controlled transactional authority. Defer any consensus protocol until the topology requires it and ADR-005 is settled. | Multi-center consensus conditions remain deferred. |
 
 ## 4. Decisions that cannot be made by implementation
 
@@ -60,18 +60,18 @@ The existing UTXO prototype on branch `wp-0.8-bitcoin-utxo-adaptation` is a sepa
 
 | Requirement | Current evidence | Status |
 |---|---|---|
-| Eight decision candidates mapped one-to-one to ADRs | ADR-001..008 v0.3.0 | RECORDED |
-| Decision register synchronized | `registers/decision-register.csv` | RECORDED — verify against final branch head |
+| Eight decision candidates mapped one-to-one to ADRs | ADR-001..008 v0.4.0 | RECORDED |
+| Decision register synchronized | `registers/decision-register.csv` v0.4.0 | RECORDED — final-head verification pending |
 | Three call UTXOs / three OTS model consistent | ADRs + clarification + errata | RECORDED |
 | Availability lifecycle separate | ADR-002 and clarification | RECORDED |
 | Alternatives and rationale documented | Eight ADR drafts | RECORDED |
-| Formal LAEV decisions | No explicit approval/rejection record for each ADR in this work package | PENDING |
-| WP-0.8 acceptance and closeout evidence | Not issued | PENDING |
+| Formal LAEV decisions | Decision record v0.2.0 + eight ADR v0.4.0 approvals | ADOPTED — SCOPE-LIMITED |
+| Incomplete/aborted-call policy | Not selected by LAEV in this authorization | OPEN — BLOCKS FINAL CLOSEOUT |
 | CI and PR checks on final head | Current branch checks must be refreshed after last commit | PENDING |
 
 ## 7. Recommendation
 
-Do not merge or mark WP-0.8 complete yet. The document and requirement baseline is prepared, but activity 0.8.6 remains open. The next required input is LAEV's explicit decision for ADR-001 through ADR-008. After those decisions are recorded, synchronize the register, run the final traceability/consistency gate, and prepare the WP-0.8 acceptance record. Phase 0 WP-0.9 through WP-0.12 and formal Phase 0 closure remain separate dependencies.
+The eight ADR directions are now formally adopted on a scope-limited basis. Do not mark WP-0.8 complete yet: the incomplete/aborted-call policy remains unresolved, final traceability/consistency and CI checks must be completed on the final branch head, and acceptance/closeout evidence has not been issued. WP-0.9 through WP-0.12 and formal Phase 0 closure remain separate dependencies.
 
 ## 8. Limitations
 

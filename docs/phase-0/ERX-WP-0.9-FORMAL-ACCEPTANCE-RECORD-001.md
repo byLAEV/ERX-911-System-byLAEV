@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.1.0 |
 | Date | 2026-11-29 |
-| Status | DRAFT — NOT SIGNED / NOT ACCEPTED |
+| Status | DRAFT — RATING BASELINE APPROVED; WP-0.9 NOT YET ACCEPTED |
 | Work package | WP-0.9 — Risk and Dependency Register |
 | Acceptance authority | LAEV |
 
@@ -26,7 +26,7 @@ The WP-0.9 documentary package is submitted for formal review. The available rep
 
 ## 3. Exceptions preventing unconditional acceptance
 
-1. LAEV's final approval of the provisional severity and priority assessments is not yet recorded.
+1. LAEV approved the 79 provisional severity/priority classifications as the WP-0.9 baseline on 2026-11-29. Likelihood remains NOT_ASSESSED.
 2. The remaining cross-phase edges and non-gap prerequisite/external references require semantic review.
 3. Actual institutional execution owners and risk-accepting authorities have not been appointed in the repository evidence.
 4. Institutional control evidence and independent external assurance are not supplied.
@@ -35,7 +35,7 @@ The WP-0.9 documentary package is submitted for formal review. The available rep
 
 ## 4. Recommended disposition
 
-**READY FOR FORMAL REVIEW — ACCEPTANCE DEFERRED.**
+**READY FOR FORMAL REVIEW — RATING BASELINE APPROVED; ACCEPTANCE DEFERRED.**
 
 WP-0.9 may be marked COMPLETED only after the exceptions above are resolved or explicitly accepted as deferred residual conditions by an authorized, named authority, with owner, due date, fallback and review date. Any deferred item must remain visible in the risk register.
 
@@ -54,3 +54,10 @@ WP-0.9 may be marked COMPLETED only after the exceptions above are resolved or e
 **Approved baseline commit:** ______________________________
 
 **Conditions / exceptions:** ______________________________
+
+
+## 6. Baseline approval addendum
+
+LAEV approval of the qualitative rating baseline is recorded on 2026-11-29. This resolves the rating-baseline approval gate only. It does not constitute final acceptance of WP-0.9 or acceptance of operational residual risks. The remaining institutional, dependency-semantic, control-evidence and named-authority gates remain open.
+
+Implementation configurability is permitted under version control and audit requirements: retain the approved baseline, preserve change history, require a reason and evidence for each change, and prohibit silent closure or deletion of open risks.

@@ -12,6 +12,8 @@ for x in edges:
  if x["source_requirement_id"] not in gaps: errors.append(f"Unknown source {x['source_requirement_id']}")
  if x["target_requirement_id"] and x["target_requirement_id"] not in gaps: errors.append(f"Unknown target {x['target_requirement_id']}")
  if not x["source_dependency_text"]: errors.append(f"Empty source dependency {x['dependency_id']}")
+ expected="REQUIREMENT_CROSS_PHASE" if x["target_requirement_id"] and x["source_phase"]!=x["target_phase"] else "REQUIREMENT_SAME_PHASE" if x["target_requirement_id"] else "NON_GAP_PREREQUISITE_OR_EXTERNAL_REFERENCE"
+ if x["dependency_type"]!=expected: errors.append(f"Wrong edge type {x['dependency_id']}")
 if errors:
  print("WP-0.9 DEPENDENCY MAP: FAIL");print("\n".join(errors));sys.exit(1)
-print(f"WP-0.9 DEPENDENCY MAP: PASS — {len(gaps)} gap sources; {len(edges)} source-declared dependency tokens; {sum(bool(x['target_requirement_id']) for x in edges)} direct gap edges.")
+print(f"WP-0.9 DEPENDENCY MAP: PASS — {len(gaps)} gap sources; {len(edges)} dependency tokens; {sum(bool(x['target_requirement_id']) for x in edges)} direct gap edges.")

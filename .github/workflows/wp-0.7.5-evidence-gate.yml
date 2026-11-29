@@ -7,6 +7,10 @@ on:
       - wp-0.7-unified-reconciliation
     paths:
       - "registers/wp-0.7.5-*.csv"
+      - "registers/requirements-traceability.csv"
+      - "registers/requirement-identification-register.csv"
+      - "WORKPLAN-PHASE-0.md"
+      - "docs/phase-0/**"
       - "scripts/validate_wp_0_7_5.py"
       - ".github/workflows/wp-0.7.5-evidence-gate.yml"
   pull_request:

@@ -89,7 +89,7 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 
 ### WP-0.1 — Phase 0 Definition and Rationale
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** APPROVED / baseline activities recorded; not separately declared COMPLETED.
+**Execution status:** COMPLETED / ACCEPTED — 2026-11-29; formal closeout record consolidates Charter approval dated 2026-11-23.
 
 **Activities**
 - [x] 0.1.1 Phase identification.
@@ -103,7 +103,7 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 - [x] 0.1.9 Completion criteria.
 
 **Deliverable:** `docs/phase-0/ERX-PHASE-0-CHARTER-001.md`  
-**Acceptance:** SATISFIED for WP-0.1 through LAEV's express approval of Charter version 1.0.0. WP-0.1 is APPROVED; it is not declared COMPLETED until evidence and the tracking record are consolidated under Phase 0 controls.  
+**Acceptance:** SATISFIED for WP-0.1 through LAEV's express approval of Charter version 1.0.0. WP-0.1 is COMPLETED / ACCEPTED — 2026-11-29; see ERX-WP-0.1-COMPLETION-RECORD-001.  
 **Input:** Phase 0 breakdown defined by LAEV.
 
 ### WP-0.2 — Identification and Consolidation of Foundational Materials
@@ -441,7 +441,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 | ID | Work Package | Status | Owner | Evidence | Notes |
 |---|---|---|---|---|---|
-| WP-0.1 | Definition and Rationale | APPROVED | LAEV | [ERX-PHASE-0-CHARTER-001 v1.0.0](docs/phase-0/ERX-PHASE-0-CHARTER-001.md) · express approval 2026-11-23 | Four technical adjustments incorporated; WP-0.1 approved, not declared COMPLETED. |
+| WP-0.1 | Definition and Rationale | COMPLETED / ACCEPTED | LAEV | [Charter v1.0.0](docs/phase-0/ERX-PHASE-0-CHARTER-001.md) · [Completion record](docs/phase-0/ERX-WP-0.1-COMPLETION-RECORD-001.md) | LAEV express approval 2026-11-23 consolidated into formal closeout 2026-11-29; no implementation or Phase 1 authorization. |
 | WP-0.2 | Foundational Materials | APPROVED | LAEV | [Source inventory](docs/foundational/ERX-FOUNDATIONAL-MATERIAL-REGISTER-001.md) · [CSV register](registers/foundational-material-register.csv) · [Cross-reference map](docs/foundational/ERX-SOURCE-CROSS-REFERENCE-MAP-001.md) · [Archive procedure](docs/foundational/ERX-FOUNDATIONAL-ARCHIVE-PROCEDURE-001.md) · [Completion dossier](docs/phase-0/ERX-WP-0.2-COMPLETION-DOSSIER-001.md) | Five originals archived in `docs/` and byte-identity verified; DOC-ISS-008 resolved; LAEV expressly accepted WP-0.2 baseline on 2026-11-23. A post-approval text source `docs/Consenso ERX byLAEV` confirms ERX-CONSENSUS-001 v0.1 identity/content; DOC-ISS-011 tracks proposal status and operational completeness; ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED (DOC-ISS-003). |
 | WP-0.3 | Document Hierarchy | APPROVED — execution COMPLETED / ACCEPTED | LAEV | [Decision record v1.0.0](docs/phase-0/ERX-WP-0.3-LAEV-DECISION-RECORD-001.md) · [Completion matrix v1.0.2](docs/phase-0/ERX-WP-0.3-DELIVERABLE-COMPLETION-MATRIX-001.md) · [Execution record v1.0.1](docs/phase-0/ERX-WP-0.3-EXECUTION-RECORD-001.md) · [Acceptance readiness v1.0.0](docs/phase-0/ERX-WP-0.3-ACCEPTANCE-READINESS-REPORT-001.md) · [Final internal audit v1.0.3](docs/phase-0/ERX-WP-0.3-AUDIT-REPORT-001.md) · [Issue register](docs/phase-0/ERX-DOCUMENT-ISSUE-REGISTER-001.md) · [CSV](registers/document-issue-register.csv) | DP-01–DP-09 recorded; DOC-ISS-001–011 dispositioned; DOC-ISS-003 bounded limitation; DOC-ISS-010/011 deferred; ERX-CONSENSUS-001 remains proposal; no external audit or operational approval claimed. |
 | WP-0.4 | Document Control | APPROVED — execution COMPLETED / ACCEPTED | LAEV | [Approved baseline](docs/phase-0/ERX-DOCUMENT-CONTROL-001.md) · [Approval record](docs/phase-0/ERX-WP-0.4-APPROVAL-RECORD-001.md) · [Closeout audit](docs/phase-0/ERX-WP-0.4-CLOSEOUT-AUDIT-001.md) | WP-0.4 has its own approval/closeout record; WP-0.3 is now accepted. External independent review remains deferred under WP-0.4's approved record, not represented as performed. |

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | TECHNICAL REVIEW — EIGHT ADR DIRECTIONS ADOPTED; CLOSEOUT GATES PENDING |
 | Work package | WP-0.8 — Architecture Decision Register |
 | Date | 2026-11-29 |
@@ -11,7 +11,7 @@
 
 ## 1. Purpose
 
-Record a bounded engineering review of ADR-001 through ADR-008. LAEV adopted the recommended directions on 2026-11-29; ADRs and decision register are now v0.4.0 / ADOPTED_SCOPE_LIMITED. This review retains deferred technical decisions and incorporates LAEV's clarification that every device-to-center disconnect triggers UTXO-03/OTS-03, while unoccurred earlier stages are marked NOT_REACHED.
+Record a bounded engineering review of ADR-001 through ADR-008. LAEV adopted the recommended directions on 2026-11-29; ADRs and decision register are now v0.4.0 / ADOPTED_SCOPE_LIMITED. This review retains deferred technical decisions and incorporates LAEV's clarification that every device-to-center disconnect triggers UTXO-03/OTS-03, while unoccurred earlier stages are marked NOT_REACHED; OTS-02 timestamps the phase-02 NOT_REACHED manifest to preserve the three OTS commitments, without creating a false UTXO-02.
 
 ## 2. Controlling requirements
 
@@ -30,7 +30,7 @@ The review preserves the controlling sources: UTXO-911-001 v1.0, ERX-PROT-001 v1
 
 | ADR | Review finding | Adopted direction (scope-limited) | Decision still required |
 |---|---|---|---|
-| ADR-001 — Call UTXO lifecycle | Three-stage model is consistent across the source set and clarification. | Adopt the three defined call stages; keep intermediate events in the call log; specify exact predecessor/successor transaction envelope in the later implementation specification. | Disconnect closure rule resolved by LAEV: any disconnect triggers UTXO-03/OTS-03; unoccurred stages are NOT_REACHED. Transaction envelope deferred. |
+| ADR-001 — Call UTXO lifecycle | Three-stage model is consistent across the source set and clarification. | Adopt the three defined call stages; keep intermediate events in the call log; specify exact predecessor/successor transaction envelope in the later implementation specification. | Disconnect closure rule resolved by LAEV: any disconnect triggers UTXO-03/OTS-03; unoccurred stages are NOT_REACHED. OTS-02 timestamps either COMPLETED or NOT_REACHED phase-02 evidence; UTXO-02 only exists on actual protocol completion. Transaction envelope deferred. |
 | ADR-002 — Agent availability | Correctly separated from call lifecycle. | Adopt explicit ONLINE/OFFLINE after call closure, gated by institutional readiness; one availability output consumed once on assignment. | State vocabulary, expiry/lease, revocation and recovery details deferred. |
 | ADR-003 — Manifests, log and OTS | Three manifests and one ordered call log preserve the three-phase model. | Adopt three phase manifests; keep canonicalization, digest, signature and OTS worker contracts as explicit later decisions. | Exact schema, canonical JSON profile, hash/signature envelope, outbox/retry policy deferred. |
 | ADR-004 — Institutional identity | Endpoint, region, operator, workstation and protocol authority are separate trust claims. | Use institution-managed trust roots and signed source events; do not select a cryptographic algorithm or certificate format before institutional interoperability review. | Trust-anchor governance, credential profile, revocation, key custody and event-time validation deferred. |

@@ -71,3 +71,8 @@
 ## 5. Remaining work
 
 LAEV review of the proposed rating framework; individual consequence-chain validation; existing-control inventory; priority decisions; institutional execution-owner appointments; semantic dependency review; cross-risk duplication and aggregation review; final completion matrix and acceptance record.
+
+
+## 6. Existing controls versus proposed mitigation
+
+The combined risk register now contains separate fields for existing controls, control evidence, residual exposure and review date. Prototype-only controls are not represented as production controls. Where the accepted baseline does not evidence a control, the record states NOT_EVIDENCED_IN_ACCEPTED_WP-0.7_BASELINE rather than claiming the control does not exist anywhere.

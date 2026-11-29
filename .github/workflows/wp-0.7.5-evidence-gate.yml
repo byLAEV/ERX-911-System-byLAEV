@@ -10,6 +10,8 @@ on:
       - "registers/requirements-traceability.csv"
       - "registers/requirement-identification-register.csv"
       - "registers/wp-0.7-individual-phase-allocation.csv"
+      - "registers/wp-0.7-individual-phase-review.csv"
+      - "registers/wp-0.7-individual-gap-applicability.csv"
       - "registers/wp-0.7-individual-verification-mapping.csv"
       - "WORKPLAN-PHASE-0.md"
       - "docs/phase-0/**"

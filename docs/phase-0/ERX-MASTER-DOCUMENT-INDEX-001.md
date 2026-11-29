@@ -203,3 +203,20 @@ The canonical registers now contain 85 source candidates and 110 individual reco
 ## Controlling unified reconciliation — 2026-11-28
 
 85 source candidates and 110 individual records are present in the unified canonical registers. WP-0.7.5 technical evidence gate passed at 85/110 (run #105; a subsequent branch-wide run validates the synchronized documents). 79 specification gaps are recorded and all 79 are phase-routed; six additional candidates have evidence-backed no-gap dispositions. WP-0.7.9 and candidate-level WP-0.7.10 are completed; overall WP-0.7 acceptance, 79 specification-gap closures, eight open decisions, child-level phase mapping, verification-criteria approval/execution and LAEV baseline approval remain open. This section supersedes the earlier 82/107 current-state snapshot; historical dated entries remain for lineage.
+
+## 18. Controlling Phase 0 closeout snapshot — 2026-11-29
+
+This section supersedes earlier dated work-package status snapshots where they conflict. The current Workplan and exact acceptance records remain the operational status authority.
+
+- WP-0.1: COMPLETED / ACCEPTED — 2026-11-29; formal closeout record `ERX-WP-0.1-COMPLETION-RECORD-001` consolidates LAEV's Charter v1.0.0 approval dated 2026-11-23.
+- WP-0.2: APPROVED / accepted foundational baseline; five original PDFs preserved and integrity-verified; ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED.
+- WP-0.3 through WP-0.8: COMPLETED / ACCEPTED within their recorded scope and limitations. WP-0.7 has 79 open specification gaps routed to later phases; verification criteria are approved for planning, not executed. WP-0.8 remains scope-limited, with production cryptography, institutional credentials, live OTS, distributed consensus and telecom/CAD integration deferred.
+- WP-0.9: IN_PROGRESS. LAEV approved severity/provisional-priority baseline for 79 gap risks; likelihood remains NOT_ASSESSED; 79 gap risks remain OPEN; 146 dependency tokens remain semantically unvalidated despite role/phase triage; institutional appointments/control evidence and formal acceptance remain open.
+- WP-0.10: IN_PROGRESS. Governance model v0.1.0 and role-based RACI merged; LAEV approval, independent reviewer appointment/review and institutional role appointments remain open.
+- WP-0.11: IN_PROGRESS. Version/change-control procedure v0.1.0 and initial change log merged; LAEV approval and full historical reconciliation remain open.
+- WP-0.12: IN_PROGRESS. Preliminary compliance report and closure-record template are present; full verification and LAEV closure decision remain open.
+
+New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance model, WP-0.11 change-control procedure/log, WP-0.12 preliminary compliance/closure records and WP-0.1 completion record. Earlier duplicate paths IDX-096/IDX-099 and IDX-097/IDX-100 are retained as explicit historical/superseded lineage; IDX-099/IDX-100 are the controlling current records for those document paths.
+
+**Phase 0 status: OPEN — NOT READY FOR FORMAL CLOSURE.** No independent audit, institutional residual-risk acceptance or Phase 1 authorization is claimed.
+

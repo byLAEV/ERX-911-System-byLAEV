@@ -4,7 +4,7 @@
 | Control field | Value |
 |---|---|
 | Document ID | ERX-UTXO-ENGINE-001 |
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Status | WORKING DRAFT — WP-1.1 — REVIEW REQUIRED |
 | Project | ERX byLAEV — 911 Double-Spend System |
 | Phase / Work Package | Phase 1 — WP-1.1 |
@@ -216,6 +216,7 @@ Acceptance of this document requires explicit LAEV disposition of the field sema
 |---|---|---|
 | 0.1.0 | 2026-11-29 | Initial Phase 1 WP-1.1 draft prepared from the Roadmap, foundational sources, adopted ADRs and existing reference code |
 | 0.1.1 | 2026-11-29 | Added drafting provenance and explicit OTS-01 phase-manifest finalization issue for WP-1.3 |
+| 0.1.2 | 2026-11-29 | Clarified that the active call output remains unspent through transfer acceptance; automatic disconnect consumes the last active call output to create UTXO-03; next agent-availability cycle is a separate conditional output |
 
 ---
 End of ERX-UTXO-ENGINE-001.

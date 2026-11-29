@@ -4,7 +4,7 @@ import json
 from erx_utxo import ERXUTXOEngine
 
 def run_scenario(database: str = ":memory:") -> dict:
-    engine = ERXUTXOEngine(database)
+    engine = ERXUTXOEngine(database, allow_unsafe_test_authorizations=True)
     try:
         incoming = engine.receive_call(event_id="lab-call-001-received", call_id="LAB-CALL-001", endpoint_id="SIMULATED-911-INGRESS", destination_id="SIMULATED-CENTER-A", endpoint_authorized=True, destination_authorized=True, payload={"environment": "SYNTHETIC", "scenario": "NORMAL_CALL"})
         accepted = engine.accept_transfer(event_id="lab-call-001-accepted", call_id="LAB-CALL-001", previous=incoming["utxo"], destination_acceptance_authorized=True, payload={"route_id": "SIMULATED-ROUTE-A"})

@@ -1,80 +1,56 @@
-# ERX-ADR-003 — JSON manifests, UTXO references and OTS evidence boundary
+# ERX-ADR-003 — Three phase JSON manifests, sequential logs and OTS evidence
 
 | Field | Value |
 |---|---|
-| Version | 0.2.0 |
-| Status | PENDING — SCHEMA DESIGN REQUIRED; NOT APPROVED |
+| Version | 0.3.0 |
+| Status | PENDING — THREE-MANIFEST MODEL CLARIFIED; SCHEMA NOT APPROVED |
 | Authority | LAEV |
 | Date | 2026-11-29 |
 
-## 1. Controlling requirement
-Each of the three call UTXO stages has one corresponding JSON evidence manifest and OTS commitment:
-- **OTS-01:** receipt/waiting and authorized 911 receiving/routing evidence.
-- **OTS-02:** authenticated operator acceptance, self-identification and initial protocol evidence.
-- **OTS-03:** conversation closure and final call manifest.
+## 1. Governing requirement
+Every individual 911 call has three phase UTXOs and three corresponding OTS evidence commitments. The call's sequential log begins at incoming-call reception/authorized transfer and grows through operator protocol, caller declaration, dialogue, agent responses/actions and closure. OTS receives commitments to the phase-specific JSON manifests asynchronously.
 
-UTXO controls operational transitions. OTS is a subsequent evidence seal for the manifest commitment. OTS alone does not authenticate the endpoint/operator or prove the manifest's claims.
-
-## 2. Decision problem
-Define manifest structure, canonical serialization, unique identifiers, UTXO references, signature coverage, hash calculation, privacy boundary and OTS linkage without circular dependencies.
-
-## 3. Proposed manifest families
-| Manifest | Minimum evidence purpose | UTXO | OTS |
+## 2. Manifest mapping
+| Manifest | UTXO | OTS | Required evidence purpose |
 |---|---|---|---|
-| call-reception.json | Unique call/session ID; receiving institution/endpoint identity reference; routing evidence reference; reception/waiting timestamps; location-resolution status/reference; schema version | UTXO-01 | OTS-01 |
-| operator-protocol.json | Same call/session reference; operator/workstation credential references; acceptance event; self-identification/protocol milestone references; ordered declaration/intake-start events | UTXO-02 | OTS-02 |
-| call-closure.json | Same call/session reference; terminal conversation event; closure time; final event-sequence reference; prior manifest commitments and UTXO transition references | UTXO-03 | OTS-03 |
+| call-01-reception-transfer.json | UTXO-01 | OTS-01 | Unique request; reception; institutional 911 endpoint; regional authorized destination/operator routing; transfer/bypass result; event times; location status/reference; transition references |
+| call-02-operator-protocol.json | UTXO-02 | OTS-02 | Same CALL_ID/SESSION_ID; authenticated operator and workstation; operator acceptance; spoken name/presentation; required initial protocol milestones; beginning of declaration/intake; ordered log references |
+| call-03-conversation-closure.json | UTXO-03 | OTS-03 | Same call/session; ordered dialogue/declaration/agent response/action log references; end event; closure reason/time; prior phase commitments and transition references |
 
-This is a minimum proposal, not a finalized JSON Schema. Field names, required/optional status, timestamp source, canonicalization, signature envelope and privacy policy remain undecided.
+Field names, required/optional status, canonical serialization, signatures, privacy classification and JSON Schema remain to be approved. Do not infer that raw audio/transcript or precise location should be placed in a public OTS payload; OTS should receive only the cryptographic commitment, with sensitive source records retained under institutional controls.
 
-## 4. Alternatives
-1. Event manifests contain operational evidence; UTXO records contain transaction identity/state and commitments/references.
-2. Duplicate selected fields in manifest and UTXO record.
-3. One canonical envelope with typed transaction and evidence sub-objects.
+## 3. Sequential event log
+- The log is append-only and linked to one CALL_ID and SESSION_ID.
+- Every event has a unique event ID, sequence number, event type, event time/source, issuer/actor reference, authorization reference and prior-event/hash reference as appropriate.
+- Reception, routing and bypass success/failure are distinct events.
+- Operator presentation and protocol milestones are recorded in order.
+- Caller declaration, dialogue, operator responses, screen/form inputs, location updates, dispatch references and technical incidents are events in the same call log; they do not create additional call UTXOs.
+- The closure manifest commits to the final ordered log or its authenticated digest/root and links the prior phase manifests.
+- Corrections append a superseding/correction event; prior records remain preserved.
 
-## 5. Required data/integrity constraints
-- A unique call/session ID links all three manifests and UTXO stages.
-- Each manifest identifies schema version and evidence stage.
-- Canonical bytes are fixed before hashing/signing/OTS submission.
-- Exact signed bytes and commitment order must avoid circularity.
-- UTXO transition identity and predecessor/successor references are independently verifiable.
-- OTS proof references the exact manifest commitment; it is not an input to the emergency call transition.
-- Corrections create new linked manifests; prior commitments remain preserved.
-- Caller identity, exact location, medical data, audio and transcript remain under institutional access/retention controls. Public OTS metadata contains commitments, not raw sensitive content.
-- OTS pending/retrying/unavailable is an evidence status separate from call state.
+## 4. OTS sequencing and non-interference
+After each phase manifest is finalized and committed locally, queue its exact canonical-byte commitment for OTS. OTS-01, OTS-02 and OTS-03 may be confirmed later. Store submission/confirmation/retry status independently from call UTXO validity. No OTS network call may block call routing, operator answer, protocol, dispatch, dialogue or call closure. OTS failure changes evidence status only.
 
-## 6. Evidence sequence and non-interference
-1. Authorized endpoint records reception and establishes UTXO-01 under institutional rules.
-2. Receipt JSON commitment is queued for OTS-01 without waiting for confirmation.
-3. Authenticated operator answers and performs initial protocol; UTXO-02 and operator evidence are recorded.
-4. Operator JSON commitment is queued for OTS-02 asynchronously.
-5. Dialogue and screen inputs are ordered protected events within the active call record.
-6. Conversation ends; UTXO-03 closure and final manifest are recorded.
-7. Final JSON commitment is queued for OTS-03 asynchronously.
+## 5. Alternatives
+1. Three phase manifests plus one append-only call log, three OTS commitments — selected as requirement baseline.
+2. Separate manifest/OTS for every dialogue event — rejected as unnecessary and inconsistent with three OTS per call.
+3. One final manifest only — rejected because it loses independently anchored phase milestones.
 
-No OTS submission/confirmation may delay, block, reject, disconnect or deprioritize the emergency call.
+## 6. Decision status
+**PENDING.** Three-manifest mapping and evidence boundaries are clarified. Canonical JSON profile, digest algorithm, signature envelope, OTS queue/retry semantics and exact schema need formal approval.
 
-## 7. Decision
-**PENDING — schema not approved.** The three manifest purposes and OTS correspondence are requirements. Canonical JSON, serialization/hash/signature profile, field names and verifier contract require design and explicit approval.
+## 7. Dependencies
+ADR-001 defines phase transitions; ADR-004 signatures/identity; ADR-006 durable event log; ADR-007 verification and evidence report.
 
-## 8. Rationale
-Separating operational state from evidence documents makes the call's UTXO transitions independently understandable while retaining detailed evidence. OTS supplies a timestamped commitment verifiable later; source authenticity and event truth require institutional credentials, signatures and controlled records.
+## 8. Sources
+- UTXO-911-001 v1.0, sections 2–4.
+- ERX-ROADMAP-001 v1.0, Phases 2, 5, 6 and 7.
+- Respuesta técnica a las observaciones de ERX-ROADMAP-001.
+- LAEV clarification in this project conversation, 2026-11-29.
 
-## 9. Consequences and dependencies
-- ADR-001 defines three call stages and event ordering.
-- ADR-002 defines independent operator availability, not a fourth call manifest/UTXO.
-- ADR-004 defines signing identities, algorithms and credential references.
-- ADR-007 defines independent verification of UTXO chain, signatures, schema, hashes and OTS separately.
-- A later schema deliverable needs JSON Schema, canonicalization test vectors, valid/invalid examples, privacy tests and OTS linkage tests.
-
-## 10. Sources
-- ERX-WP-0.8-CLARIFICATION-001.
-- ERX-ROADMAP-001, Phase 2.
-- UTXO DE COMUNICACIÓN 911 byLAEV.
-- ERX-DEC-CAND-003.
-
-## 11. History
+## 9. History
 - 2026-11-29 — v0.1.0 initial draft.
-- 2026-11-29 — v0.2.0 aligned to three UTXO purposes and three asynchronous OTS commitments; schema remains pending.
+- 2026-11-29 — v0.2.0 prior interpretation.
+- 2026-11-29 — v0.3.0 clarifies three phase manifests, one sequential call log and three asynchronous OTS commitments.
 
 ---

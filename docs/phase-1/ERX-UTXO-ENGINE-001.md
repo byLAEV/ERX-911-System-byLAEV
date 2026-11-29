@@ -60,7 +60,7 @@ The event document MUST NOT be treated as a spendable UTXO. A UTXO MUST NOT be t
 
 ### 5.1 UTXO-01 — Incoming request / receipt
 
-A unique incoming request creates UTXO-01 after the configured institutional ingress checks. It identifies the call as received and awaiting operator acceptance. Acceptance by an identified, institutionally authorized operator consumes UTXO-01 and creates UTXO-02 atomically.
+A unique incoming request creates UTXO-01 after the configured institutional ingress checks. It identifies the call as received and awaiting the contact outcome. The event that consumes UTXO-01 and creates UTXO-02 is governed by SC-01 and must not be implemented as an assumed operator acceptance until LAEV resolves the conflict.
 
 OTS-01 commits the receipt manifest only. Operator acceptance and initial protocol are committed in OTS-02; development and closure are committed in OTS-03.
 
@@ -105,15 +105,15 @@ A compare-and-set/conditional update or equivalent database constraint MUST ensu
 ## 8. Failure and uncertainty
 
 - Unauthorized ingress: do not issue a valid call UTXO; record a controlled rejection/observation through the institution's policy.
-- Failed routing or unaccepted call: do not claim operator acceptance or create UTXO-02.
-- Disconnect before transfer acceptance: close the received request using UTXO-03; mark later phases NOT_REACHED.
+- Failed routing or unaccepted call: record the actual attempt outcome; create UTXO-02 only if the selected SC-01 policy requires it.
+- Disconnect before any UTXO-02 contact outcome: close the received request using UTXO-03; mark later phases NOT_REACHED.
 - Disconnect after operator acceptance but before initial protocol completion: consume UTXO-02 and create UTXO-03; OTS-02 records ACCEPTED_PROTOCOL_INCOMPLETE.
 - Disconnect after initial protocol/development: consume UTXO-02 and create UTXO-03.
 - OTS outage: keep the durable commitment pending; do not block call progress or closure.
 - ERX unavailable: institutional emergency handling continues independently; recovery reconciles records without resurrecting consumed outputs.
 - Unknown/stale state: fail closed for new ERX authorization and use institutional fallback; never infer AVAILABLE or unconsumed from missing evidence.
 
-## 9. Implementation alignment requirement and source conflict
+## 9. Implementation alignment requirement and source conflict (SC-01)
 
 The current prototype creates UTXO-02 only in complete_operator_protocol, after the initial protocol checks pass. The source documents differ on whether UTXO-02 is issued at operator acceptance or at the recorded contact-attempt outcome, including no response (SC-01). After LAEV resolves SC-01, the implementation must issue UTXO-02 at the approved point and consume it at closure to create UTXO-03. No fourth call UTXO is introduced.
 

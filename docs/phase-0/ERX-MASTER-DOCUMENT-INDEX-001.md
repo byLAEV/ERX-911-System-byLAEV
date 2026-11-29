@@ -197,9 +197,9 @@ The current WP-0.7.4 classification authority is `ERX-WP-0.7.4-REQUIREMENT-CLASS
 
 ## Unified WP-0.7 reconciliation snapshot — 2026-11-28
 
-The canonical registers now contain 85 source candidates and 110 individual records. Three candidates restored from PR #3 have source-fidelity and semantic review evidence in WP-0.7.5; their primary phase allocation remains pending WP-0.7.10. Earlier 82/107 figures in historical entries are retained as dated history; this reconciliation snapshot is controlling for the unified branch. WP-0.7 remains IN_PROGRESS.
+The canonical registers now contain 85 source candidates and 110 individual records. Three candidates restored from PR #3 have source-fidelity and semantic review evidence in WP-0.7.5; their preliminary primary phase allocations are now recorded in register v0.3.5. Earlier 82/107 figures in historical entries are retained as dated history; this reconciliation snapshot is controlling for the unified branch. WP-0.7 remains IN_PROGRESS.
 
 
 ## Controlling unified reconciliation — 2026-11-28
 
-85 source candidates and 110 individual records are present in the unified canonical registers. WP-0.7.5 technical evidence gate passed at 85/110 (run #65; a subsequent branch-wide run validates the synchronized documents). 79 specification gaps are recorded: 76 routed and three pending phase allocation; six additional candidates have evidence-backed no-gap dispositions. WP-0.7.10, WP-0.7.9, overall WP-0.7 acceptance and LAEV baseline approval remain open. This section supersedes the earlier 82/107 current-state snapshot; historical dated entries remain for lineage.
+85 source candidates and 110 individual records are present in the unified canonical registers. WP-0.7.5 technical evidence gate passed at 85/110 (run #65; a subsequent branch-wide run validates the synchronized documents). 79 specification gaps are recorded and all 79 are phase-routed; six additional candidates have evidence-backed no-gap dispositions. WP-0.7.10, WP-0.7.9, overall WP-0.7 acceptance and LAEV baseline approval remain open. This section supersedes the earlier 82/107 current-state snapshot; historical dated entries remain for lineage.

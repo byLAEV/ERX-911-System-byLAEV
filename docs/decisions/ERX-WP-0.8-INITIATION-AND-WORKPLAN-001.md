@@ -46,8 +46,8 @@ Operator availability is not a fourth call UTXO. A fresh AVAILABLE authorization
 | ERX-ADR-004 | Institutional endpoint/operator authentication | 0.2.0 | PENDING — cryptographic profile not approved |
 | ERX-ADR-005 | Authorized inter-center transfer | 0.2.0 | PENDING — coordination model not approved |
 | ERX-ADR-006 | Recovery and monotonic history | 0.2.0 | PENDING — recovery design not approved |
-| ERX-ADR-007 | Independent verifier | 0.1.0 | PENDING |
-| ERX-ADR-008 | Consensus operational status | 0.1.0 | PENDING |
+| ERX-ADR-007 | Independent verifier trust boundary and evidence report | 0.2.0 | PENDING — verification contract clarified |
+| ERX-ADR-008 | Consensus scope and operational approval boundary | 0.2.0 | PENDING — scope boundary clarified |
 
 ## 7. Workplan execution
 | Activity | Evidence |
@@ -62,8 +62,7 @@ Operator availability is not a fourth call UTXO. A fresh AVAILABLE authorization
 | 0.8.11 | History retained in ADR records |
 
 ## 8. Remaining work
-- Complete ADR-007 independent verifier trust boundary, validation result semantics and evidence bundle.
-- Complete ADR-008 scope of consensus and dependency on cross-center coordination.
+- Obtain LAEV decisions on the eight ADRs; drafts remain pending and no cryptographic or consensus profile is approved.
 - Review all eight ADRs for consistency with the three call UTXOs, three OTS commitments, separate operator availability and non-interference.
 - Define canonical JSON Schema and test vectors only after ADR-003/004 decisions are approved.
 - Record explicit LAEV decisions and rationale; keep unresolved decisions PENDING.
@@ -80,7 +79,7 @@ Operator availability is not a fourth call UTXO. A fresh AVAILABLE authorization
 - Closeout identifies remaining pending matters and confirms no unauthorized implementation.
 
 ## 10. Current status
-WP-0.8 is IN_PROGRESS. The 911 requirement baseline has been clarified and ADR-001 through ADR-006 updated to version 0.2.0. ADR-007 and ADR-008 remain at version 0.1.0 pending refinement. No ADR implementation decision has been approved by this update. Phase 1, production deployment and institutional operation are not authorized.
+WP-0.8 is IN_PROGRESS. The 911 requirement baseline has been clarified and ADR-001 through ADR-006 updated to version 0.2.0. All eight ADRs are at version 0.2.0 with their contexts, alternatives, invariants and decision boundaries documented. All eight remain PENDING; no implementation decision has been approved. No ADR implementation decision has been approved by this update. Phase 1, production deployment and institutional operation are not authorized.
 
 ---
 End of ERX-WP-0.8-INITIATION-AND-WORKPLAN-001

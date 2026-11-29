@@ -146,8 +146,8 @@ A draft, repository commit or completed checklist alone is not acceptance. Indep
 | Activity | Status | Exit evidence |
 |---|---|---|
 | Phase 1 authorization and initiation | COMPLETED | Initiation record |
-| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.1 — working draft |
-| WP-1.2 State machines | IN_REVIEW | `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.1 — working draft |
+| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.3 — working draft |
+| WP-1.2 State machines | IN_REVIEW | `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.3 — working draft |
 | WP-1.3 Transition catalogue | NOT_STARTED | Transition catalogue |
 | WP-1.4 Special scenarios | NOT_STARTED | Exception specification |
 | WP-1.5 Invariants | NOT_STARTED | Invariant specification |
@@ -167,3 +167,15 @@ WP-1.1 and WP-1.2 are moved to IN_REVIEW because their initial deliverables have
 The update does not modify the approved scope, authorize production implementation, or release WP-1.3/WP-1.4/WP-1.5 dependencies. Phase 1 remains IN_PROGRESS.
 
 The initial review package was revised to v0.1.1 on both deliverables to record drafting provenance and clarify the phase-01 manifest/OTS-01 finalization issue. The unresolved issue is tracked as UTXO-OPEN-09 and remains OPEN. No implementation or acceptance status has changed.
+
+
+### LAEV clarification incorporated — automatic closure and next availability cycle (2026-11-29)
+
+The WP-1.1 and WP-1.2 drafts were advanced to v0.1.3 to reflect the following explicit design clarification:
+
+- The authoritative 911 telephone/communication system's disconnect event automatically triggers call closure; no operator button, manual form or remembered action is required.
+- The closure transition consumes exactly the last active call output: UTXO-01 if the initial operator protocol was never reached, or UTXO-02 if it was reached. It creates UTXO-03 once.
+- Transfer acceptance alone is an event within phase 01; it does not consume UTXO-01.
+- After UTXO-03, the separate agent-availability lifecycle may issue a fresh AGENT_AVAILABLE output for the next waiting-for-call cycle only if the operator remains available and institutional readiness is confirmed. This is not a fourth call UTXO and does not revive a spent output.
+
+WP-1.3 must formalize the authenticated disconnect source, atomic transition, idempotent duplicate-event handling, races, and acceptance tests. This clarification resolves the intended predecessor semantics at the conceptual level; implementation-level verification remains pending. OTS evidence remains asynchronous and must not delay closure or the next eligible availability cycle.

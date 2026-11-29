@@ -51,7 +51,7 @@ PR #4 contains:
 - the deterministic WP-0.7.5 evidence workflow and validator;
 - the WP-0.7.5 completion and review records.
 
-The three omitted PR #3 records have not been shown to have corresponding entries in those review matrices. They must not be silently marked VERIFIED or included in the 82/107 completion totals. The current WP-0.7.5 PASS applies only to the exact input populations checked by that validator.
+The three omitted PR #3 records were restored with row-level source-fidelity and independent child-semantic reviews. The unified matrices now contain 85 source-fidelity records and 110 individual semantic records; the deterministic 85/110 gate passed on run #40 (commit `eab873eff3ac3e354765fba60aae022a8a2400c1`). Their review status does not approve them as baseline requirements. Their phase allocations remain pending WP-0.7.10.
 
 The PR descriptions also state that WP-0.7.9 bidirectional source linkage remains open, 76 detailed specification gaps remain open, eight design decisions remain open for WP-0.8, and overall WP-0.7 acceptance remains outstanding. These boundaries remain in force.
 
@@ -78,3 +78,8 @@ The three missing requirement records are confirmed blockers to declaring the co
 
 ---
 End of ERX-WP-0.7-UNIFIED-RECONCILIATION-001
+
+
+## Reconciliation execution update — 2026-11-28
+
+Completed: restored all three omitted requirement IDs in traceability and identification registers; added corresponding source-fidelity and child-semantic evidence; extended validator to enforce traceability/source-review population parity; updated expected populations to 85/110; added unified branch to the workflow push trigger. Run #40 passed before the workflow trigger correction. Run #44 is the fresh post-correction verification. Remaining: synchronize phase allocation and gap registers for the three restored candidates where applicable; reconcile the branch with current `main`; verify all changed documents and PR checks before merge. No merge into `main` is authorized by this update.

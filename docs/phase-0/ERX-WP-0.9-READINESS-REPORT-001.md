@@ -48,7 +48,7 @@ Keep WP-0.9 in IN_REVIEW / READY FOR FORMAL REVIEW. Do not mark COMPLETED until 
 
 LAEV approved the qualitative severity/provisional-priority baseline for all 79 gap risks. The rating-approval gate is SATISFIED and the canonical risk register reflects the decision. Likelihood remains NOT_ASSESSED; all 79 risks and parent requirements remain OPEN.
 
-The three detected cycles have documented joint-specification/contract dispositions. Six dependency tokens are covered by those three cycle pairs. The remaining 146 source dependency tokens have role/phase triage: 55 cross-phase candidates, 75 same-phase relationships and 16 non-gap/external references. Semantic validation remains open. No topological implementation order is claimed.
+The three detected cycles have documented joint-specification/contract dispositions. Six dependency tokens are covered by those three cycle pairs. The remaining 146 source dependency tokens have role/phase triage: 59 cross-phase candidates, 71 same-phase relationships and 16 non-gap/external references. Semantic validation remains open. No topological implementation order is claimed.
 
 This readiness report remains a review document, not final WP-0.9 acceptance.
 

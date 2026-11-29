@@ -8,7 +8,7 @@ from erx_utxo import ERXUTXOEngine, TransitionError
 
 class UTXOTests(unittest.TestCase):
     def setUp(self):
-        self.e = ERXUTXOEngine()
+        self.e = ERXUTXOEngine(allow_unsafe_test_authorizations=True)
 
     def tearDown(self):
         self.e.close()
@@ -35,6 +35,19 @@ class UTXOTests(unittest.TestCase):
             protocol_id="911-INITIAL-01", greeting_completed=True,
             intake_started=True,
         )
+
+    def test_production_mode_fails_closed_without_cryptographic_authority(self):
+        production = ERXUTXOEngine()
+        try:
+            with self.assertRaises(TransitionError):
+                production.receive_call(
+                    event_id="no-auth", call_id="no-auth-call",
+                    endpoint_id="endpoint", destination_id="center",
+                    endpoint_authorized=True, destination_authorized=True,
+                )
+            self.assertEqual([], production.call_utxos("no-auth-call"))
+        finally:
+            production.close()
 
     def test_three_utxo_three_ots_complete_call_lifecycle(self):
         one = self.incoming()

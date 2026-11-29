@@ -224,3 +224,14 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 ## 19. WP-0.9 dependency count reconciliation — 2026-11-29
 
 [ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001 v0.1.0](ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001.md) is catalogued as IDX-111. It records the canonical 152-token population (75 same-phase, 61 cross-phase, 16 non-gap/external), six cycle tokens already dispositioned, and 146 remaining semantically open tokens (71 same-phase, 59 cross-phase, 16 non-gap/external). This is a structural count correction only; WP-0.9 remains IN_PROGRESS and not accepted.
+
+
+## 20. WP-0.10 approval and WP-0.11 history update — 2026-11-29
+
+- WP-0.9: CONDITIONALLY ACCEPTED — DOCUMENTARY SCOPE ONLY. The conditional acceptance record is published; all stated risk, institutional and independent-review reservations remain open.
+- WP-0.10: COMPLETED / CONDITIONALLY ACCEPTED — DOCUMENTARY GOVERNANCE SCOPE ONLY. LAEV approved governance model v0.1.0, role-based RACI and appointment-control register. Approval record: [ERX-WP-0.10-LAEV-APPROVAL-RECORD-001](ERX-WP-0.10-LAEV-APPROVAL-RECORD-001.md). Acceptance record: [ERX-WP-0.10-CONDITIONAL-ACCEPTANCE-RECORD-001](ERX-WP-0.10-CONDITIONAL-ACCEPTANCE-RECORD-001.md).
+- WP-0.11: IN_PROGRESS. Historical reconciliation report v0.2.0 is catalogued as IDX-114. It confirms PR #38 merged and PR #39 still open; direct WP-0.9/WP-0.10 commits are identified and change-log entries extended through ERX-CHG-2026-016.
+- Canonical document register: IDX-112 through IDX-114 added for the WP-0.10 approval, WP-0.10 conditional acceptance and WP-0.11 reconciliation report.
+- No institutional appointments, independent technical review, production authorization, Phase 0 closure or Phase 1 authorization is inferred.
+
+**Phase 0 remains OPEN.**

@@ -235,3 +235,14 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 - No institutional appointments, independent technical review, production authorization, Phase 0 closure or Phase 1 authorization is inferred.
 
 **Phase 0 remains OPEN.**
+
+
+## 21. WP-0.11 procedure approval and documentary acceptance — 2026-11-29
+
+- LAEV expressly approved `ERX-VERSION-AND-CHANGE-CONTROL-001` v0.1.0.
+- `ERX-WP-0.11-LAEV-APPROVAL-AND-ACCEPTANCE-001` v1.0.0 records the approval and conditional acceptance of WP-0.11 within documentary procedure and historical-reconciliation scope.
+- Change-log record ERX-CHG-2026-018 records the decision and approval-record publication.
+- The canonical document register adds IDX-115.
+- PR #39 remains OPEN and is not treated as merged. Independent review and live repository-control/backup verification remain open.
+- WP-0.11 is COMPLETED / CONDITIONALLY ACCEPTED — DOCUMENTARY SCOPE ONLY. Phase 0 remains OPEN; no Phase 1 or operational authorization is granted.
+

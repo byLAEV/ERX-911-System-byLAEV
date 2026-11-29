@@ -1,0 +1,20 @@
+name: WP-0.9 dependency map integrity
+on:
+  push:
+    branches: ['wp-0.9-*']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'registers/wp-0.9-dependency-map.csv'
+      - 'scripts/validate_wp_0_9_dependency_map.py'
+      - '.github/workflows/wp-0.9-dependency-map.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate dependency edges
+        run: python scripts/validate_wp_0_9_dependency_map.py

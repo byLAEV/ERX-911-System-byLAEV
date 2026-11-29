@@ -325,15 +325,15 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.9.6 Applied the qualitative severity/priority framework to all 79 gap risks; LAEV approved the baseline 2026-11-29; likelihood NOT_ASSESSED.
 - [x] 0.9.7 Mitigation proposals and objective closure evidence drafted for all 79 gap-risk records; effectiveness is not verified.
 - [x] 0.9.8 Documentary source/requirement references recorded; semantic dependency review remains open.
-- [x] 0.9.9 Extracted and structurally validated 152 source-declared dependency tokens; three cycles dispositioned as joint specification/contract relationships without deleting source edges. Remaining cross-phase and external-reference semantics remain open.
-- [x] 0.9.10 Required accountable roles and receiving gates mapped for all 146 remaining dependency tokens; actual institutional execution-owner appointments, authoritative external-source evidence and semantic validation remain open.
+- [x] 0.9.9 Extracted and structurally validated 152 source-declared dependency tokens; three cycles dispositioned as joint specification/contract relationships without deleting source edges. The 146 remaining tokens have role/phase triage; their semantic validation remains open.
+- [ ] 0.9.10 Institutional dependency review remains open. Required roles and receiving gates have been mapped for all 146 remaining dependency tokens; actual institutional execution-owner appointments, authoritative external-source evidence and semantic validation remain open.
 - [x] 0.9.11 Primary receiving-phase routes imported for all 79 gaps; source-declared cross-phase edge candidates mapped, not approved as execution order.
-- [x] 0.9.12 Draft closure conditions recorded for all 79 gap-risk records; LAEV approval remains pending.
+- [x] 0.9.12 Draft closure conditions recorded for all 79 gap-risk records; approval of the closure criteria and their receiving-phase verification remains pending.
 - [x] 0.9.13 Produce 79-row risk treatment completion matrix and readiness report; all open risks remain visible.
 - [x] 0.9.14 Prepare formal acceptance record with explicit unresolved gates; no acceptance is self-issued.
 
 **Controlled deliverables**
-- `docs/phase-0/ERX-RISK-METHOD-001.md` v0.1.0 WORKING DRAFT.
+- `docs/phase-0/ERX-RISK-METHOD-001.md` v0.1.1 CONTROLLED WORKING METHOD.
 - `docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md`.
 - `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md` v0.1.0 WORKING ASSESSMENT.
 - `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` and `registers/wp-0.9-dependency-map.csv`.
@@ -348,7 +348,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - `registers/wp-0.9-child-risk-linkage.csv`: 110 individual requirement links.
 - `scripts/validate_wp_0_9_risk_register.py` and `scripts/validate_wp_0_9_dependency_map.py`, with passing GitHub Actions workflows.
 
-**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles dispositioned as joint specification/contract relationships; remaining cross-phase edge semantics and institutional references remain open. The 79 underlying WP-0.7 gaps remain OPEN. 79 gap risks have LAEV-approved qualitative severity and provisional priority baseline; likelihood remains NOT_ASSESSED. Three cycles have documented semantic dispositions; 146 dependency tokens remain under semantic review. Actual receiving-phase appointments remain pending. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
+**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles dispositioned as joint specification/contract relationships; remaining cross-phase edge semantics and institutional references remain open. The 79 underlying WP-0.7 gaps remain OPEN. 79 gap risks have LAEV-approved qualitative severity and provisional priority baseline; likelihood remains NOT_ASSESSED. Three cycles have documented semantic dispositions; 146 remaining dependency tokens have role/phase triage but remain under semantic review. Actual receiving-phase appointments remain pending. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
 
 **Acceptance:** READY FOR FORMAL REVIEW — NOT YET COMPLETED. Three cycles have a documented semantic disposition. Remaining gates: semantic validation of 146 role-triaged dependency tokens; confirm actual institutional execution-owner appointments or approved deferral; obtain institutional control evidence where required; complete and sign the formal acceptance record.
 

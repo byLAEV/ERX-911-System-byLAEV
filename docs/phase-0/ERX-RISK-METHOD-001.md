@@ -71,3 +71,10 @@ A dependency record must identify:
 ## 8. Initial scope boundary
 
 The initial register begins with residuals explicitly disclosed by WP-0.8 acceptance and the controlling ADRs. It is an initial baseline, not a declaration that every one of the 79 WP-0.7 specification gaps has already been individually assessed.
+
+
+## 9. Individual WP-0.7 gap risk assessment
+
+The derivative WP-0.9 assessment contains 79 unique parent-gap risk records and 110 child-to-parent/no-gap links. It preserves all source locators and receiving phases. Impact domains and consequences are classified descriptively. Severity, likelihood and priority remain UNASSESSED until LAEV approves the scale and reviews the individual entries; absence of operational evidence is not converted into a fabricated score.
+
+See `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md` and the two synchronized CSV registers.

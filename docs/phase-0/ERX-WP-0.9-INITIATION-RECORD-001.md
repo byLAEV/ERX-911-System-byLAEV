@@ -21,12 +21,14 @@ WP-0.8 formal acceptance is recorded in `docs/acceptance/WP-0.8-FORMAL-ACCEPTANC
 - Created the initial traceable register `registers/risk-dependency-register.csv`.
 - Recorded initial risks from WP-0.8 acceptance limitations and ADR boundaries.
 - Preserved probability as NOT_ASSESSED where operational evidence is absent.
-- Identified the 79 WP-0.7 open specification gaps as a required assessment population, not as 79 risks already evaluated.
+- Completed a first individual working assessment for all 79 WP-0.7 open gaps; each is linked to its canonical source, receiving phase, impact domain, mitigation proposal and closure evidence. Severity, likelihood and priority remain UNASSESSED pending LAEV review.
+- Mapped all 110 individual requirement records to their parent gap-risk record or six source-backed no-gap dispositions.
 
 ## 3. Remaining WP-0.9 work
 
-- Complete the documentary, architectural, technical and institutional risk inventories.
-- Assess each of the 79 open WP-0.7 gaps for impact, receiving phase and dependency.
+- Review and approve the documentary, architectural, technical and institutional risk inventories.
+- Review the 79 individual gap-risk assessments; approve severity/priority criteria and assign receiving-phase execution owners.
+- Validate cross-gap, documentary, technical, institutional and inter-phase dependency edges.
 - Confirm priority and accountable owners with LAEV.
 - Define mitigation, contingency and closure evidence.
 - Build and verify documentary and technical dependency links.

@@ -62,17 +62,17 @@ The following gaps remain visible and must not be treated as passed merely becau
 
 | Decision ID | Question | Safe default until decision |
 |---|---|---|
-| ERX-D-01 | What institutional identity/credential and event source are authoritative for operator acceptance? | Until implemented and verified, do not claim the prototype fully authenticates acceptance. |
-| ERX-D-02 | What is the authoritative assignment transaction binding CALL_ID to AGENT_ID and availability outpoint? | Do not claim call-to-agent single assignment is proven by agent-only reservation. |
-| ERX-D-03 | Which institutional source is authoritative for disconnect, location, operator identity and destination acceptance? | Mark unverified/conflicting source data; do not authorize from it. |
-| ERX-D-04 | What is the centre's approved no-answer/queue/overflow timeout policy? | Do not fabricate transfer acceptance or operator response; follow institutional fallback. |
-| ERX-D-05 | What monotonic external checkpoint/freshness mechanism protects against stale backup restore? | Quarantine ERX spends when freshness cannot be proven. |
-| ERX-D-06 | What is the cross-centre authority and reconciliation protocol? | Cross-centre ERX transfer remains disabled. |
-| ERX-D-07 | Who can authorize corrections and what evidence must accompany them? | Append-only linked correction; no overwrite or reopening. |
+| ERX-D-01 | What is the normative issuance condition for UTXO-02 when no operator answers (SC-01)? | Do not claim the no-answer path is settled; preserve actual contact attempts without inventing a human response. |
+| ERX-D-02 | What institutional identity/credential and event source are authoritative for operator acceptance? | Until implemented and verified, do not claim the prototype fully authenticates acceptance. |
+| ERX-D-03 | What is the authoritative assignment transaction binding CALL_ID to AGENT_ID and availability outpoint? | Do not claim call-to-agent single assignment is proven by agent-only reservation. |
+| ERX-D-04 | Which institutional source is authoritative for disconnect, location, operator identity and destination acceptance? | Mark unverified/conflicting source data; do not authorize from it. |
+| ERX-D-05 | What is the centre's approved no-answer/queue/overflow timeout and retry/rerouting policy? | Do not fabricate operator acceptance or response; follow institutional fallback. |
+| ERX-D-06 | What monotonic external checkpoint/freshness mechanism protects against stale backup restore? | Quarantine ERX spends when freshness cannot be proven. |
+| ERX-D-07 | What is the cross-centre authority and reconciliation protocol? | Cross-centre ERX transfer remains disabled. |\n| ERX-D-08 | Who can authorize corrections and what evidence must accompany them? | Append-only linked correction; no overwrite or reopening. |
 
 ## 6. Acceptance status
 
-WP-1.4 is DRAFT / REVIEW REQUIRED. All minimum scenarios in the Phase 1 workplan are addressed, but multiple policy and implementation dependencies remain open. No production readiness or Phase 1 acceptance is claimed.
+WP-1.4 is DRAFT / REVIEW REQUIRED. All minimum scenarios are documented, but SC-01 and multiple institutional/implementation dependencies remain open. No production readiness or Phase 1 acceptance is claimed.
 
 ---
 End of ERX-EXCEPTIONS-001.

@@ -208,6 +208,28 @@ class UTXOTests(unittest.TestCase):
         self.assertEqual(1, len(self.e.call_utxos("call-1")))
         self.assertEqual(0, len(self.e.ots_status("call-1")))
 
+    def test_call_log_is_immutable_after_closure(self):
+        self.accepted()
+        two = self.protocol()
+        self.e.close_call(
+            event_id="close-final", call_id="call-1", previous=two["utxo"],
+            actor_id="operator-7", actor_authorized=True,
+            closure_event="OPERATOR_ENDED_CALL",
+        )
+        with self.assertRaises(TransitionError):
+            self.e.append_call_event(
+                call_id="call-1", event_id="late-event",
+                event_type="LATE_DIALOGUE", payload={"ref": "late"},
+            )
+
+    def test_operation_event_id_cannot_be_reused_by_log_event(self):
+        self.incoming()
+        with self.assertRaises(TransitionError):
+            self.e.append_call_event(
+                call_id="call-1", event_id="receive-1",
+                event_type="FAKE_DUPLICATE", payload={},
+            )
+
     def test_ots_outage_state_does_not_block_call_progress(self):
         self.incoming()
         self.accepted()

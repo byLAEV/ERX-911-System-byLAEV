@@ -37,11 +37,11 @@ The audit read the current branch's canonical requirement CSV, individual-identi
 
 | Relation | Forward check | Reverse check | Result / limitation |
 |---|---|---|---|
-| Requirement → source | 85 candidates contain source ID/version/locator | Four source IDs in the bounded canonical inventory; no unknown source IDs | PASS structurally; exact passage/diagram fidelity remains OPEN |
-| Requirement → individual records | 85 parents map to 110 unique children | Every child maps to a canonical parent; all 85 parents represented | PASS structurally; child semantic review OPEN |
+| Requirement → source | 85 candidates contain source ID/version/locator | Four source IDs in the bounded canonical inventory; no unknown source IDs | PASS — source-fidelity matrix 85/85 VERIFIED; four source IDs resolve to the supplied foundational documents |
+| Requirement → individual records | 85 parents map to 110 unique children | Every child maps to a canonical parent; all 85 parents represented | PASS — 110/110 child semantic/modality records VERIFIED and linked to canonical parents |
 | Requirement → classification | Classification register contains 85 candidate IDs | No extra or missing candidate IDs | PASS for register coverage; labels are still working classifications, not accepted baseline |
 | Requirement → mandatory/modality | 76 mandatory, 7 not-mandatory and 2 mixed-modality candidates | All 85 candidates have a screening disposition | SCREENING COMPLETE; normative approval OPEN |
-| Requirement → design assessment | Design category recorded for all 85 | Candidate coverage complete | STRUCTURAL PASS; derived/design semantics and 107-child review OPEN |
+| Requirement → design assessment | Design category recorded for all 85 | Candidate coverage complete | STRUCTURAL PASS; candidate design categories recorded; child-level design/phase mapping remains OPEN |
 | Requirement → specification gap | 63 historical gaps + 16 supplemental = 79 unique open gap IDs | All 79 gap IDs exist in canonical source register | PASS for gap inventory linkage; all 79 remain OPEN, routed to primary phase; named owners and closure evidence/approvals not supplied |
 | Requirement → no-gap disposition | Six candidate-level NO_GAP_WITH_EVIDENCE IDs | All six exist in canonical register and are distinct from open-gap IDs | PASS at candidate level only; child applicability may reopen |
 | Requirement → decision | Eight unique decision candidates, each with source and requirement references in decision register | Decision inventory is complete at eight entries | REVIEWED FOR COMPLETENESS; decisions remain unresolved and routed to WP-0.8; owner/deadline approval not yet recorded |
@@ -67,14 +67,14 @@ The eight decision candidates were checked for distinct IDs, question, source/re
 
 - All 85 source candidates have a primary phase and rationale in allocation register 001.
 - Allocation register 002 is a historical/stale 45-row correction artifact and must not be used as the current allocation authority; register 001 v0.3.5 matches the canonical 85-row snapshot.
-- Source IDs and page locators are populated and page-bound validation was previously recorded. This audit does not certify the all source-fidelity dispositions now recorded as VERIFIED for 85/85 candidates and independent semantic dispositions VERIFIED for 110/110 children; candidate-level source linkage is structurally audited.
-- Child-level phase allocation and dependency impact for all 107 individuals remains OPEN.
+- Source IDs and page locators are populated and page-bound validation was previously recorded. This audit does not certify the source-fidelity dispositions are VERIFIED for 85/85 candidates and independent semantic dispositions are VERIFIED for 110/110 children; candidate-level source linkage is structurally audited.
+- Child-level phase allocation and dependency impact for all 110 individuals remains OPEN.
 
 ## 7. Acceptance decision
 
-**WP-0.7 is NOT ACCEPTED at this audit.** Structural bidirectional traceability passes for the 82 source-candidate layer and 110-parent/child links. Acceptance gates fail because:
-1. exact source clause/diagram fidelity is VERIFIED for 85/85 candidates; candidate-level source linkage passes structural audit;
-2. 107 individual records have not completed semantic, classification, modality and phase review;
+**WP-0.7 is NOT ACCEPTED at this audit.** Structural bidirectional traceability passes for the 85 source-candidate layer and 110 parent/child links. Acceptance gates fail because:
+1. exact source clause/diagram fidelity is VERIFIED for 85/85 candidates; candidate-level source linkage and bidirectional register traceability pass structurally;
+2. 110 individual records have completed semantic/modality review; child-level phase mapping and final baseline classification/acceptance remain open;
 3. 79 specification gaps are documented/routed but remain open, without named phase owners and approved closure evidence;
 4. eight decisions are reviewed but unresolved, with owner/deadline records pending;
 5. candidate verification criteria are proposed, not approved or tested;

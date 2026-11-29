@@ -29,16 +29,16 @@ The source and child review matrices contain row-specific evidence, source locat
 ## 3. Final counts
 
 Source candidates:
-- 73 MANDATORY_CANDIDATE.
+- 76 MANDATORY_CANDIDATE.
 - 7 NOT_MANDATORY.
 - 2 MIXED_MODALITY_SPLIT (CRYPTO-0002 and OTS-0003).
-- Total: 82.
+- Total: 85.
 
 Individual records:
 - 95 MANDATORY_CANDIDATE.
 - 11 NOT_MANDATORY.
 - 1 RECOMMENDATION_CANDIDATE.
-- Total: 107.
+- Total: 110.
 
 Structural review:
 - 85/85 source candidate IDs unique.
@@ -81,4 +81,4 @@ End of ERX-WP-0.7.5-COMPLETION-RECORD-001 v1.1.0.
 
 ## Reconciliation addendum — v1.2.0 — 2026-11-28
 
-The unified PR #3 / PR #4 reconciliation restored three previously omitted source candidates (`ERX-REQ-OPS-0006`, `ERX-REQ-AVAIL-0003`, `ERX-REQ-INV-0005`) to the canonical traceability register and added corresponding source-fidelity and independent child-semantic review records. The controlling populations are now 85 source candidates and 110 individual records. The three restored candidates retain `NOT_APPROVED` status; their preliminary phase allocation remains `UNALLOCATED_PENDING_WP-0.7.10`. GitHub Actions run #40 passed the deterministic 85/110 gate on commit `eab873eff3ac3e354765fba60aae022a8a2400c1`. A subsequent run is required after the workflow's branch-trigger correction. This addendum supersedes earlier 82/107 counts; it does not change the separate WP-0.7 acceptance or LAEV baseline-approval gates.
+The unified PR #3 / PR #4 reconciliation restored three previously omitted source candidates (`ERX-REQ-OPS-0006`, `ERX-REQ-AVAIL-0003`, `ERX-REQ-INV-0005`) to the canonical traceability register and added corresponding source-fidelity and independent child-semantic review records. The controlling populations are now 85 source candidates and 110 individual records. The three restored candidates retain `NOT_APPROVED` status; their preliminary phase allocation remains `UNALLOCATED_PENDING_WP-0.7.10`. GitHub Actions run #65 passed the deterministic 85/110 gate on commit `c168eac5fcb33adad4c7fe72020c3bd2a7532148`. The final branch-wide verification also passed after workflow and document-trigger corrections (run #65). This addendum supersedes earlier 82/107 counts; it does not change the separate WP-0.7 acceptance or LAEV baseline-approval gates.

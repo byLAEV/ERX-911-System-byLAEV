@@ -1,0 +1,21 @@
+name: WP-0.9 risk register integrity
+on:
+  push:
+    branches: ['wp-0.9-*']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'registers/risk-dependency-register.csv'
+      - 'registers/wp-0.9-child-risk-linkage.csv'
+      - 'scripts/validate_wp_0_9_risk_register.py'
+      - '.github/workflows/wp-0.9-risk-register.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate 79 parent risks and 110 child links
+        run: python scripts/validate_wp_0_9_risk_register.py

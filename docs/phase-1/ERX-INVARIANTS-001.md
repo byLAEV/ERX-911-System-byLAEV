@@ -81,16 +81,16 @@ No agent-availability output may be counted as a call-stage output.
 Acceptance test: run full lifecycle and every early-close branch; enumerate outputs by type.
 
 ### INV-10 — UTXO-02 requires actual operator protocol
-UTXO-02 is created atomically when an identified, institutionally authorized operator accepts the call and consumes UTXO-01. The initial protocol and development events are recorded against the active UTXO-02.
-Acceptance test: no-answer and wrong operator cannot create UTXO-02; incomplete greeting/intake must be recorded as incomplete protocol evidence against an already accepted UTXO-02, not treated as a second acceptance.
+UTXO-02 is created atomically when the contact outcome satisfies the LAEV-approved SC-01 issuance rule. Option A requires an identified operator acceptance; Option B permits a completed contact-attempt result including NO_RESPONSE. The output must encode the actual outcome and never imply a human response that did not occur.
+Acceptance test: execute both no-answer and authenticated-acceptance scenarios under the LAEV-selected SC-01 option; verify exactly one UTXO-02 at the approved point, no fabricated operator identity, and correct OTS-02 outcome. Wrong/unverified actors cannot create a VERIFIED_CONTACT result.
 
 ### INV-11 — UTXO-03 is terminal and unique
 Once communication closure is committed, the call cannot transition back to an active communication state and no second UTXO-03 may be created.
 Acceptance test: duplicate close with new event ID, post-close protocol completion and post-close ordinary event are rejected.
 
 ### INV-12 — Early closure does not fabricate protocol
-If communication closes before operator acceptance, UTXO-02 does not exist and OTS-02 is NOT_REACHED. If the operator accepted but initial protocol was interrupted, UTXO-02 exists and is consumed by closure; OTS-02 is ACCEPTED_PROTOCOL_INCOMPLETE.
-Acceptance test: close from RECEIVED and verify no UTXO-02 plus OTS-02 NOT_REACHED; close from CONTACT_ACCEPTED before protocol completion and verify UTXO-02 is consumed, OTS-02 ACCEPTED_PROTOCOL_INCOMPLETE, and UTXO-03 created.
+If communication closes before a UTXO-02 contact outcome exists, the closure path consumes UTXO-01 and creates UTXO-03. If a contact outcome (including NO_RESPONSE under Option B) has created UTXO-02, closure consumes UTXO-02 and creates UTXO-03. OTS-02 must preserve the actual outcome.
+Acceptance test: test early closure before contact outcome and closure after each SC-01 outcome permitted by LAEV; verify the correct predecessor is consumed, UTXO-03 is created once, and OTS-02 records the actual outcome.
 
 ### INV-13 — Communication closure is not incident closure
 UTXO-03 proves only the communication lifecycle closure. It does not assert CAD case closure, dispatch completion, responder arrival or emergency resolution.
@@ -143,7 +143,7 @@ Failure or delay in timestamp submission/confirmation cannot prevent emergency a
 Acceptance test: simulate OTS outage throughout a full call lifecycle; call transitions complete and outbox remains pending/retriable.
 
 ### INV-24 — Three evidence phases are distinct
-The phase evidence slots are OTS-01 for receipt, OTS-02 for operator acceptance plus initial protocol, and OTS-03 for development/closure. OTS-02 status is COMPLETED, ACCEPTED_PROTOCOL_INCOMPLETE or NOT_REACHED according to actual events.
+The phase evidence slots are OTS-01 for receipt, OTS-02 for the contact outcome and initial-protocol evidence, and OTS-03 for development/closure. OTS-02 records the actual contact result, including NO_RESPONSE if Option B is approved.
 Acceptance test: inspect all branches and verify one unambiguous commitment record per phase according to the finally approved sealing rule.
 
 ## 7. Recovery, concurrency and provenance invariants

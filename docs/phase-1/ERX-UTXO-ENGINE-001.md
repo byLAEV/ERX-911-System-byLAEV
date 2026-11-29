@@ -64,13 +64,17 @@ A unique incoming request creates UTXO-01 after the configured institutional ing
 
 OTS-01 commits the receipt manifest only. Operator acceptance and initial protocol are committed in OTS-02; development and closure are committed in OTS-03.
 
-### 5.2 UTXO-02 — Call acceptance and operator contact
+### 5.2 UTXO-02 — Contact and initial-protocol outcome (SC-01 OPEN)
 
-UTXO-02 is created when an identified, institutionally authorized operator accepts the specific call. The acceptance transition consumes UTXO-01 and creates UTXO-02 atomically. UTXO-02 represents the accepted call/contact and remains the active call output during the operator's initial protocol and subsequent development of the communication.
+The governing source set contains two descriptions of the issuance condition for UTXO-02. ERX-ROADMAP-001 v1.0 section 4.3 and UTXO-911-001 v1.0 sections 2.5/3 describe UTXO-02 as the output created when an identified operator accepts the call. ERX-ATLAS-001 v1.0 LÁMINA 03 and ERX byLAEV v1.0 section 7 also describe JSON 02/UTXO-02 for a contact-attempt outcome that may include NO_RESPONSE or UNVERIFIED_CONTACT.
 
-The operator identity, terminal/position, institution, CALL_ID, SESSION_ID, acceptance time and protocol reference are linked to this output. The initial greeting, identification, intake, location questions, instructions and other communication events are appended to the call record; they do not create extra call-stage UTXOs.
+Until LAEV resolves SC-01 in ERX-SOURCE-CONFLICTS-001, this document records both interpretations without selecting one as approved:
+- Option A: create UTXO-02 when an identified, institutionally authorized operator accepts the call; consume UTXO-01 and create UTXO-02 atomically.
+- Option B: create UTXO-02 when the institutional contact attempt reaches a recorded outcome, including VERIFIED_CONTACT, UNVERIFIED_CONTACT or NO_RESPONSE; consume UTXO-01 and create UTXO-02 atomically.
 
-OTS-02 commits the acceptance and initial-protocol evidence. Its manifest status is COMPLETED when the initial protocol is performed; ACCEPTED_PROTOCOL_INCOMPLETE when the call was accepted but the initial protocol was interrupted; or NOT_REACHED when no authorized operator accepted the call. No operator response or protocol may be fabricated.
+Under either option, UTXO-02 represents the contact outcome and remains the active call output through initial protocol and development. JSON 02 links CALL_ID, SESSION_ID, institution/centre, operator identity when actually available, authentication result, protocol result, timestamps, incidents and the consumed UTXO-01. It must never invent an operator or conversation.
+
+OTS-02 commits JSON 02 and the selected contact outcome. Retry/rerouting after NO_RESPONSE must be specified consistently with the selected option; it must not duplicate an acceptance or create multiple simultaneously spendable outputs.
 
 ### 5.3 UTXO-03 — Development and communication closure
 
@@ -111,7 +115,7 @@ A compare-and-set/conditional update or equivalent database constraint MUST ensu
 
 ## 9. Implementation alignment requirement
 
-The current prototype must be brought into alignment with the source model: authenticated operator acceptance consumes UTXO-01 and creates UTXO-02 in the same atomic transition. Initial protocol and development are appended to the UTXO-02 call record. Closure consumes UTXO-02 and creates UTXO-03. The exceptional pre-acceptance closure path consumes UTXO-01 and creates UTXO-03. No fourth call UTXO is introduced.
+The current prototype creates UTXO-02 only in complete_operator_protocol, after the initial protocol checks pass. The source documents differ on whether UTXO-02 is issued at operator acceptance or at the recorded contact-attempt outcome, including no response (SC-01). After LAEV resolves SC-01, the implementation must issue UTXO-02 at the approved point and consume it at closure to create UTXO-03. No fourth call UTXO is introduced.
 
 ## 10. Traceability
 

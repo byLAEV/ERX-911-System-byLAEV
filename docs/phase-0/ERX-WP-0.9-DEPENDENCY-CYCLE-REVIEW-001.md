@@ -47,3 +47,20 @@ Until disposition:
 ## 5. Conclusion
 
 The dependency extraction is structurally traceable and reproducible, but its semantic graph is not yet an approved execution plan. Three cycles and 61 cross-phase candidates require LAEV review before WP-0.9 can claim complete dependency validation.
+
+
+## 6. LAEV-directed semantic disposition — 2026-11-29
+
+The following three cycles are classified as joint specification/contract relationships, not strict "must be completed before" edges. This disposition preserves every original source token and does not delete or reverse an edge.
+
+| Cycle | Disposition | Phase-order consequence |
+|---|---|---|
+| UTXO-0003 ↔ UTXO-0004 | JOINT_NORMATIVE_ARCHITECTURAL_CONSTRAINT. Phase 1 defines the invariant and acceptance outcome; Phase 3 defines and proves implementation mechanisms within authorized coordination scope. | Remove this pair from strict topological ordering; retain a Phase 1 normative gate before Phase 3 implementation release. |
+| UTXO-0003 ↔ UTXO-0010 | JOINT_CONCURRENCY_SPECIFICATION. Co-specify the no-two-consumers outcome and verifiable storage concurrency constraints as one Phase 1 contract. | No sequential order between the two requirements. |
+| UTXO-0005 ↔ UTXO-0009 | JOINT_IDEMPOTENCY_REPLAY_SPECIFICATION. Co-specify no duplicate institutional effect, persistent event identity, atomicity and retry result as one Phase 1 contract. | No sequential order between the two requirements. |
+
+These are documentary semantic dispositions derived from the exact source requirement statements. They do not prove implementation, concurrency safety or recovery behavior; the specified verification tests remain NOT EXECUTED until their receiving work packages.
+
+## 7. Remaining dependency gate
+
+The remaining cross-phase source-declared edges are not all semantically approved. They must be classified as normative prerequisite, implementation realization, interface contract, verification dependency or documentary traceability, with receiving-phase gate and owner. Until then, do not infer a complete topological execution plan from the raw map.

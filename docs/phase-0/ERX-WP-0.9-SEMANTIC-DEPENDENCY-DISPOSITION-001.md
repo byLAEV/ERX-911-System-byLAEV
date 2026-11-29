@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.1.0 |
 | Date | 2026-11-29 |
-| Status | COMPLETE DRAFT — LAEV SEMANTIC APPROVAL REQUIRED |
+| Status | 146 DISPOSITIONS APPROVED BY LAEV — RECEIVING-GATE EVIDENCE PENDING |
 | Work package | WP-0.9 — Risk and Dependency Register |
 | Source baseline | WP-0.7 accepted requirement population; 79 parent requirements |
 | Canonical register | `registers/wp-0.9-dependency-map.csv` |
@@ -13,7 +13,7 @@
 
 This record completes the first semantic analysis of every source-declared dependency token in the 152-row map. It classifies the relationship actually expressed by the source requirements, identifies the receiving-phase gate and states the evidence needed before that relationship can be treated as satisfied.
 
-This is a proposed design-authority work product for LAEV review. It does not silently amend an approved requirement, appoint an institution or person, accept operational risk, prove implementation, or authorize a later phase. All 146 tokens outside the three previously approved cycle pairs are marked PROPOSED — NOT APPROVED in the canonical CSV until LAEV explicitly approves this disposition.
+This design-authority work product was approved by LAEV on 2026-11-29 for the 146 tokens outside the three previously dispositioned cycle pairs. The approval does not silently amend an approved requirement, appoint an institution or person, accept operational risk, prove implementation, or authorize a later phase. The canonical CSV records this approval separately from receiving-gate evidence and satisfaction.
 
 The six cycle-pair tokens retain their previously recorded LAEV-directed joint-specification dispositions. No source token has been deleted, rewritten, or reversed.
 
@@ -88,4 +88,4 @@ A proposed semantic class becomes an approved dependency only when the receiving
 
 ## 8. Result
 
-The semantic analysis of all 146 remaining tokens is drafted and individually represented in the canonical dependency map. The six prior cycle tokens remain dispositioned. **Semantic work product: COMPLETE DRAFT. LAEV approval: PENDING. Receiving-phase evidence and appointments: PENDING. WP-0.9 formal acceptance: NOT ISSUED.**
+The semantic analysis of all 146 remaining tokens is individually represented in the canonical dependency map and was approved by LAEV on 2026-11-29. The six prior cycle tokens remain dispositioned and unchanged. **Semantic work product: APPROVED BY LAEV. Receiving-phase evidence and appointments: PENDING. WP-0.9 overall formal acceptance: NOT ISSUED.**

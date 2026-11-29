@@ -223,7 +223,7 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 
 ## 19. WP-0.9 dependency count reconciliation — 2026-11-29
 
-[ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001 v0.1.0](ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001.md) is catalogued as IDX-111. It records the canonical 152-token population (75 same-phase, 61 cross-phase, 16 non-gap/external), six cycle tokens already dispositioned, and 146 remaining semantically open tokens (71 same-phase, 59 cross-phase, 16 non-gap/external). This is a structural count correction only; WP-0.9 remains IN_PROGRESS and not accepted.
+[ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001 v0.2.0](ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001.md) is catalogued as IDX-111. It records 152 source tokens, six prior cycle dispositions, and 146 LAEV-approved semantic dispositions (71 same-phase, 59 cross-phase, 16 non-gap/external). Receiving-gate evidence, risk treatment/assessment, institutional appointments and independent review remain OPEN; WP-0.9 is conditionally accepted for documentary scope only.
 
 
 ## 20. WP-0.10 approval and WP-0.11 history update — 2026-11-29

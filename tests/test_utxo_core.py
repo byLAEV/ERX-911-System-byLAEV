@@ -62,7 +62,7 @@ class UTXOTests(unittest.TestCase):
         self.assertTrue(self.e.call_utxos("call-1")[0]["spent_by"])
         self.assertTrue(self.e.call_utxos("call-1")[1]["spent_by"])
         self.assertIsNone(self.e.call_utxos("call-1")[2]["spent_by"])
-        self.assertEqual(5, len(self.e.call_events("call-1")))
+        self.assertEqual(6, len(self.e.call_events("call-1")))
         self.assertEqual(3, three["phase"])
 
     def test_ots01_is_not_queued_until_transfer_acceptance(self):

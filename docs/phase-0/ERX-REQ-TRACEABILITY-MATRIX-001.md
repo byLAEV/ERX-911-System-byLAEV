@@ -4,7 +4,7 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-REQ-TRACEABILITY-MATRIX-001 |
-| Version | 0.4.4 |
+| Version | 0.4.5 |
 | Status | REGENERATED WORKING MATRIX — BASELINE ACCEPTANCE PENDING |
 | Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
@@ -12,7 +12,7 @@
 | Source CSV blob SHA | 06fac8a46e85028c6ac8d6e5922e71eaa2553b22 |
 | Companion | registers/requirement-identification-register.csv — 110 individually identified records |
 
-This matrix is synchronized to the current canonical CSV blob SHA above. The 85-candidate/26-column inventory and 110-record companion remain working registers; no requirements baseline acceptance is implied. It is a navigational/traceability view, not approval of statements, modality, classification, phase allocation or verification proposals. Source locator page-bound checks passed. Exact source fidelity is VERIFIED for the 85 candidates under Activity 0.7.5; separate bidirectional linkage and baseline acceptance gates remain open. The 110 individual records remain linked through the companion register and are not additional source candidates.
+This matrix is synchronized to the current canonical CSV blob SHA above. Version 0.4.5 incorporates the three restored candidate phase assignments and corrected dependency cells. The 85-candidate/26-column inventory and 110-record companion remain working registers; no requirements baseline acceptance is implied. It is a navigational/traceability view, not approval of statements, modality, classification, phase allocation or verification proposals. Source locator page-bound checks passed. Exact source fidelity is VERIFIED for the 85 candidates under Activity 0.7.5; separate bidirectional linkage and baseline acceptance gates remain open. The 110 individual records remain linked through the companion register and are not additional source candidates.
 
 | Requirement ID | Candidate statement | Source locator | Primary type | Origin | Modality assessment | Design assessment | Verification criterion | Primary phase | Dependencies | Status | Source |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|

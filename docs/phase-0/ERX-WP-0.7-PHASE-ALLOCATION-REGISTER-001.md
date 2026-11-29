@@ -4,14 +4,14 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-PHASE-ALLOCATION-REGISTER-001 |
-| Version | 0.3.3 |
+| Version | 0.3.4 |
 | Status | PRELIMINARY ALLOCATION — REVIEW PENDING |
-| Date | 2026-11-25 |
+| Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
-| Snapshot | 82 candidates; 26 columns; CSV blob SHA 5a428e40a29f31558330ffc8ab25dc1f8970285e |
+| Snapshot | 85 candidates; 26 columns; CSV blob SHA 7e2d0a0d503b912eb29f764f3679797e0d45abb9 |
 
 ## Allocation rule
-Assignments are preliminary planning classifications derived from the subject of each candidate and the approved Roadmap lifecycle. They are not design decisions, phase authorization or approval. Cross-phase dependencies are retained separately. No source candidate remains unallocated in this snapshot; this does not complete child-level allocation or LAEV acceptance.
+Assignments are preliminary planning classifications derived from the subject of each candidate and the approved Roadmap lifecycle. They are not design decisions, phase authorization or approval. Cross-phase dependencies are retained separately. 82 source candidates have preliminary primary-phase assignments; the three restored PR #3 candidates remain UNALLOCATED_PENDING_WP-0.7.10. This does not complete child-level allocation or LAEV acceptance.
 
 ## Distribution
 | Primary phase | Candidates |
@@ -27,7 +27,8 @@ Assignments are preliminary planning classifications derived from the subject of
 | PHASE_9 — Testing, audit and recovery | 5 |
 | PHASE_10 — Shadow pilot | 2 |
 | PHASE_11 — Homologation and institutional expansion | 2 |
-| **Total** | **82** |
+| UNALLOCATED_PENDING_WP-0.7.10 | 3 |
+| **Total** | **85** |
 
 ## Complete canonical allocation
 | Requirement ID | Primary phase | Allocation basis | Dependencies | Review status |
@@ -115,8 +116,17 @@ Assignments are preliminary planning classifications derived from the subject of
 | ERX-REQ-OPS-0005 | PHASE_3 — Software architecture and infrastructure | Durable local queueing and recovery timestamps are infrastructure/continuity architecture requirements. | ERX-REQ-OPS-0001; ERX-REQ-OPS-0002 | EXTRACTED — REVIEW PENDING |
 | ERX-REQ-BOUND-0001 | PHASE_1 — Normative closure and state model | Institutional scope boundaries and non-substitution of official emergency functions must be fixed in the normative baseline. | ERX-REQ-ARCH-0001; ERX-REQ-INST-0001 | EXTRACTED — REVIEW PENDING |
 
+| ERX-REQ-OPS-0006 | UNALLOCATED_PENDING_WP-0.7.10 | Storage durability, backup/recovery objectives and permanent-record confirmation semantics require coordinated phase allocation; do not infer a phase before the WP-0.7.10 review. | ERX-REQ-OPS-0002 | EXTRACTED — REVIEW PENDING |
+| ERX-REQ-AVAIL-0003 | UNALLOCATED_PENDING_WP-0.7.10 | The independent agent-availability cycle requires explicit placement after dependencies and lifecycle boundaries are reviewed; do not infer phase from communication UTXO 03. | ERX-REQ-AVAIL-0001; ERX-REQ-AVAIL-0002; ERX-REQ-STATE-0001 | EXTRACTED — REVIEW PENDING |
+| ERX-REQ-INV-0005 | UNALLOCATED_PENDING_WP-0.7.10 | Recovery must preserve consumed-state status across rollback/replay; assign only after dependency and storage/recovery boundary review. | ERX-REQ-INV-0004; ERX-REQ-UTXO-0011 | EXTRACTED — REVIEW PENDING |
+
 ## Child-level allocation gate
-The 107 individually identified records remain linked to 82 parent candidates. Parent phase inheritance is a planning proposal only; every child must be checked for scope, dependencies and any legitimate phase divergence. This register does not assert that the 107 child-level allocations have been accepted.
+The 110 individually identified records remain linked to 85 parent candidates. Parent phase inheritance is a planning proposal only; every child must be checked for scope, dependencies and any legitimate phase divergence. This register does not assert that the 110 child-level allocations have been accepted.
 
 ---
 End of reconciled phase allocation register.
+
+
+## Unified reconciliation addendum — 2026-11-28
+
+The canonical allocation inventory now covers 85 candidates. The original 82 assignments remain preliminary; three restored candidates are explicitly held as UNALLOCATED_PENDING_WP-0.7.10. No receiving phase has been invented. Activity 0.7.10 remains open until LAEV's phase-allocation process resolves these three records and their dependencies.

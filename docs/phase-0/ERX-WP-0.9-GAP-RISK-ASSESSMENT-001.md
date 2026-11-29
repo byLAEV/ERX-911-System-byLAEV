@@ -55,3 +55,8 @@ A gap-risk record may move to MITIGATED_PENDING_VERIFICATION only when its mitig
 
 ---
 LAEV / byLAEV
+
+
+## 7. Documentary dependency extraction
+
+The companion dependency map `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` and CSV `registers/wp-0.9-dependency-map.csv` preserve source-declared dependency tokens for all 79 gap rows. Only exact requirement IDs inside the 79-gap population are classified as direct requirement edges. Non-gap prerequisites remain verbatim and unresolved. This extraction is documentary, not semantic approval.

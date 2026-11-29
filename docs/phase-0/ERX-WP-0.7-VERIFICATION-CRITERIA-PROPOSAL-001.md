@@ -121,12 +121,12 @@ This proposal provides a candidate-specific verification approach for each sourc
 5. Independent review and LAEV approval of the criteria baseline.
 
 ---
-End of derived verification criteria proposal.
+End of WP-0.7 verification criteria — approved for planning, not executed.
 
 
 ## Unified reconciliation addendum — 2026-11-28
 
-The proposal now covers 85 source candidates, including the three restored PR #3 records. Their criteria are candidate-specific and their execution state remains NOT_EXECUTED. The proposal remains NOT_APPROVED; no test result, quantitative target or implementation approval is inferred.
+The proposal now covers 85 source candidates, including the three restored PR #3 records. Their criteria are candidate-specific and their execution state remains NOT_EXECUTED. The criteria are APPROVED for planning/traceability only; no test result, quantitative target or implementation approval is inferred.
 
 
 ## 3. LAEV approval record — 2026-11-29

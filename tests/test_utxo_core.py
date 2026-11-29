@@ -481,5 +481,50 @@ class UTXOTests(unittest.TestCase):
         self.assertEqual("real-operator", stored["actor_id"])
         self.assertEqual("OPERATOR_ENDED_CALL", stored["closure_event"])
 
+
+    def test_ots01_commits_only_after_successful_transfer_outcome(self):
+        one = self.incoming()
+        self.assertEqual([], self.e.ots_status("call-1"))
+        accepted = self.accepted(incoming=one)
+        status = self.e.ots_status("call-1")
+        self.assertEqual(1, len(status))
+        self.assertEqual("PENDING", status[0]["status"])
+        import json
+        manifest = json.loads(status[0]["manifest_json"])
+        self.assertEqual("ACCEPTED", manifest["transfer_state"])
+        self.assertEqual(accepted["event"]["event_hash"], manifest["acceptance_event"]["event_hash"])
+
+    def test_ots01_commits_final_failed_transfer_without_fabricating_success(self):
+        one = self.incoming()
+        result = self.e.finalize_transfer_failure(
+            event_id="fail-final", call_id="call-1", previous=one["utxo"],
+            reason_code="DESTINATION_UNAVAILABLE",
+            payload={"fallback_reference": "institutional-fallback-001"},
+        )
+        status = self.e.ots_status("call-1")
+        self.assertEqual(1, len(status))
+        import json
+        manifest = json.loads(status[0]["manifest_json"])
+        self.assertEqual("FAILED", manifest["transfer_state"])
+        self.assertEqual("TRANSFER_FAILED_FINAL", manifest["state"])
+        self.assertTrue(self.e.call_utxos("call-1")[0]["spent_by"])
+        self.assertEqual("TRANSFER_FAILED_FINAL", result["state"])
+        with self.assertRaises(TransitionError):
+            self.e.accept_transfer(
+                event_id="accept-after-final-failure", call_id="call-1",
+                previous=one["utxo"], destination_acceptance_authorized=True,
+            )
+
+    def test_ots01_manifest_is_stable_on_idempotent_accept_retry(self):
+        one = self.incoming()
+        first = self.accepted(incoming=one)
+        second = self.e.accept_transfer(
+            event_id="accept-1", call_id="call-1", previous=one["utxo"],
+            destination_acceptance_authorized=True,
+            payload={"route_id": "regional-route-A"},
+        )
+        self.assertEqual(first, second)
+        self.assertEqual(1, len(self.e.ots_status("call-1")))
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,52 +1,55 @@
-# ERX-WP-0.8-CLARIFICATION-001 — UTXO Purpose and OTS Evidence Boundary
+# ERX-WP-0.8-CLARIFICATION-001 — Three Call UTXOs, Three OTS Phase Seals and Separate Availability
 
 | Field | Value |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | DESIGN CLARIFICATION — LAEV REQUIREMENT |
 | Date | 2026-11-29 |
 | Scope | ERX-911 / WP-0.8 |
 
-## 1. Governing purpose
+## 1. Governing model
+Every individual incoming 911 call has exactly three call UTXO stages and three corresponding OTS evidence commitments. The operator's availability UTXO belongs to a separate lifecycle and is not counted as one of the three call UTXOs.
 
-The ERX-911 UTXO mechanism exists to establish that a 911 call follows the expected, authorized operational sequence. It is not a payment mechanism and OTS is not an emergency-call authorization mechanism.
+## 2. Three call UTXO stages
+1. **UTXO-01 — Incoming call and authorized transfer.** A unique incoming request enters ERX and creates its incoming-call UTXO. ERX verifies the genuine institution-authorized 911 receiving endpoint and the authorized regional destination/operator pool. The call is transferred through the institutional telephone/network bypass. When the authorized destination successfully accepts the transfer, the incoming-call UTXO is consumed exactly once. Failed/pending attempts are not successful transfers and must be handled idempotently with institutional emergency fallback.
+2. **UTXO-02 — Operator initial protocol completed.** The real authorized operator answers, states their name, performs the prescribed presentation/greeting and initial protocol, and begins receiving the caller's declaration. The resulting phase state is linked to the same call/session and authenticated operator.
+3. **UTXO-03 — Conversation closed.** When the operator ends the conversation, the active communication state is consumed once and the closure state is created. It commits to the complete ordered call log, including declaration, dialogue, operator responses/actions and terminal event.
 
-The three call UTXO stages have exactly these purposes:
+No fourth call UTXO is created for assignment, declaration, dialogue, location, dispatch, individual screen inputs, OTS retry or sub-events. These are authenticated ordered log events or references inside the three phase records.
 
-1. **UTXO-01 — Authorized 911 reception:** establish that the call entered through a genuine, institution-authorized 911 receiving/routing infrastructure rather than a false or unauthorized redirection. This claim must be supported by verifiable institutional endpoint and routing credentials/evidence, not by a caller-supplied number or OTS alone. The receipt/waiting manifest is committed to OTS-01.
-2. **UTXO-02 — Operator protocol compliance:** establish that an authorized 911 agent/operator answered and performed the required initial protocol, including identifying themselves by name and beginning the caller's declaration/intake according to the institution's procedure. The event must be attributable to the operator and authenticated workstation/institution. Its manifest commitment is OTS-02.
-3. **UTXO-03 — Conversation closure:** establish that the conversation between the 911 agent and caller has ended and that the call record has been closed. Its final manifest commitment is OTS-03.
+## 3. Three OTS commitments
+- **OTS-01:** commitment to the JSON manifest for incoming request, institution/endpoint, regional routing and successful/failed transfer evidence.
+- **OTS-02:** commitment to the JSON manifest for operator identity reference, presentation and required initial protocol completion.
+- **OTS-03:** commitment to the closure manifest and the final ordered log, including declaration and operator responses/actions.
 
-The dialogue and completion of the operator's required screen inputs occur within the active communication stage and are represented in the call's evidence history. They do not create a fourth call UTXO.
+Each OTS commitment is submitted after the corresponding phase event/manifest is durably recorded. The OTS proof may be received later. The call continues regardless.
 
-## 2. Strict division of responsibilities
+## 4. Responsibility boundary
+**UTXO:** operational authorization, state transition, one-time consumption, duplicate/replay prevention and atomicity.
 
-**UTXO is the operational state-control mechanism.** It validates authorized transitions and enforces one-time consumption so that a reception authorization, operator acceptance/protocol stage, or closure cannot be replayed or spent twice.
+**Call log:** append-only ordered record of the call's events from reception through closure, linked by CALL_ID and SESSION_ID.
 
-**OpenTimestamps is the subsequent evidence seal.** After the corresponding UTXO sequence/event has been established, the JSON manifest commitment is submitted for timestamp anchoring. OTS provides independently verifiable evidence of the commitment's existence by the anchored time and supports later integrity verification. OTS does not itself prove the truth of the manifest's claims or the institutional identity of its issuer; those require authenticated source records, signatures and credentials.
+**JSON manifests:** phase-specific structured commitments to the relevant log segments and transition references.
 
-## 3. Non-interference invariant
+**OTS:** subsequent timestamp anchoring of the exact manifest commitment. OTS does not authenticate a 911 endpoint/operator, establish regional authorization, prove operator training or establish the truth of recorded dialogue. Those require institutional credentials, signed source events and controlled records.
 
-OTS is never in the emergency call's authorization, routing, answering, dialogue, dispatch or closure critical path. OTS submission, confirmation, retry, delayed anchoring or unavailability must never delay, block, reject, disconnect or deprioritize an emergency call.
+## 5. Emergency non-interference
+OTS is never a dependency for call authorization, telephone routing/bypass, answering, protocol, dispatch, dialogue or closure. Submission, confirmation, retry, delay or outage cannot delay, block, reject, disconnect or deprioritize emergency service. Evidence is retained locally and anchored asynchronously. OTS pending is an evidence status, not a call state.
 
-The operational sequence proceeds under the institution's authorized procedure. Evidence is preserved locally and OTS anchoring occurs asynchronously. A pending OTS proof is an evidence status, not a call state and not a reason to hold the caller.
+## 6. Separate operator availability lifecycle
+After the operator ends the call, the operator selects ONLINE or OFFLINE. If ONLINE and institutionally confirmed ready, ERX issues a fresh single-use agent-availability UTXO. If OFFLINE, BUSY, PAUSED, signed out, stale or unknown, no AVAILABLE UTXO is issued. When a new incoming call is assigned to that operator, the availability UTXO is consumed once. This state is separate from the previous call's three UTXOs and three OTS commitments.
 
-## 4. Scope separation: call versus operator availability
+## 7. Verification and privacy
+UTXO transition validity, institutional/agent signature validity, event-log integrity and each OTS proof are separate verification dimensions. Public OTS metadata contains only commitments; caller identity, precise location, medical details, audio and transcript remain under institutional access and retention controls. Corrections append linked records and do not overwrite prior evidence.
 
-The three UTXOs describe the call's communication sequence. Operator availability is a separate operational lifecycle. After UTXO-03 closes the conversation, the system may issue a fresh AVAILABLE state only when the operator is actually authorized and ready to receive another call. BUSY, PAUSED, signed-out, unavailable or unknown must not be represented as AVAILABLE. This availability state is not a fourth UTXO in the call sequence.
+## 8. Acceptance rule
+All WP-0.8 ADRs, schemas, code and tests must preserve the exact three-call-UTXO / three-phase-OTS model and separate operator availability. Any material change requires explicit LAEV approval.
 
-## 5. Required verification boundaries
-
-- A genuine 911 endpoint/routing claim requires institution-authorized endpoint identity and verifiable routing evidence.
-- Operator protocol compliance requires authenticated operator identity, authorization/training records and evidence of the required protocol events.
-- Closure requires a unique call/session reference and an authorized terminal event.
-- UTXO transition validity, digital-signature validity and OTS timestamp verification are separate checks and must be reported separately.
-- OTS seals commitments to protected manifests; raw caller identity, exact location, medical information, audio and transcript must not be exposed in public timestamp metadata.
-- Corrections are new linked records; a closed call is not reopened by overwriting its history.
-
-## 6. Acceptance requirement for WP-0.8
-
-All ADRs, schemas, tests and implementation work must preserve this exact division: three UTXOs for the three call purposes; OTS as asynchronous post-sequence evidence; operator availability separate from call UTXOs; no OTS dependency in emergency handling. Any alternative that contradicts these rules requires explicit LAEV approval and cannot be adopted silently.
+## 9. Sources
+- UTXO-911-001 v1.0, sections 1–6.
+- ERX-ROADMAP-001 v1.0, sections 2–3 and Phases 1–9.
+- Respuesta técnica a las observaciones de ERX-ROADMAP-001.
+- LAEV clarification in the project conversation, 2026-11-29.
 
 ---
 End of clarification.

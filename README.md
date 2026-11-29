@@ -209,3 +209,12 @@ ERX is part of the broader research direction **911 — Sistema de Doble Gasto**
 ---
 
 *This README describes the repository's documented design and current reference implementation. It does not expand the authority, acceptance scope or operational status of any project document.*
+
+## Institutional authorization and release artifacts
+
+The package now includes an Ed25519 institutional-grant verifier. Production mode is fail-closed: boolean authorization flags are accepted only when the engine is explicitly created with `allow_unsafe_test_authorizations=True` for isolated tests. Production must configure issuer trust roots and pass signed, scoped grants. See [the security specification](docs/security/ERX-INSTITUTIONAL-AUTH-ED25519-001.md).
+
+Version tags matching `v*` trigger the release workflow. It installs the package, runs the complete test suite, builds a wheel and source distribution, and attaches both plus `SHA256SUMS.txt` to the GitHub Release. A release is not created by ordinary branch commits.
+
+A real OpenTimestamps proof still requires stamping the actual canonical ERX manifest with the OTS client and later independently verifying the resulting `.ots` file. A synthetic CI run or a pending outbox record is not a Bitcoin anchor.
+

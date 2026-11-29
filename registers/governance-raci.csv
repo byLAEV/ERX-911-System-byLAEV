@@ -1,0 +1,16 @@
+activity,LAEV_design_and_project_authority,protocol_owner_role,software_owner_role,security_owner_role,validation_test_owner_role,institutional_operations_owner_role,privacy_legal_compliance_owner_role,independent_technical_reviewer_role
+Project scope and design baseline,A/R,C,C,C,C,I,C,I
+Protocol specification and invariants,A,C,R,C,C,C,C,I
+Protocol state model and transition contracts,A,R,C,C,C,C,C,I
+Software architecture and implementation,A,C,C,R,C,C,I,I
+Security architecture and threat model,A,C,C,R,C,C,C,I
+Test strategy and conformance evidence,A,C,C,C,R,C,C,I
+Institutional workflow and emergency operations,I,C,C,C,C,A/R,C,I
+Privacy, legal and regulatory assessment,I,C,C,C,C,C,A/R,I
+Independent technical review,A,I,I,I,C,I,I,R
+Project-level work-package acceptance,A/R,C,C,C,C,I,C,C
+Institutional integration authorization,I,C,C,C,C,A/R,C,I
+Residual institutional risk acceptance,I,C,C,C,C,A/R,C,I
+Repository administration decision,A/R,I,I,I,I,I,I,I
+Change proposal and impact analysis,A,C,R,C,C,C,C,I
+Change approval for project baseline,A/R,C,C,C,C,I,C,I

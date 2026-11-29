@@ -2,10 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
-| Status | PENDING — THREE-MANIFEST MODEL CLARIFIED; SCHEMA NOT APPROVED |
+| Version | 0.4.0 |
+| Status | ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
+
+
+## Formal decision
+LAEV authorized adoption of the recommended direction for this ADR on 2026-11-29. This adoption approves the architectural direction and stated boundaries in this version; it does not approve deferred implementation profiles, production deployment, institutional certification or any detail explicitly left for a later work package.
 
 ## 1. Governing requirement
 Every individual 911 call has three phase UTXOs and three corresponding OTS evidence commitments. The call's sequential log begins at incoming-call reception/authorized transfer and grows through operator protocol, caller declaration, dialogue, agent responses/actions and closure. OTS receives commitments to the phase-specific JSON manifests asynchronously.
@@ -37,7 +41,7 @@ After each phase manifest is finalized and committed locally, queue its exact ca
 3. One final manifest only — rejected because it loses independently anchored phase milestones.
 
 ## 6. Decision status
-**PENDING.** Three-manifest mapping and evidence boundaries are clarified. Canonical JSON profile, digest algorithm, signature envelope, OTS queue/retry semantics and exact schema need formal approval.
+**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** Three-manifest mapping and evidence boundaries are clarified. Canonical JSON profile, digest algorithm, signature envelope, OTS queue/retry semantics and exact schema need formal approval.
 
 ## 7. Dependencies
 ADR-001 defines phase transitions; ADR-004 signatures/identity; ADR-006 durable event log; ADR-007 verification and evidence report.
@@ -52,5 +56,7 @@ ADR-001 defines phase transitions; ADR-004 signatures/identity; ADR-006 durable 
 - 2026-11-29 — v0.1.0 initial draft.
 - 2026-11-29 — v0.2.0 prior interpretation.
 - 2026-11-29 — v0.3.0 clarifies three phase manifests, one sequential call log and three asynchronous OTS commitments.
+
+- 2026-11-29 — v0.4.0 adopted by LAEV, scope-limited; deferred specifications remain open.
 
 ---

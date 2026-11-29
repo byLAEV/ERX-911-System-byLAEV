@@ -38,7 +38,7 @@ The current canonical CSV was parsed and grouped by `source_id`. The previous v0
 
 **COMPLETED — 85/85 VERIFIED.** The WP-0.7.5 source-fidelity matrix contains a row-specific disposition, exact locator, source excerpt/faithful summary and rationale for every candidate. The four Atlas-derived candidates were checked against the graphical plates, not text extraction alone. The three candidates restored from PR #3 were checked against ERX-PROT-001 §16.9, ERX-ROADMAP-001 §3.1 and UTXO-911-001 §§5–6 respectively. This verifies fidelity to the supplied project sources only; it does not approve candidates as the requirements baseline.
 
-The companion individual-semantic matrix contains 110/110 independently reviewed child records with source lineage, scope and modality dispositions. GitHub Actions deterministic gate passed for the 85/110 population (run #65).
+The companion individual-semantic matrix contains 110/110 independently reviewed child records with source lineage, scope and modality dispositions. GitHub Actions deterministic gate passed for the 85/110 population (run #105).
 
 ## 4. Scope limitations
 
@@ -57,4 +57,4 @@ End of reconciled source coverage audit.
 
 ## Unified reconciliation addendum — 2026-11-28
 
-The three PR #3 candidates restored to the canonical register increase the source population from 82 to 85 and the individual population from 107 to 110. Source distribution is now 41 ERX-PROT-001, 4 ERX-ATLAS-001, 6 UTXO-911-001 and 34 ERX-ROADMAP-001 candidates; the technical response remains contextual and contributes zero candidates. The exact source-fidelity and child-semantic review matrices cover all records. The deterministic acceptance gate passed at 85/110 (run #65). No baseline approval or implementation authorization is implied.
+The three PR #3 candidates restored to the canonical register increase the source population from 82 to 85 and the individual population from 107 to 110. Source distribution is now 41 ERX-PROT-001, 4 ERX-ATLAS-001, 6 UTXO-911-001 and 34 ERX-ROADMAP-001 candidates; the technical response remains contextual and contributes zero candidates. The exact source-fidelity and child-semantic review matrices cover all records. The deterministic acceptance gate passed at 85/110 (run #105). No baseline approval or implementation authorization is implied.

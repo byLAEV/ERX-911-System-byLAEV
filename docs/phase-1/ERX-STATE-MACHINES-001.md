@@ -37,20 +37,20 @@ This is a normative model draft, not production implementation or authorization 
 | State ID | State | Meaning | Terminal |
 |---|---|---|---|
 | CALL-RECEIVED | RECEIVED | Authorized ingress event recorded and UTXO-01 issued; transfer not yet accepted | No |
-| CALL-CONTACT | CONTACT_ACCEPTED | Identified authorized operator accepts the call; UTXO-01 is consumed and UTXO-02 is created atomically | No |
+| CALL-CONTACT | CONTACT_OUTCOME_RECORDED | Contact outcome is recorded under LAEV-approved SC-01 policy; UTXO-01 is consumed and UTXO-02 is created atomically | No |
 | CALL-DEVELOPMENT | DEVELOPMENT | Initial protocol and ongoing call development are recorded against active UTXO-02; no additional call UTXO is created | No |
 | CALL-CLOSED | CLOSED | Device-to-center communication disconnected; UTXO-03 issued and closure manifest sealed | Yes |
 | CALL-EXCEPTION | EXCEPTION_RECORDED | A nonterminal failure/observation is appended without inventing a successful transition | No |
 | CALL-CORRECTION | COMPLEMENTARY_CORRECTION_RECORDED | A linked correction/addendum is appended under policy; prior evidence remains unchanged | No |
 
-A call may close from RECEIVED before operator acceptance, or from CONTACT_ACCEPTED/DEVELOPMENT after acceptance. CALL-CLOSED cannot transition back to an active state.
+A call may close from RECEIVED before the contact outcome has been finalized, or from CONTACT_OUTCOME_RECORDED/DEVELOPMENT after UTXO-02 creation. The exact NO_RESPONSE branch depends on LAEV's SC-01 decision. CALL-CLOSED cannot transition back to an active state.
 
 ### 3.2 Valid transition catalogue (state-machine view)
 
 | Transition | From | To | Required authority/condition | UTXO effect | Evidence |
 |---|---|---|---|---|---|
 | T-CALL-01 Receive | Not existing | RECEIVED | Institution-authorized ingress and destination configuration validated | Create UTXO-01 | Phase-01 event/manifest; OTS-01 |
-| T-CALL-02 Operator accepts call | RECEIVED | CONTACT_ACCEPTED | Identified, institutionally authorized operator accepts the specific call | Consume UTXO-01 and create UTXO-02 atomically | Acceptance event linked to UTXO-01/02; OTS-02 evidence phase |
+| T-CALL-02 Record contact outcome | RECEIVED | CONTACT_OUTCOME_RECORDED | Contact outcome satisfies LAEV-approved SC-01 rule: accepted operator, or contact-attempt result including no response | Consume UTXO-01 and create UTXO-02 atomically | JSON 02/contact result; OTS-02 |
 | T-CALL-03 Begin/record initial protocol and development | CONTACT_ACCEPTED | DEVELOPMENT | Same assigned operator establishes contact and performs the initial protocol | UTXO-02 remains active; append events only | OTS-02 commits acceptance plus initial protocol; status COMPLETED or ACCEPTED_PROTOCOL_INCOMPLETE |
 | T-CALL-04 Close before operator acceptance | RECEIVED | CLOSED | Authenticated disconnect/terminal event | Consume UTXO-01; create UTXO-03; no UTXO-02 | OTS-02 NOT_REACHED; OTS-03 closure |
 | T-CALL-05 Close after acceptance but before initial protocol completion | CONTACT_ACCEPTED | CLOSED | Authenticated disconnect/terminal event | Consume UTXO-02; create UTXO-03 | OTS-02 ACCEPTED_PROTOCOL_INCOMPLETE; OTS-03 closure |
@@ -65,7 +65,7 @@ The communication disconnect is the terminal trigger for UTXO-03. Closure of the
 1. One CALL_ID identifies one incoming call lifecycle.
 2. UTXO-01 is created at most once for that CALL_ID.
 3. Transfer acceptance consumes UTXO-01 at most once.
-4. UTXO-02 exists only if an identified authorized operator accepted the call; the protocol completion status is recorded separately in the phase-02 evidence.
+4. UTXO-02 issuance follows the LAEV-approved SC-01 rule: accepted operator only (Option A), or recorded contact-attempt outcome including NO_RESPONSE (Option B). The output must never imply a human operator responded when none did.
 5. OTS-02 records the operator acceptance and initial-protocol phase. It may be COMPLETED, ACCEPTED_PROTOCOL_INCOMPLETE or NOT_REACHED depending on the events that actually occurred.
 6. Every communication disconnect produces exactly one UTXO-03 closure output.
 7. UTXO-03 is unique and terminal; a closed call cannot be reactivated.

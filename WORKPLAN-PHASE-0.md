@@ -399,26 +399,26 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 ### WP-0.12 — Phase 0 Verification and Closure
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_PROGRESS — preliminary compliance assessment and closure-record template drafted; verification and formal decisions remain open.
+**Execution status:** IN_PROGRESS — preliminary compliance report updated to v0.2.0; closure template remains unapproved; full cross-register verification and formal decision remain open.
 
 **Activities**
-- [x] 0.12.1 Consolidate deliverables.
-- [x] 0.12.2 Verify repository — current main tree non-truncated; all 104 active catalogue paths exist.
-- [ ] 0.12.3 Verify sources.
-- [x] 0.12.4 Verify master index/catalogue snapshot — 107 unique index IDs; zero duplicate IDs or active paths; 104 active paths all present; historical aliases have no active path.
-- [ ] 0.12.5 Verify requirements.
-- [ ] 0.12.6 Verify decisions.
-- [ ] 0.12.7 Verify risks and dependencies.
-- [ ] 0.12.8 Verify responsibilities.
-- [ ] 0.12.9 Verify version control.
-- [ ] 0.12.10 Record pending comments.
-- [ ] 0.12.11 Issue compliance report.
-- [ ] 0.12.12 Obtain LAEV approval.
-- [ ] 0.12.13 Formally record closure.
-- [ ] 0.12.14 Authorize the start of the next phase.
+- [x] 0.12.1 Consolidate deliverables — current WP-0.1 through WP-0.11 acceptance/approval evidence gathered; conditional limitations preserved.
+- [x] 0.12.2 Verify repository — prior non-truncated tree snapshot recorded; revalidation after latest WP-0.11/WP-0.12 updates remains required.
+- [ ] 0.12.3 Verify sources — confirm all five original PDF objects, source register, provenance and unresolved referenced sources against current main.
+- [ ] 0.12.4 Verify master index/catalogue — previous 107-ID/104-active-path snapshot is stale after IDX-115; rerun against current non-truncated tree.
+- [ ] 0.12.5 Verify requirements — audit current 85 source candidates/110 individual records, 79 open gaps, eight open decisions and all linked evidence/owners.
+- [ ] 0.12.6 Verify decisions — reconcile ADR-001–ADR-008, decision register, scope limitations and receiving work packages.
+- [ ] 0.12.7 Verify risks and dependencies — revalidate authoritative row counts, status, owners, impact/likelihood, mitigations and closure criteria; do not infer closure from conditional acceptance.
+- [ ] 0.12.8 Verify responsibilities — distinguish approved role model from actual named institutional appointments and independent reviewer designation.
+- [ ] 0.12.9 Verify version control — procedure v0.1.0 approved; reconcile change-log/register/index and keep PR #39 explicitly OPEN/unmerged; verify live branch/access/backup controls or retain as limitations.
+- [ ] 0.12.10 Record pending comments — identify unresolved review comments, objections, exceptions and disposition owners.
+- [ ] 0.12.11 Issue compliance report — preliminary v0.2.0 only; final report requires all evidence and gates.
+- [ ] 0.12.12 Obtain LAEV approval — no final closure approval yet.
+- [ ] 0.12.13 Formally record closure — not authorized until prerequisites and deferrals meet the approved criteria.
+- [ ] 0.12.14 Authorize the start of the next phase — separate decision; not granted.
 
-**Deliverables:** `docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md` v0.1.0 PRELIMINARY and `docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md` v0.1.0 TEMPLATE — NOT APPROVED.  
-**Acceptance:** NOT SATISFIED. WP-0.9, WP-0.10 and WP-0.11 remain IN_PROGRESS; WP-0.1/0.2 status consolidation and master-index revalidation remain open. No LAEV closure approval or Phase 1 authorization exists.  
+**Deliverables:** `docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md` v0.2.0 PRELIMINARY; `docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md` v0.1.0 TEMPLATE — NOT APPROVED; WP-0.11 approval/acceptance record; synchronized change log and catalogue updates.
+**Acceptance:** NOT SATISFIED. WP-0.12 remains IN_PROGRESS. Conditional documentary acceptance of WP-0.9/WP-0.10/WP-0.11 does not satisfy institutional, risk-acceptance, independent-review or operational gates. Full verification and express LAEV closure decision remain outstanding. Phase 0 remains OPEN; Phase 1 NOT AUTHORIZED.
 **Dependencies:** WP-0.1 through WP-0.11.
 
 ## 6. Dependency Matrix

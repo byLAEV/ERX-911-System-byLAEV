@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | EIGHT ADR DIRECTIONS ADOPTED — WP-0.8 CLOSEOUT PENDING |
 | Work package | WP-0.8 |
 | Authority | LAEV |
@@ -10,13 +10,13 @@
 
 ## Purpose
 
-Record LAEV's authorization, on 2026-11-29, to adopt the eight recommended ADR directions on a scope-limited basis. The exact adopted ADR versions and blob identifiers are recorded below. Deferred implementation profiles and the unresolved incomplete/aborted-call policy remain open.
+Record LAEV's authorization, on 2026-11-29, to adopt the eight recommended ADR directions on a scope-limited basis. The exact adopted ADR versions and blob identifiers are recorded below. Deferred implementation profiles remain open. LAEV's clarification resolves the incomplete-call closure rule: any device-to-center disconnect triggers UTXO-03/OTS-03; earlier phases that did not occur are marked NOT_REACHED.
 
 ## Adopted decision package
 
 | ADR | Adopted direction | Scope boundary / deferred detail |
 |---|---|---|
-| ADR-001 — Call lifecycle | Adopt exactly three call-stage UTXOs: incoming/authorized transfer; operator initial protocol completed; conversation closure. Treat successful transfer acceptance as an event in phase 1, not a fourth output. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
+| ADR-001 — Call lifecycle | Adopt exactly three call-stage UTXOs: incoming/authorized transfer; operator initial protocol completed; conversation closure. Treat successful transfer acceptance as an event in phase 1, not a fourth output. Any subsequent communication disconnect triggers UTXO-03/OTS-03, including an early disconnect; uncompleted prior phases are NOT_REACHED. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
 | ADR-002 — Availability | Adopt a separate agent-availability UTXO lifecycle. Issue only after operator selects ONLINE and the institution confirms readiness; consume once on assignment. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
 | ADR-003 — Manifests and OTS | Adopt three phase JSON manifests, one append-only call log, and exactly three phase commitments. Keep OTS asynchronous and outside emergency path. Defer exact schema, canonicalization and signature profile to Phase 2 decisions. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
 | ADR-004 — Identity and trust | Require institution-managed trust anchors and signed endpoint, destination, operator and workstation events. Do not freeze a specific algorithm or certificate profile until institutional interoperability review. | See ADR v0.4.0 for deferred details; no production or institutional deployment approval. |
@@ -27,15 +27,15 @@ Record LAEV's authorization, on 2026-11-29, to adopt the eight recommended ADR d
 
 ## Cross-cutting unresolved item
 
-**Still pending:** The source documents do not fully settle the handling of a call that fails before all three completed phases. This authorization does not decide whether such a case is represented as an incomplete/exception dossier without claiming three completed phase seals, or whether a defined closure event completes the third stage. That decision remains explicitly open. Any resolution must preserve the three-stage call model and must never fabricate a successful transfer, operator protocol or conversation event.
+**Resolved by LAEV clarification — 2026-11-29:** The three-stage format does not change. The device-to-center communication disconnect is the closure event and always triggers UTXO-03 and its OTS-03 closure evidence, even if the call disconnects at the beginning. Earlier phases that did not occur are marked NOT_REACHED in the closure record; their UTXOs/OTS are not fabricated. Thus the final closure UTXO exists for every disconnected call, while the evidence truthfully identifies which preceding phases actually happened.
 
 ## Approval record
 
 | ADR | LAEV decision | Exact approved version / blob | Date | Evidence |
 |---|---|---|---|---|
-| ADR-001 | APPROVED — SCOPE-LIMITED | v0.4.0 / b04d19f66dbeae7e61aa57bab533e3d9df8ab5aa | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-001 | APPROVED — SCOPE-LIMITED | v0.5.0 / cfd128fa7a6a14af6404f07d20a59bdcf1afb9b5 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 | ADR-002 | APPROVED — SCOPE-LIMITED | v0.4.0 / 821c0301ba8b43a988b1cc25ea5d3e14e706336b | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-003 | APPROVED — SCOPE-LIMITED | v0.4.0 / 8fb1e0fc2f4eb6945a5b13cf3931e5c8d541e25d | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-003 | APPROVED — SCOPE-LIMITED | v0.5.0 / de234a2878b8ac8c9f0f407d4991cb1887bfbff6 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 | ADR-004 | APPROVED — SCOPE-LIMITED | v0.4.0 / 5128785a71b5ad0a520ae369ca2d1d1a8227d4b7 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 | ADR-005 | APPROVED — SCOPE-LIMITED | v0.4.0 / 12b3bade58a8e6562860bf6c76bb48eb6b4795f0 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 | ADR-006 | APPROVED — SCOPE-LIMITED | v0.4.0 / 69f952bce3af14f7ac616dd693547e7e37b0ff18 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |

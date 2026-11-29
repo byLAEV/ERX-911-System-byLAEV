@@ -19,7 +19,7 @@ class SimulationLabTests(unittest.TestCase):
     def test_concurrent_consumption_has_one_winner_across_connections(self):
         with tempfile.TemporaryDirectory() as tmp:
             db = str(Path(tmp) / "race.sqlite")
-            first, second = ERXUTXOEngine(db), ERXUTXOEngine(db)
+            first, second = ERXUTXOEngine(db, allow_unsafe_test_authorizations=True), ERXUTXOEngine(db, allow_unsafe_test_authorizations=True)
             try:
                 incoming = first.receive_call(event_id="race-receive", call_id="RACE-CALL", endpoint_id="SIM-IN", destination_id="SIM-CENTER", endpoint_authorized=True, destination_authorized=True)
                 barrier, outcomes, lock = threading.Barrier(2), [], threading.Lock()

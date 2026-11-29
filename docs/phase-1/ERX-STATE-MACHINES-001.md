@@ -37,8 +37,8 @@ This is a normative model draft, not production implementation or authorization 
 | State ID | State | Meaning | Terminal |
 |---|---|---|---|
 | CALL-RECEIVED | RECEIVED | Authorized ingress event recorded and UTXO-01 issued; transfer not yet accepted | No |
-| CALL-TRANSFERRED | TRANSFER_ACCEPTED | Authorized destination has authenticated acceptance; UTXO-01 is consumed; acceptance is an event, not a fourth UTXO | No |
-| CALL-PROTOCOL-COMPLETE | PROTOCOL_COMPLETED | Authorized human operator answered, identified themselves, completed the prescribed introduction and began intake; UTXO-02 issued | No |
+| CALL-CONTACT | CONTACT_ACCEPTED | Identified authorized operator accepts the call; UTXO-01 is consumed and UTXO-02 is created atomically | No |
+| CALL-DEVELOPMENT | DEVELOPMENT | Initial protocol and ongoing call development are recorded against active UTXO-02; no additional call UTXO is created | No |
 | CALL-CLOSED | CLOSED | Device-to-center communication disconnected; UTXO-03 issued and closure manifest sealed | Yes |
 | CALL-EXCEPTION | EXCEPTION_RECORDED | A nonterminal failure/observation is appended without inventing a successful transition | No |
 | CALL-CORRECTION | COMPLEMENTARY_CORRECTION_RECORDED | A linked correction/addendum is appended under policy; prior evidence remains unchanged | No |
@@ -50,11 +50,11 @@ A call may close from RECEIVED or TRANSFER_ACCEPTED without ever reaching PROTOC
 | Transition | From | To | Required authority/condition | UTXO effect | Evidence |
 |---|---|---|---|---|---|
 | T-CALL-01 Receive | Not existing | RECEIVED | Institution-authorized ingress and destination configuration validated | Create UTXO-01 | Phase-01 event/manifest; OTS-01 |
-| T-CALL-02 Accept transfer | RECEIVED | TRANSFER_ACCEPTED | Authorized receiving destination authenticates acceptance | Consume UTXO-01; no fourth call output | Append transfer-acceptance event in phase 1 |
-| T-CALL-03 Complete initial protocol | TRANSFER_ACCEPTED | PROTOCOL_COMPLETED | Authorized operator answered, identified self, completed required greeting and began intake | Create UTXO-02 | Phase-02 manifest; OTS-02 COMPLETED |
+| T-CALL-02 Operator accepts call | RECEIVED | CONTACT_ACCEPTED | Identified, institutionally authorized operator accepts the specific call | Consume UTXO-01 and create UTXO-02 atomically | Acceptance event linked to UTXO-01/02; OTS-02 evidence phase |
+| T-CALL-03 Begin/record initial protocol and development | CONTACT_ACCEPTED | DEVELOPMENT | Same assigned operator establishes contact and performs the initial protocol | UTXO-02 remains active; append events only | OTS-02 commits acceptance plus initial protocol; status COMPLETED or ACCEPTED_PROTOCOL_INCOMPLETE |
 | T-CALL-04 Close before transfer acceptance | RECEIVED | CLOSED | Authenticated disconnect/terminal event | Consume UTXO-01; create UTXO-03; no UTXO-02 | OTS-02 NOT_REACHED; OTS-03 closure |
-| T-CALL-05 Close before protocol completion | TRANSFER_ACCEPTED | CLOSED | Authenticated disconnect/terminal event | No UTXO-02; create UTXO-03 | OTS-02 NOT_REACHED; OTS-03 closure |
-| T-CALL-06 Close after protocol completion | PROTOCOL_COMPLETED | CLOSED | Authorized closure event / authenticated disconnect | Consume UTXO-02; create UTXO-03 | OTS-03 closure |
+| T-CALL-05 Close after acceptance but before initial protocol completion | CONTACT_ACCEPTED | CLOSED | Authenticated disconnect/terminal event | Consume UTXO-02; create UTXO-03 | OTS-02 ACCEPTED_PROTOCOL_INCOMPLETE; OTS-03 closure |
+| T-CALL-06 Close after development | DEVELOPMENT | CLOSED | Authorized closure event / authenticated disconnect | Consume UTXO-02; create UTXO-03 | OTS-03 closure |
 | T-CALL-07 Record exception | Any nonterminal | Same operational state + exception record | Event is authenticated or explicitly marked unverified | No automatic call UTXO | Append exception event |
 | T-CALL-08 Add correction | Any state, including closed | Same state + linked correction | Authorized correction procedure; original evidence immutable | No replacement or resurrection of old UTXO | Addendum linked to original hashes |
 
@@ -65,7 +65,7 @@ The communication disconnect is the terminal trigger for UTXO-03. Closure of the
 1. One CALL_ID identifies one incoming call lifecycle.
 2. UTXO-01 is created at most once for that CALL_ID.
 3. Transfer acceptance consumes UTXO-01 at most once.
-4. UTXO-02 exists only if the required operator protocol actually completed.
+4. UTXO-02 exists only if an identified authorized operator accepted the call; the protocol completion status is recorded separately in the phase-02 evidence.
 5. OTS-02 exists for the phase slot even when its manifest state is NOT_REACHED.
 6. Every communication disconnect produces exactly one UTXO-03 closure output.
 7. UTXO-03 is unique and terminal; a closed call cannot be reactivated.
@@ -129,9 +129,7 @@ The machines communicate only through explicit references and authorized events:
 
 ## 6. Open normative issue
 
-After authenticated transfer acceptance consumes UTXO-01 and before the operator completes the initial protocol that creates UTXO-02, the adopted three-call-output model has no spendable call output. The prototype currently records this interval as an append-only accepted-transfer event and relies on institutional session state; early closure creates UTXO-03 without inventing UTXO-02.
-
-LAEV must confirm this interval representation or issue a new explicit versioned decision. This document does not introduce a fourth call UTXO or silently reinterpret the adopted model.
+The source model resolves this interval: authenticated operator acceptance consumes UTXO-01 and creates UTXO-02 immediately. Initial protocol and call development are events associated with the active UTXO-02; they do not create another call output. The implementation must align with this rule. No fourth call UTXO is introduced.
 
 ## 7. Traceability
 
@@ -146,7 +144,7 @@ LAEV must confirm this interval representation or issue a new explicit versioned
 
 ## 8. Acceptance status
 
-WP-1.2 remains IN_PROGRESS. State definitions and primary transitions are drafted. Special-case transition details, cross-centre transfer disposition, no-response policy, outage/recovery behavior and LAEV's explicit disposition of the open interval issue remain to be completed in WP-1.3/WP-1.4 and the Phase 1 decision register.
+WP-1.2 remains DRAFT / REVIEW REQUIRED. The call states are aligned to the three outputs in the source model; remaining source traceability, transition completeness and policy review are required.
 
 ---
 End of ERX-STATE-MACHINES-001.

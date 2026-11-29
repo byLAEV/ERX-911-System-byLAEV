@@ -19,7 +19,7 @@ This register captures specification gaps that prevent a candidate requirement f
 The following 63 original entries are retained verbatim as the historical gap baseline. Their current dispositions are carried forward in the routing register below.
 
 ### Inventory reconciliation — 2026-11-25
-The historical gap baseline contains **63 individually recorded open gaps**. Subsequent source coverage review identified 13 additional gaps and documented six candidate-level NO_GAP_WITH_EVIDENCE dispositions. The controlled coverage is therefore **76 open specification gaps + 6 no-gap dispositions = 82/82 source candidates**. The earlier 63 remains preserved as the original register snapshot; it is not erased or misreported as the current total.
+The historical gap baseline contains **63 individually recorded open gaps**. Subsequent source coverage review identified 13 additional gaps and documented six candidate-level NO_GAP_WITH_EVIDENCE dispositions. The controlled coverage is therefore **79 open specification gaps + 6 no-gap dispositions = 85/85 source candidates**. The earlier 63 remains preserved as the original register snapshot; it is not erased or misreported as the current total.
 
 | Requirement ID | Source locator | Missing specification / closure work | Closure evidence |
 |---|---|---|---|
@@ -139,9 +139,9 @@ End of ERX-WP-0.7-PENDING-SPECIFICATION-REGISTER-001
 | ERX-REQ-OTS-0004 | ERX-PROT-001 PDF p.20 §12.3 | NO_GAP_WITH_EVIDENCE | The source explicitly lists the evidentiary limits of OTS. The candidate is treated as a proof-boundary/design constraint, not a mandatory system obligation; verifier-result detail is covered by VERIFY requirements. |
 | ERX-REQ-BOUND-0001 | ERX-PROT-001 PDF p.28 §20 | NO_GAP_WITH_EVIDENCE | The source explicitly defines the non-substitution boundary and institutional independence. The candidate-specific architecture/governance review criterion is sufficient at this requirements-identification level. |
 
-## 5. Full 76-gap routing and disposition register
+## 5. Full 79-gap routing and disposition register
 
-Each of the 76 open gap IDs is retained as OPEN and routed to the primary phase currently assigned to its parent candidate in the canonical CSV. This is a documentary disposition, not a claim that the missing technical specification has been implemented or approved. The receiving phase must appoint a responsible owner; LAEV remains the approval authority. Closure occurs only when the specified evidence is approved and the verification criterion becomes evaluable.
+Each of the 79 open gap IDs is retained as OPEN and routed to the primary phase currently assigned to its parent candidate in the canonical CSV. This is a documentary disposition, not a claim that the missing technical specification has been implemented or approved. The receiving phase must appoint a responsible owner; LAEV remains the approval authority. Closure occurs only when the specified evidence is approved and the verification criterion becomes evaluable.
 
 | Gap / requirement ID | Source and exact canonical locator | Receiving primary phase | Disposition | Responsible owner | Closure point |
 |---|---|---|---|---|---|
@@ -222,6 +222,10 @@ Each of the 76 open gap IDs is retained as OPEN and routed to the primary phase 
 | ERX-REQ-OPS-0004 | ERX-PROT-001 v1.1 — PDF p.24, §16.10 | PHASE_5 — Identity, trust and institutional security | OPEN — SPECIFIED / ROUTED, NOT CLOSED | LAEV to designate responsible phase owner; no owner inferred | At receiving phase gate, before dependent design/implementation |
 | ERX-REQ-OPS-0005 | ERX-PROT-001 v1.1 — PDF p.24, §16.8 | PHASE_3 — Software architecture and infrastructure | OPEN — SPECIFIED / ROUTED, NOT CLOSED | LAEV to designate responsible phase owner; no owner inferred | At receiving phase gate, before dependent design/implementation |
 
+| ERX-REQ-OPS-0006 | ERX-PROT-001 v1.1 — PDF p.25, §16.9 | UNALLOCATED_PENDING_WP-0.7.10 | OPEN — SPECIFICATION GAP IDENTIFIED; NOT YET ROUTED | LAEV to designate responsible phase owner after phase allocation; no owner inferred | Define durability/confirmation semantics, backup and recovery objectives, and evidence required before permanent-record confirmation. |
+| ERX-REQ-AVAIL-0003 | ERX-ROADMAP-001 v1.0 — PDF pp.4–5, §3.1 | UNALLOCATED_PENDING_WP-0.7.10 | OPEN — SPECIFICATION GAP IDENTIFIED; NOT YET ROUTED | LAEV to designate responsible phase owner after phase allocation; no owner inferred | Approve the availability-state vocabulary, transitions and cross-cycle reference invariants without merging it with communication UTXO 03. |
+| ERX-REQ-INV-0005 | UTXO-911-001 v1.0 — PDF pp.9–10, §§5–6 | UNALLOCATED_PENDING_WP-0.7.10 | OPEN — SPECIFICATION GAP IDENTIFIED; NOT YET ROUTED | LAEV to designate responsible phase owner after phase allocation; no owner inferred | Specify backup-restore, rollback and replay safeguards proving consumed communication states cannot be reactivated. |
+
 ## 6. Six candidate-level no-gap dispositions
 
 | Requirement ID | Source locator | Status | Applicability control |
@@ -236,14 +240,19 @@ Each of the 76 open gap IDs is retained as OPEN and routed to the primary phase 
 ## 7. Controlled counts and acceptance boundary
 
 - Historical open gaps retained: 63.
-- Supplemental open gaps added: 13.
-- **Current open gap inventory: 76 unique requirement IDs.**
+- Supplemental open gaps added: 16 (13 previously recorded + three restored during PR reconciliation).
+- **Current open gap inventory: 79 unique requirement IDs.**
 - Candidate-level no-gap findings: 6; not added to open-gap count.
-- Coverage: 82/82 canonical source candidates.
-- 107 child records: parent/child applicability must be checked; do not clone parent gaps into child rows without evidence.
-- The 76 gaps are **documented and phase-routed**, not technically closed. The eight decision candidates remain unresolved and must not be decided in WP-0.7.
+- Coverage: 85/85 canonical source candidates (79 open gaps + six evidence-backed no-gap dispositions).
+- 110 child records: parent/child applicability must be checked; do not clone parent gaps into child rows without evidence.
+- The 79 gaps are **documented; 76 are phase-routed and three remain unallocated pending WP-0.7.10**, not technically closed. The eight decision candidates remain unresolved and must not be decided in WP-0.7.
 
 The earlier v0.4.1 duplicated/contradictory narrative and truncated 19-ID table are superseded by this v0.5.0 controlled register. The 63-row historical baseline is restored from its recorded Git revision and preserved intact.
 
 ---
 End of ERX-WP-0.7-PENDING-SPECIFICATION-REGISTER-001 v0.5.0
+
+
+## Unified reconciliation addendum — 2026-11-28
+
+The three candidates restored from PR #3 each carry an explicit pending-specification disposition. They are included in the current 79-gap inventory but deliberately remain unallocated and un-routed until Activity 0.7.10 assigns their primary phases. No technical gap is declared closed by source-fidelity review.

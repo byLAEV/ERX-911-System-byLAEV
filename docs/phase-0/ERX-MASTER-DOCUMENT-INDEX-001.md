@@ -253,7 +253,7 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 - Compliance report v0.2.0 supersedes stale WP-0.1/WP-0.9/WP-0.10/WP-0.11 snapshots and preserves their exact conditional/scope-limited acceptance boundaries.
 - WP-0.11 is COMPLETED / CONDITIONALLY ACCEPTED — documentary procedure/history scope only; PR #39 remains OPEN and unmerged.
 - WP-0.12 remains IN_PROGRESS. Full source, requirement, ADR, risk/dependency, responsibility and repository-control verification is not complete.
-- The prior catalogue snapshot (107 IDs / 104 active paths) predates IDX-115 and is stale; a new non-truncated tree comparison is required before claiming current catalogue coverage.
+- Current recursive tree comparison is non-truncated (208 entries): 112 catalogue records, 112 unique IDs, 109 unique active paths, zero duplicate IDs/paths, and all 109 active paths present. Historical non-path aliases are explicitly retained.
 - Existing catalogue entry IDX-108 is updated to compliance report v0.2.0; no duplicate catalogue entry is created. No Phase 0 closure or Phase 1 authorization is inferred.
 
 **Phase 0 remains OPEN.**

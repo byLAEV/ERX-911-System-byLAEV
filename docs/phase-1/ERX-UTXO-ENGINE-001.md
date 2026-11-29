@@ -19,7 +19,7 @@ This is a normative model draft. It does not authorize production code, live 911
 
 ## 2. Controlling boundaries
 
-1. Each call follows the adopted three-stage call model: UTXO-01 incoming request/authorized transfer; UTXO-02 only after the authorized operator completes the initial protocol; UTXO-03 communication closure on any disconnect.
+1. Each call follows the adopted three-output model: UTXO-01 records receipt of the request; authenticated acceptance by an identified authorized operator consumes UTXO-01 and creates UTXO-02; UTXO-02 remains the active call output through initial protocol and development; communication closure consumes the active call output and creates UTXO-03. If the call disconnects before acceptance, the early-closure path consumes UTXO-01 and creates UTXO-03 without inventing UTXO-02.
 2. OTS-01, OTS-02 and OTS-03 are phase evidence commitments. OTS-02 must timestamp a COMPLETED or NOT_REACHED phase-02 manifest. OTS submission and confirmation are asynchronous and never gate emergency handling.
 3. Agent availability is a separate UTXO lifecycle, not a fourth call UTXO.
 4. Call UTXOs and agent-availability UTXOs are different output types and cannot substitute for one another.
@@ -36,7 +36,7 @@ A UTXO record MUST contain the following logical fields:
 | UTXO_ID | Unique output identifier, derived from the transaction identity and output index or an equivalent collision-resistant identifier | Yes |
 | CALL_ID / ENTITY_ID | Call or agent entity to which the output belongs | Yes |
 | STAGE_ID | Normative phase/state stage | Yes |
-| OUTPUT_TYPE | CALL_PHASE_01, CALL_PHASE_02, CALL_PHASE_03, or AGENT_AVAILABILITY | Yes |
+| OUTPUT_TYPE | CALL_REQUEST, CALL_ACCEPTANCE, CALL_CLOSURE, or AGENT_AVAILABILITY | Yes |
 | PREVIOUS_UTXO_ID | Consumed predecessor, where the transition has one | Conditional |
 | DOCUMENT_HASH | Commitment to the associated event document/manifest; not the document itself | Yes |
 | ISSUER_ID | Institutional authority or authorized actor issuing the output | Yes |
@@ -64,15 +64,17 @@ A unique incoming request creates the initial call output after the configured i
 
 OTS-01 commits the phase-01 manifest. The precise manifest update/commitment timing relative to transfer acceptance is an implementation detail requiring Phase 2 specification; the evidence record must not claim acceptance before it occurs.
 
-### 5.2 UTXO-02 — Operator initial protocol completed
+### 5.2 UTXO-02 — Call acceptance and operator contact
 
-UTXO-02 exists only after the authorized human operator actually answers, identifies themselves, completes the prescribed introduction and begins caller intake. The event document and UTXO output must refer to the same call/session and authenticated operator. No operator protocol output may be fabricated for no-answer or early-disconnect cases.
+UTXO-02 is created when an identified, institutionally authorized operator accepts the specific call. The acceptance transition consumes UTXO-01 and creates UTXO-02 atomically. UTXO-02 represents the accepted call/contact and remains the active call output during the operator's initial protocol and subsequent development of the communication.
 
-OTS-02 always commits a phase-02 manifest. Its state is COMPLETED if the protocol occurred, or NOT_REACHED if it did not.
+The operator identity, terminal/position, institution, CALL_ID, SESSION_ID, acceptance time and protocol reference are linked to this output. The initial greeting, identification, intake, location questions, instructions and other communication events are appended to the call record; they do not create extra call-stage UTXOs.
 
-### 5.3 UTXO-03 — Communication closure
+OTS-02 commits the acceptance and initial-protocol evidence. Its manifest status is COMPLETED when the initial protocol is performed; ACCEPTED_PROTOCOL_INCOMPLETE when the call was accepted but the initial protocol was interrupted; or NOT_REACHED when no authorized operator accepted the call. No operator response or protocol may be fabricated.
 
-Any disconnect between caller device and 911 center triggers the unique closure output UTXO-03, including a disconnect before destination acceptance or before operator answer. The closure manifest records only events that occurred and marks uncompleted stages NOT_REACHED. It must never invent an operator, protocol, dialogue, declaration or action.
+### 5.3 UTXO-03 — Development and communication closure
+
+UTXO-03 is created when the communication ends and consumes the active call output: UTXO-02 if an operator accepted the call, or UTXO-01 on the exceptional early-disconnect path before acceptance. It consolidates the development and closure record for the call. The closure manifest records only events that occurred and marks uncompleted stages explicitly (NOT_REACHED or ACCEPTED_PROTOCOL_INCOMPLETE). It must never invent an operator, protocol, dialogue, declaration or action.
 
 OTS-03 commits the final closure manifest. Communication closure is distinct from closure of the emergency incident/CAD case.
 
@@ -109,9 +111,7 @@ A compare-and-set/conditional update or equivalent database constraint MUST ensu
 
 ## 9. Open normative issue — transfer acceptance to operator protocol
 
-The adopted three-output model consumes UTXO-01 on authenticated transfer acceptance, while UTXO-02 is created only after the operator completes the initial protocol. The interval between those events therefore has no spendable call output under the adopted model. The current prototype represents the accepted transfer as an append-only event and permits closure without inventing UTXO-02.
-
-This is recorded as an explicit design boundary, not silently repaired. LAEV must confirm whether the interval is represented solely by the authenticated event/session record and institutional call state, or whether the normative three-output model requires a different transition interpretation. A fourth call UTXO MUST NOT be introduced without a new explicit LAEV decision.
+The source model defines UTXO-02 as the output created by acceptance of the call by an identified operator; the initial protocol and development are recorded against that active output. Therefore there is no fourth call UTXO and no unrepresented accepted-call interval. The implementation must create UTXO-02 atomically with the authenticated acceptance transition, then consume it at communication closure to create UTXO-03.
 
 ## 10. Traceability
 
@@ -123,7 +123,7 @@ This is recorded as an explicit design boundary, not silently repaired. LAEV mus
 
 ## 11. Acceptance status
 
-WP-1.1 remains IN_PROGRESS. This draft defines the UTXO record and its boundaries but requires LAEV disposition of the open interval issue, field-level traceability completion and consistency review before acceptance.
+WP-1.1 remains DRAFT / REVIEW REQUIRED. The data model is defined, but field-level traceability, source cross-checking and consistency review remain before acceptance.
 
 ---
 End of ERX-UTXO-ENGINE-001.

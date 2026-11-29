@@ -12,7 +12,7 @@
 LAEV authorized adoption of the recommended direction for this ADR on 2026-11-29. This adoption approves the architectural direction and stated boundaries in this version; it does not approve deferred implementation profiles, production deployment, institutional certification or any detail explicitly left for a later work package.
 
 ## 1. Governing requirement
-Every individual 911 communication uses the same three-stage UTXO/OTS format. UTXO-03 and OTS-03 are the mandatory terminal communication-closure stage whenever the device-to-center communication disconnects, even if the disconnect occurs before an operator answers or completes the initial protocol. The phase-02 manifest/UTXO/OTS is only produced if the operator actually completes the initial protocol; if it does not occur, the closure manifest records that phase as NOT_REACHED and does not fabricate its UTXO or OTS. The sequential log begins at incoming-call reception/authorized transfer and records only events that actually occur.
+Every individual 911 communication uses the same three-stage UTXO/OTS format. UTXO-03 and OTS-03 are the mandatory terminal communication-closure stage whenever the device-to-center communication disconnects, even if the disconnect occurs before an operator answers or completes the initial protocol. The phase-02 UTXO is created only if the operator actually completes the initial protocol. The phase-02 JSON manifest and OTS-02 evidence slot still exist for every call: if the protocol did not occur, the manifest records NOT_REACHED and OTS-02 timestamps that truthful non-occurrence record. No operator-protocol UTXO is fabricated. The sequential log begins at incoming-call reception/authorized transfer and records only events that actually occur.
 
 ## 2. Manifest mapping
 | Manifest | UTXO | OTS | Required evidence purpose |
@@ -33,15 +33,15 @@ Field names, required/optional status, canonical serialization, signatures, priv
 - Corrections append a superseding/correction event; prior records remain preserved.
 
 ## 4. OTS sequencing and non-interference
-After each phase manifest that corresponds to an event that actually occurred is finalized and committed locally, queue its exact canonical-byte commitment for OTS. OTS-01 is associated with reception/transfer, OTS-02 only with a completed operator initial protocol, and OTS-03 with every communication disconnect/closure. An unoccurred phase has no fabricated manifest or OTS proof; its NOT_REACHED outcome is recorded in the closure manifest. OTS confirmations may arrive later. Store submission/confirmation/retry status independently from call UTXO validity. No OTS network call may block call routing, operator answer, protocol, dispatch, dialogue or call closure. OTS failure changes evidence status only.
+After each phase manifest that corresponds to an event that actually occurred is finalized and committed locally, queue its exact canonical-byte commitment for OTS. OTS-01 is associated with reception/transfer, OTS-02 is always issued for the phase-02 manifest: COMPLETED when the operator protocol occurred, or NOT_REACHED when it did not. OTS-03 is always issued for every communication disconnect/closure. The phase-02 UTXO exists only for a completed protocol; OTS-02 can timestamp the NOT_REACHED manifest without creating a false UTXO. OTS confirmations may arrive later. Store submission/confirmation/retry status independently from call UTXO validity. No OTS network call may block call routing, operator answer, protocol, dispatch, dialogue or call closure. OTS failure changes evidence status only.
 
 ## 5. Alternatives
-1. Three fixed phase slots/manifests plus one append-only call log; phase 03 closure is mandatory on every disconnect, and phase 02 evidence exists only if that stage occurred — selected as requirement baseline.
+1. Three fixed phase slots/manifests plus one append-only call log; phase 03 closure is mandatory on every disconnect, and phase 02 OTS records either COMPLETED or NOT_REACHED — selected as requirement baseline.
 2. Separate manifest/OTS for every dialogue event — rejected as unnecessary and inconsistent with three OTS per call.
 3. One final manifest only — rejected because it loses independently anchored phase milestones.
 
 ## 6. Decision status
-**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** The three-stage format remains fixed; UTXO-03/OTS-03 always close a disconnected communication, while unoccurred earlier stages are marked NOT_REACHED rather than fabricated. Canonical JSON profile, digest algorithm, signature envelope, OTS queue/retry semantics and exact schema need formal approval.
+**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** The three-stage format remains fixed; UTXO-03/OTS-03 always close a disconnected communication, while unoccurred earlier stages are marked NOT_REACHED rather than fabricated; OTS-02 timestamps that NOT_REACHED record even though no protocol-completion UTXO is created. Canonical JSON profile, digest algorithm, signature envelope, OTS queue/retry semantics and exact schema need formal approval.
 
 ## 7. Dependencies
 ADR-001 defines phase transitions; ADR-004 signatures/identity; ADR-006 durable event log; ADR-007 verification and evidence report.

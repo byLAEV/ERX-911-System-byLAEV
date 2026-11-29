@@ -97,7 +97,7 @@ Exceptions are recorded as event outcomes or operational conditions unless an ap
 
 Agent availability is an independent lifecycle. A fresh single-use AGENT_AVAILABLE output is issued only after an explicit ONLINE choice by the operator and institutional confirmation that the agent is eligible and ready to receive a new call. Assignment consumes that availability output exactly once.
 
-UTXO-03 closes the preceding communication; it does not automatically make the agent available. A new call is not assigned merely because a call was closed. The agent's lifecycle must independently authorize the next assignment.
+UTXO-03 closes the preceding communication. The system then checks the separate agent-availability lifecycle. If the operator remains available and the institution confirms readiness, a fresh AGENT_AVAILABLE output starts the next waiting-for-call cycle. If the operator is busy, paused, offline or otherwise not ready, no new availability output is issued. A new call is assigned only by consuming that fresh availability output once.
 
 Only AVAILABLE represents a spendable availability output. Other availability states describe operational conditions and do not imply that an AVAILABLE UTXO exists.
 
@@ -110,8 +110,8 @@ Only AVAILABLE represents a spendable availability output. Other availability st
 | RESERVED / ASSIGNED | A specific assignment has claimed the agent | The AVAILABLE output has been consumed; no second assignment may use it | Assignment accepted/rejected/expired according to rules still to be specified |
 | ACCEPTED | The agent has acknowledged the assignment | No AVAILABLE output for another call | Operator begins handling or the assignment is safely cancelled/released under authority |
 | OCCUPIED | Agent is actively handling a call | No AVAILABLE output | Communication/session ends and operational release begins |
-| RELEASE_PENDING | Call communication has ended, but the agent has not yet selected ONLINE/OFFLINE or the institution has not confirmed readiness | No AVAILABLE output | Explicit operator choice plus institutional readiness |
-| AVAILABLE_AGAIN | The prior assignment is complete and the operator has explicitly selected ONLINE, with institutional readiness confirmed | A new single-use AGENT_AVAILABLE output is issued; it is a new availability authorization, not a restored spent output | Next assignment consumes the new output |
+| RELEASE_PENDING | Call communication has ended; the system checks the operator's current availability/readiness independently of the call closure | No AVAILABLE output until readiness is confirmed | If still available and institutionally ready, issue a fresh AGENT_AVAILABLE output and enter AVAILABLE_AGAIN; otherwise remain unavailable/paused as appropriate |
+| AVAILABLE_AGAIN | The prior call is closed and the operator remains available, or has explicitly returned ONLINE, with institutional readiness confirmed | A new single-use AGENT_AVAILABLE output is issued for the next waiting-for-call cycle; it is a new authorization, not a restored spent output | Next assignment consumes the new output |
 | PAUSED / UNAVAILABLE | Operator or institution has paused/disabled eligibility | No spendable AVAILABLE output | Explicit return to service and institutional confirmation |
 
 The state names RESERVED/ASSIGNED, ACCEPTED, OCCUPIED, RELEASE_PENDING and AVAILABLE_AGAIN preserve the Roadmap's required vocabulary. Their exact operational separation, lease/expiry semantics and transition authority remain subject to the transition catalogue and LAEV disposition. The adopted ERX-ADR-002 defines the core requirement: AVAILABLE is single-use; assignment consumes it; BUSY/OFFLINE/PAUSED/UNKNOWN/STALE must not produce spendable availability; and call closure alone does not reissue it.
@@ -136,8 +136,9 @@ The machines are independent but interact through a controlled assignment event:
 - An assignment must consume the selected operator's AVAILABLE output once.
 - The assignment and operator identity are recorded as events linked to the relevant CALL_ID/SESSION_ID; assignment does not create a fourth call-stage UTXO.
 - The operator moves through assignment/acceptance/occupation/release states independently of the call's three UTXO stages.
-- On communication closure, UTXO-03 terminates the communication. The operator remains RELEASE_PENDING until explicit ONLINE/OFFLINE selection and institutional readiness are established.
-- Only then may a new availability output be issued.
+- On communication closure, UTXO-03 terminates the communication. The agent lifecycle independently evaluates whether the operator remains available and institutionally ready.
+- If readiness is confirmed and the operator remains available, a fresh AGENT_AVAILABLE output is issued and the operator returns to the waiting-for-next-call cycle. If not, no spendable availability output exists.
+- The next incoming call assignment consumes that fresh availability output once.
 
 The exact transaction that associates a call with an agent, and the authority that serializes competing assignments, must be specified in WP-1.3. This draft does not assert that a call-stage UTXO is used for an assignment if the adopted three-call-UTXO model does not provide such an output.
 

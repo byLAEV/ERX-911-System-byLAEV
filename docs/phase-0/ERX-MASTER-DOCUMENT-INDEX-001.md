@@ -253,7 +253,7 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 - Compliance report v0.2.0 supersedes stale WP-0.1/WP-0.9/WP-0.10/WP-0.11 snapshots and preserves their exact conditional/scope-limited acceptance boundaries.
 - WP-0.11 is COMPLETED / CONDITIONALLY ACCEPTED — documentary procedure/history scope only; PR #39 remains OPEN and unmerged.
 - WP-0.12 remains IN_PROGRESS. Full source, requirement, ADR, risk/dependency, responsibility and repository-control verification is not complete.
-- Current recursive tree comparison is non-truncated (209 entries): 113 catalogue records, 112 unique IDs, 110 unique active paths, zero duplicate IDs/paths, and all 110 active paths present. Historical non-path aliases are explicitly retained.
+- Current recursive tree comparison is non-truncated (212 entries): 115 catalogue records, 112 unique IDs, 112 unique active paths, zero duplicate IDs/paths, and all 112 active paths present. Historical non-path aliases are explicitly retained.
 - Existing catalogue entry IDX-108 is updated to compliance report v0.2.0; no duplicate catalogue entry is created. No Phase 0 closure or Phase 1 authorization is inferred.
 
 **Phase 0 remains OPEN.**
@@ -290,7 +290,7 @@ This section is the controlling post-closeout snapshot and supersedes older popu
 - WP-0.11: conditionally accepted for approved version/change-control procedure and documentary history reconciliation; PR #39 remains open/unmerged and excluded.
 - WP-0.12: completed/accepted; final compliance report, open-item deferral register and formal closure record published.
 - Phase 0: COMPLETED / ACCEPTED — 2026-11-29, WITH CONTROLLED DEFERRALS.
-- Phase 1: NOT AUTHORIZED; separate LAEV decision required.
+- Phase 1: AUTHORIZED TO START / IN_PROGRESS — separate initiation record ERX-PHASE-1-INITIATION-RECORD-001.
 
 ### 10.3 Canonical requirement, dependency and risk populations
 
@@ -307,7 +307,7 @@ This section is the controlling post-closeout snapshot and supersedes older popu
 2. docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md v1.0.0 — formal Phase 0 completion/acceptance.
 3. docs/reports/ERX-PHASE-0-OPEN-ITEM-DEFERRAL-REGISTER-001.md v1.0.0 — ten controlled deferral categories.
 4. WORKPLAN-PHASE-0.md v1.7.1 — synchronized work-package and exit-criteria state.
-5. registers/document-register.csv v1.4.0 — final closeout catalogue entries.
+5. registers/document-register.csv v1.4.2 — final closeout catalogue entries.
 
 A commit, catalogue entry or file presence is not by itself a substantive approval. The acceptance and authority boundaries remain those in the linked decision records. No independent audit, institutional certification, legal compliance, operational readiness or Phase 1 authorization is claimed.
 

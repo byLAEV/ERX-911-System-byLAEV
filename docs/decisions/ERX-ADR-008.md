@@ -2,10 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
-| Status | PENDING — SCOPE CLARIFIED; DEPLOYMENT AUTHORITY MODEL NOT APPROVED |
+| Version | 0.4.0 |
+| Status | ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
+
+
+## Formal decision
+LAEV authorized adoption of the recommended direction for this ADR on 2026-11-29. This adoption approves the architectural direction and stated boundaries in this version; it does not approve deferred implementation profiles, production deployment, institutional certification or any detail explicitly left for a later work package.
 
 ## 1. Context
 The initial 911 module must demonstrate the UTXO principle without requiring a new public blockchain or distributed consensus where an institution's authoritative transactional system can enforce atomic single-use transitions. Each call has three UTXO phases; operator availability is a separate UTXO lifecycle. OTS is asynchronous evidence anchoring, not consensus and not a call authorization mechanism.
@@ -24,7 +28,7 @@ The initial 911 module must demonstrate the UTXO principle without requiring a n
 - No production/institutional readiness is implied by a local simulator or passing unit tests.
 
 ## 4. Decision status
-**PENDING.** Initial single-institution scope is the recommended evaluation path, not an approved deployment decision. Multi-center consensus remains deferred until ADR-005 and the threat/fault model are approved.
+**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** Initial single-institution scope is the recommended evaluation path, not an approved deployment decision. Multi-center consensus remains deferred until ADR-005 and the threat/fault model are approved.
 
 ## 5. Dependencies
 ADR-001 UTXO state machine; ADR-005 transfer; ADR-006 recovery; ADR-007 verifier.
@@ -39,5 +43,7 @@ ADR-001 UTXO state machine; ADR-005 transfer; ADR-006 recovery; ADR-007 verifier
 - 2026-11-29 — v0.1.0 initial.
 - 2026-11-29 — v0.2.0 prior scope.
 - 2026-11-29 — v0.3.0 separates three call UTXOs, availability UTXO and asynchronous OTS from distributed consensus.
+
+- 2026-11-29 — v0.4.0 adopted by LAEV, scope-limited; deferred specifications remain open.
 
 ---

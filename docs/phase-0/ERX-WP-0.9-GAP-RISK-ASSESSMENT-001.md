@@ -60,3 +60,8 @@ LAEV / byLAEV
 ## 7. Documentary dependency extraction
 
 The companion dependency map `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` and CSV `registers/wp-0.9-dependency-map.csv` preserve source-declared dependency tokens for all 79 gap rows. Only exact requirement IDs inside the 79-gap population are classified as direct requirement edges. Non-gap prerequisites remain verbatim and unresolved. This extraction is documentary, not semantic approval.
+
+
+## 8. Risk rating proposal and inventory reconciliation
+
+The proposed severity/likelihood/priority scale is documented in `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md`. It remains a proposal requiring LAEV approval. Inventory reconciliation is recorded in `docs/phase-0/ERX-WP-0.9-RISK-INVENTORY-RECONCILIATION-001.md`. No rating has been assigned to the 79 gap risks pending approval of the scale and individual consequence review.

@@ -4,7 +4,7 @@
 - **Project:** ERX-911-System-byLAEV
 - **Identifier:** ERX-WP-PHASE-0-001
 - **Phase:** 0 — Project Governance and Preparation
-- **Version:** 1.5.8
+- **Version:** 1.5.9
 - **Status:** APPROVED — WORK-PACKAGE SCOPE AUTHORIZATION, 2026-11-24
 - **Design and Approval Authority:** LAEV
 
@@ -313,26 +313,30 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 **Dependencies:** WP-0.3, WP-0.6 and WP-0.7 accepted. WP-0.9 is now eligible to begin under its previously approved scope.
 
 ### WP-0.9 — Risk and Dependency Register
-**Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** NOT_STARTED.
+**Approval status:** APPROVED — LAEV, 2026-11-24.
+**Execution status:** IN_PROGRESS — initiated 2026-11-29; initial evidence-linked risk baseline published as working draft.
 
 **Activities**
-- [ ] 0.9.1 Identification methodology.
-- [ ] 0.9.2 Record documentary risks.
-- [ ] 0.9.3 Record architectural risks.
-- [ ] 0.9.4 Record technical risks.
-- [ ] 0.9.5 Record institutional risks.
-- [ ] 0.9.6 Classify impact and priority.
-- [ ] 0.9.7 Define mitigation measures.
+- [x] 0.9.1 Risk identification method prepared as WORKING DRAFT v0.1.0.
+- [ ] 0.9.2 Complete documentary risk inventory.
+- [ ] 0.9.3 Complete architectural risk inventory.
+- [ ] 0.9.4 Complete technical risk inventory.
+- [ ] 0.9.5 Complete institutional risk inventory.
+- [ ] 0.9.6 Classify impact and priority for all entries.
+- [ ] 0.9.7 Define mitigation measures and contingencies.
 - [ ] 0.9.8 Record documentary dependencies.
 - [ ] 0.9.9 Record technical dependencies.
 - [ ] 0.9.10 Record institutional dependencies.
 - [ ] 0.9.11 Record inter-phase dependencies.
-- [ ] 0.9.12 Define resolution conditions.
+- [ ] 0.9.12 Define objective resolution and closure conditions.
 
-**Deliverable:** `registers/risk-dependency-register.csv` and `docs/phase-0/ERX-RISK-METHOD-001.md`.  
-**Acceptance:** each risk or dependency has an ID, category, source, impact, priority, mitigation, owner, status, and closure condition.  
-**Dependencies:** WP-0.6, WP-0.7, and WP-0.8.
+**Initial deliverables:** `docs/phase-0/ERX-RISK-METHOD-001.md` v0.1.0 WORKING DRAFT; `docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md`; `registers/risk-dependency-register.csv` initial evidence-linked baseline.
+
+**Initial baseline:** nine open risk/dependency records seeded from WP-0.8's explicit acceptance limitations, ADR boundaries and the WP-0.7 closeout record. The 79 WP-0.7 specification gaps remain an unassessed population; they are not represented as 79 completed risk assessments. Likelihood remains NOT_ASSESSED where operational evidence is absent.
+
+**Acceptance:** pending. WP-0.9 requires complete category inventories, individual assessment of all 79 WP-0.7 gaps, accountable owners, mitigations, dependency mapping, objective closure conditions, register/method synchronization and a formal acceptance record.
+
+**Dependencies:** WP-0.6, WP-0.7 and WP-0.8 — all COMPLETED / ACCEPTED within their recorded boundaries.
 
 ### WP-0.10 — Governance and Responsibilities
 **Approval status:** APPROVED — LAEV, 2026-11-24
@@ -429,7 +433,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 | WP-0.6 | Master Index | APPROVED — execution COMPLETED / ACCEPTED | LAEV / project drafting | [Initiation](docs/phase-0/ERX-WP-0.6-INITIATION-RECORD-001.md) · [Master index v1.5.2](docs/phase-0/ERX-MASTER-DOCUMENT-INDEX-001.md) · [Completion matrix v0.5.9](docs/phase-0/ERX-WP-0.6-DELIVERABLE-COMPLETION-MATRIX-001.md) · [Internal review v0.3.8](docs/phase-0/ERX-WP-0.6-INTERNAL-REVIEW-001.md) · [Relationship register v0.2.2](docs/phase-0/ERX-WP-0.6-DOCUMENT-RELATIONSHIP-REGISTER-001.md) · [ERX-DOCUMENT-REGISTER-001 v1.2.4](registers/document-register.csv) · [Acceptance record](docs/phase-0/ERX-WP-0.6-ACCEPTANCE-RECORD-001.md) | WP-0.6 accepted under the recorded conditional acceptance. Current post-acceptance synchronization confirms 80 catalogue records/16 columns, 79 live paths plus one NOT_LOCATED reference, 79/79 path coverage and zero duplicate IDs/paths or stale/missing paths. WP-0.7 execution was initiated under its existing approval; no Phase 1 or implementation authorization. |
 | WP-0.7 | Requirements | APPROVED — execution COMPLETED / ACCEPTED (2026-11-29) | LAEV / project drafting | [Initiation](docs/phase-0/ERX-WP-0.7-INITIATION-RECORD-001.md) · [Method](docs/phase-0/ERX-REQUIREMENTS-METHOD-001.md) · [Source register](registers/requirements-traceability.csv) · [Individual register](registers/requirement-identification-register.csv) · [Traceability matrix v0.4.5](docs/phase-0/ERX-REQ-TRACEABILITY-MATRIX-001.md) · [Acceptance determination v1.4.0](docs/phase-0/ERX-WP-0.7-ACCEPTANCE-DETERMINATION-001.md) · [Accepted baseline pack v0.5.0](docs/phase-0/ERX-WP-0.7-LAEV-BASELINE-DECISION-PACK-001.md) | 85 source candidates and 110 individual records accepted at exact blob identities; source fidelity 85/85 and child semantics 110/110 VERIFIED; child phase and gap applicability 110/110 reviewed; 79 gaps OPEN and routed to receiving phases; eight decisions OPEN and routed to WP-0.8; verification criteria approved for planning only, NOT_EXECUTED. CI runs #168 and #169 SUCCESS on closeout head. No normative promotion or Phase 1/implementation authorization. |
 | WP-0.8 | ADR Decisions | APPROVED — execution COMPLETED / ACCEPTED (SCOPE-LIMITED, 2026-11-29) | LAEV | [Formal acceptance record](docs/acceptance/WP-0.8-FORMAL-ACCEPTANCE-RECORD-001.md) · [Eight ADRs](docs/decisions/) · [Conformance workflow run #10](https://github.com/byLAEV/ERX-911-System-byLAEV/actions/runs/46246723136) | Architecture and SQLite reference prototype accepted within stated limits; production cryptography, institutional credentials, live OTS, distributed consensus and telecom/CAD integration remain deferred. WP-0.9 dependency gate satisfied. |
-| WP-0.9 | Risks and Dependencies | APPROVED — execution NOT_STARTED | To be assigned | — | — |
+| WP-0.9 | Risks and Dependencies | APPROVED — execution IN_PROGRESS (2026-11-29) | LAEV | [Initiation record](docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md) · [Risk method draft](docs/phase-0/ERX-RISK-METHOD-001.md) · [Initial risk register](registers/risk-dependency-register.csv) | Initial nine records seeded; 79 WP-0.7 gaps remain to be individually assessed. No WP-0.9 acceptance claimed. |
 | WP-0.10 | Governance | APPROVED — execution NOT_STARTED | LAEV / to be assigned | — | — |
 | WP-0.11 | Versions and Changes | APPROVED — execution NOT_STARTED | To be assigned | — | — |
 | WP-0.12 | Verification and Closure | APPROVED — execution NOT_STARTED | LAEV | — | — |

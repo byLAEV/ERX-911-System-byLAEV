@@ -4,11 +4,11 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-PHASE-0-COMPLIANCE-REPORT-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Date | 2026-11-29 |
-| Status | PRELIMINARY — NOT APPROVED; PHASE 0 OPEN |
+| Status | PRELIMINARY UPDATE — NOT APPROVED; PHASE 0 OPEN |
 | Authority | LAEV |
-| Baseline | main at the WP-0.11 change-control merge |
+| Baseline | main after WP-0.11 conditional documentary acceptance; current snapshot 2026-11-29 |
 
 ## 1. Purpose and decision boundary
 This preliminary report consolidates the evidence visible in WORKPLAN-PHASE-0.md and the linked controlled records. It is not a final compliance certification, not independent audit, not acceptance of residual institutional risks, not Phase 0 closure and not authorization of Phase 1 or production operations.
@@ -73,3 +73,42 @@ End of preliminary report
 The current main tree was inspected through the recursive Git tree endpoint and reported `truncated=false` with 181 repository files. The canonical document register contains 107 records and 107 unique index IDs. It has 104 active repository paths; all 104 are present in the current tree. There are zero duplicate index IDs and zero duplicate active paths. Historical/superseded IDX-096 and IDX-097 remain as Git-history-only aliases with NOT_APPLICABLE current paths; IDX-099 and IDX-100 are the active controlling records. New WP-0.10, WP-0.11, WP-0.12 and WP-0.1 closeout artifacts are catalogued under IDX-105 through IDX-110.
 
 This satisfies the repository snapshot and catalogue/index consistency checks for WP-0.12. It does not verify GitHub access permissions, branch protection, backup/restore, independent review, institutional controls, or full semantic completeness of all requirements and dependencies.
+
+
+## 9. Corrective status reconciliation — 2026-11-29
+
+This section supersedes conflicting WP status statements in Sections 2–6 and earlier dated snapshots in this report. The exact work-package records and the current `WORKPLAN-PHASE-0.md` are controlling.
+
+| WP | Current verified disposition | Boundary / unresolved matter |
+|---|---|---|
+| WP-0.1 | COMPLETED / ACCEPTED | Completion record consolidates Charter v1.0.0 approval dated 2026-11-23. |
+| WP-0.2 | APPROVED / ACCEPTED foundational baseline | Five original PDFs preserved and integrity-verified. ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED; supplemental references remain tracked. |
+| WP-0.3 | COMPLETED / ACCEPTED | DP-01–DP-09 and documentary issue dispositions recorded; bounded deferrals remain. |
+| WP-0.4 | COMPLETED / ACCEPTED | Document control baseline v1.0.0 approved; external review deferred as recorded. |
+| WP-0.5 | COMPLETED / CONDITIONALLY ACCEPTED | Access roster, branch protection, license and backup/restore limitations remain open/unverified. |
+| WP-0.6 | COMPLETED / CONDITIONALLY ACCEPTED | Current register/master-index snapshot must be fully revalidated after these new entries. |
+| WP-0.7 | COMPLETED / ACCEPTED within recorded scope | 85 source candidates / 110 individual records; 79 gaps remain OPEN/routed; eight decisions remain open; verification proposals are not executed tests. |
+| WP-0.8 | COMPLETED / ACCEPTED — SCOPE-LIMITED | SQLite reference prototype and eight ADRs accepted within stated scope. Production credentials, distributed consensus, live OTS, canonical production envelope and telecom/CAD remain deferred. |
+| WP-0.9 | CONDITIONALLY ACCEPTED — DOCUMENTARY SCOPE ONLY | LAEV-approved 146 semantic dispositions recorded. Risk disposition/assessment completeness, institutional appointments, independent review and any stale/incomplete dependency evidence remain open. The acceptance record itself requires revalidation of historical 152/88 inventory figures against canonical registers. |
+| WP-0.10 | COMPLETED / CONDITIONALLY ACCEPTED — DOCUMENTARY GOVERNANCE SCOPE ONLY | Governance model, RACI and appointment-control package approved. Institutional role holders and independent reviewer remain unassigned. |
+| WP-0.11 | COMPLETED / CONDITIONALLY ACCEPTED — DOCUMENTARY PROCEDURE/HISTORY SCOPE ONLY | LAEV approved change-control procedure v0.1.0; approval/acceptance record published. PR #39 remains OPEN and is not merged evidence. Independent review and live repository-control verification remain open. |
+| WP-0.12 | IN_PROGRESS | This report is an updated preliminary assessment only. Source, requirements, ADR, risk/dependency, responsibility, evidence and version-control audits remain to be completed; no closure decision exists. |
+
+### 9.1 Exit-criteria disposition
+
+The Phase 0 exit criteria are **not yet satisfied**. In particular:
+- Risk/dependency completeness and accountable named owners/competent acceptance authorities are not demonstrated by documentary role definitions alone.
+- Institutional appointments, privacy/legal/regulatory authority, 911 service ownership and independent review remain unassigned or unevidenced.
+- Repository access reconciliation, branch protection enforcement and independent backup/restore remain unverified.
+- The master index/document register must be checked against the exact current recursive tree after IDX-115 and the WP-0.12 updates.
+- Open requirements/gaps and architecture decisions must remain explicitly routed; a recorded deferral is not closure without a competent authority, accountable owner, impact, mitigation, review date and fallback.
+- PR #39 remains open and excluded from the accepted main history.
+
+### 9.2 Current decision
+
+**PHASE 0: OPEN — NOT READY FOR FORMAL CLOSURE.**  
+**WP-0.12: IN_PROGRESS.**  
+**LAEV Phase 0 closure approval: NOT REQUESTED / NOT GRANTED.**  
+**Phase 1 and operational authorization: NOT GRANTED.**
+
+The next audit must verify each source and controlled register against its authoritative current repository content. This report does not assert that all 146 dependency dispositions or all risk records are complete merely because WP-0.9 received conditional documentary acceptance.

@@ -12,7 +12,7 @@
 
 This Workplan converts the Phase 0 breakdown into an execution and tracking instrument. It organizes the twelve work packages, their activities, dependencies, deliverables, evidence, and acceptance criteria.
 
-This document records the completed Phase 0 work and its evidence-based acceptance. It does not replace foundational sources or normative documents, and it does not authorize Phase 1 or operational use.
+This document records the completed Phase 0 work and its evidence-based acceptance. It does not replace foundational sources or normative documents, and it does not authorize operational use. Phase 1 commencement is separately authorized by ERX-PHASE-1-INITIATION-RECORD-001 dated 2026-11-29.
 
 ## 2. Execution Rules
 
@@ -522,4 +522,4 @@ The final closure decision and complete limitations are recorded in:
 
 All 88 risks remain OPEN; all likelihood values remain NOT_ASSESSED. The 146 approved dependency dispositions still require receiving-gate evidence; institutional appointments and independent review remain pending. PR #39 remains open/unmerged and excluded from accepted main history. These limitations are carried forward and are not waived.
 
-**WP-0.12: COMPLETED / ACCEPTED. Phase 0: COMPLETED / ACCEPTED. Phase 1: NOT AUTHORIZED.**
+**WP-0.12: COMPLETED / ACCEPTED. Phase 0: COMPLETED / ACCEPTED. Phase 1: AUTHORIZED TO START / IN_PROGRESS.**

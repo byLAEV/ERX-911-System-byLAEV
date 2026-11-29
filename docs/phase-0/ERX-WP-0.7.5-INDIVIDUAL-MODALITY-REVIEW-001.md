@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | ERX-WP-0.7.5-INDIVIDUAL-MODALITY-REVIEW-001 |
 | Version | 1.4.0 |
-| Status | COMPLETED — 107/107 INDIVIDUAL REVIEWS VERIFIED |
+| Status | COMPLETED — 110/110 INDIVIDUAL REVIEWS VERIFIED |
 | Date | 2026-11-28 |
 | Activity | WP-0.7.5 — Identify mandatory requirements |
 | Source review matrix | registers/wp-0.7.5-source-fidelity-review.csv |
@@ -16,12 +16,12 @@ This record documents independent child-level verification of all 107 individual
 
 ## 2. Population and structural checks
 
-- 107/107 individual records independently reviewed and VERIFIED.
-- 107 unique individual IDs.
+- 110/110 individual records independently reviewed and VERIFIED.
+- 110 unique individual IDs.
 - All 82 parent candidates represented.
 - 0 orphan parent references.
-- All 107 records contain a source ID, locator and statement.
-- 107/107 semantic-fidelity dispositions VERIFIED; condition/scope checks PASS; actor/trigger/outcome checks PASS or explicitly justified NOT_APPLICABLE.
+- All 110 records contain a source ID, locator and statement.
+- 110/110 semantic-fidelity dispositions VERIFIED; condition/scope checks PASS; actor/trigger/outcome checks PASS or explicitly justified NOT_APPLICABLE.
 
 ## 3. Final individual modality disposition
 
@@ -30,7 +30,7 @@ This record documents independent child-level verification of all 107 individual
 | MANDATORY_CANDIDATE | 95 |
 | NOT_MANDATORY | 11 |
 | RECOMMENDATION_CANDIDATE | 1 |
-| **Total** | **107** |
+| **Total** | **110** |
 
 ## 4. Non-mandatory and recommendation records
 
@@ -69,3 +69,8 @@ No recommendation was promoted to a mandatory candidate. No definition, diagram-
 
 ---
 End of ERX-WP-0.7.5-INDIVIDUAL-MODALITY-REVIEW-001 v1.4.0.
+
+
+## Unified reconciliation addendum — 2026-11-28
+
+Three child records were restored from PR #3 and reviewed independently: `ERX-REQ-OPS-0006`, `ERX-REQ-AVAIL-0003`, and `ERX-REQ-INV-0005`. The current review matrix contains 110 unique individual records linked to 85 source candidates. The restored entries remain candidates, not approved baseline requirements. The deterministic acceptance gate passed for 85/110 on GitHub Actions run #40 (commit `eab873eff3ac3e354765fba60aae022a8a2400c1`).

@@ -116,7 +116,7 @@ Every normative rule must link to:
 4. its exception and failure behavior;
 5. its acceptance test or evidence requirement.
 
-No source conflict may be silently resolved. Record the competing source statements, impact, and proposed disposition for LAEV approval.
+No source conflict may be silently resolved. Record the competing source statements, impact, and proposed disposition for LAEV approval. The Phase 1 conflict register is docs/phase-1/ERX-SOURCE-CONFLICTS-001.md; SC-01 (UTXO-02 issuance when no operator answers) is OPEN and requires LAEV decision.
 
 ## 5. Acceptance gate for Phase 1
 
@@ -152,4 +152,4 @@ A draft, repository commit or completed checklist alone is not acceptance. Indep
 | WP-1.4 Special scenarios | DRAFTED — REVIEW REQUIRED | ERX-EXCEPTIONS-001 v0.1.0 |
 | WP-1.5 Invariants | DRAFTED — REVIEW REQUIRED | ERX-INVARIANTS-001 v0.1.0 |
 
-**Phase 1 status: IN_PROGRESS.** No Phase 1 completion or Phase 2 authorization is claimed.
+**Phase 1 status: IN_PROGRESS.** WP-1.1 through WP-1.5 have draft documents, not accepted deliverables. SC-01 is an open source conflict; assignment binding, institutional authority, no-answer/retry policy, recovery freshness and cross-centre rules remain open. No Phase 1 completion or Phase 2 authorization is claimed.

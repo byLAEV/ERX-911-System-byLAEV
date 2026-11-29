@@ -4,8 +4,8 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-PENDING-SPECIFICATION-REGISTER-001 |
-| Version | 0.7.0 |
-| Status | CONTROLLED GAP DISPOSITION REGISTER — 79 OPEN GAPS ROUTED; 6 NO-GAP DISPOSITIONS |
+| Version | 0.8.0 |
+| Status | WP-0.7 COMPLETE — 79 OPEN GAPS ROUTED; 6 NO-GAP DISPOSITIONS |
 | Work Package | WP-0.7 / Activity 0.7.7 |
 | Date | 2026-11-28 |
 | Source register | registers/requirements-traceability.csv |
@@ -256,3 +256,8 @@ End of ERX-WP-0.7-PENDING-SPECIFICATION-REGISTER-001 v0.7.0
 ## Unified reconciliation addendum — 2026-11-28
 
 The three candidates restored from PR #3 each carry an explicit pending-specification disposition and are now routed to their preliminary primary phases: OPS-0006 to Phase 3, AVAIL-0003 to Phase 1, and INV-0005 to Phase 9. No technical gap is declared closed by source-fidelity review.
+
+
+## 8. WP-0.7 ownership and routing closeout — 2026-11-29
+
+LAEV is accountable design authority for all 79 OPEN specification gaps. Each gap has a source-linked missing-specification statement and closure-evidence requirement. The 110 child records are mapped to their parent gap/no-gap disposition. Due point: receiving-phase gate before dependent design/implementation. The responsible execution role is designated by LAEV before the receiving phase begins; WP-0.7 does not invent institutional personnel. The 79 gaps remain OPEN and are not falsely represented as technically closed. This completes Activity 0.7.7: identify, document, link and route requirements pending specification.

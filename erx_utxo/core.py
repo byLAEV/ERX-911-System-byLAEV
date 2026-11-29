@@ -15,6 +15,7 @@ import time
 import uuid
 from contextlib import contextmanager
 from typing import Any
+from .auth import Ed25519AuthorizationVerifier
 
 PHASES = {
     1: "INCOMING_911_TRANSFER",
@@ -40,7 +41,9 @@ def digest(value: Any) -> str:
 class ERXUTXOEngine:
     """Single-authority SQLite prototype of ERX's UTXO state transitions."""
 
-    def __init__(self, database: str = ":memory:"):
+    def __init__(self, database: str = ":memory:", *, authorization_verifier=None, allow_unsafe_test_authorizations: bool = False):
+        self.authorization_verifier = authorization_verifier
+        self.allow_unsafe_test_authorizations = allow_unsafe_test_authorizations
         self.db = sqlite3.connect(
             str(database), isolation_level=None, check_same_thread=False, timeout=30
         )
@@ -88,6 +91,18 @@ class ERXUTXOEngine:
             self.db.execute(
                 "ALTER TABLE ots_outbox ADD COLUMN manifest_json TEXT NOT NULL DEFAULT '{}'"
             )
+
+    def _authorize(self, token, legacy_test_flag: bool, *, action: str, subject: str, resource: str):
+        """Fail closed in production; booleans work only in explicit test mode."""
+        if self.authorization_verifier is not None:
+            if self.authorization_verifier.verify(
+                token, action=action, subject=subject, resource=resource
+            ):
+                return
+            raise TransitionError("institutional cryptographic authorization invalid")
+        if self.allow_unsafe_test_authorizations and legacy_test_flag:
+            return
+        raise TransitionError("institutional cryptographic verifier/token required")
 
     def close(self) -> None:
         with self._lock:
@@ -187,15 +202,18 @@ class ERXUTXOEngine:
         }
 
     def receive_call(self, *, event_id: str, call_id: str, endpoint_id: str,
-                     destination_id: str, endpoint_authorized: bool,
-                     destination_authorized: bool, payload: dict | None = None):
+                     destination_id: str, endpoint_authorized: bool = False,
+                     destination_authorized: bool = False, endpoint_authorization: dict | None = None,
+                     destination_authorization: dict | None = None, payload: dict | None = None):
         """Create UTXO-01 for a verified institutional 911 ingress request.
 
         OTS-01 is deliberately not queued here: it is queued only after the
         regional destination has authenticated and accepted the transfer.
         """
-        if not endpoint_authorized or not destination_authorized:
-            raise TransitionError("911 endpoint or regional destination not authorized")
+        self._authorize(locals().get("endpoint_authorization"), endpoint_authorized,
+                        action="911:INGRESS", subject=endpoint_id, resource=call_id)
+        self._authorize(locals().get("destination_authorization"), destination_authorized,
+                        action="911:ROUTE", subject=destination_id, resource=call_id)
         body = payload or {}
         request = {
             "call_id": call_id, "endpoint_id": endpoint_id,
@@ -223,11 +241,11 @@ class ERXUTXOEngine:
             return result
 
     def accept_transfer(self, *, event_id: str, call_id: str, previous: dict,
-                        destination_acceptance_authorized: bool,
-                        payload: dict | None = None):
+                        destination_acceptance_authorized: bool = False,
+                        destination_acceptance: dict | None = None, payload: dict | None = None):
         """Consume UTXO-01 only after the authorized regional destination accepts."""
-        if not destination_acceptance_authorized:
-            raise TransitionError("regional destination has not authenticated acceptance")
+        self._authorize(locals().get("destination_acceptance"), destination_acceptance_authorized,
+                        action="911:ACCEPT_TRANSFER", subject=call_id, resource=previous.get("txid", ""))
         request = {
             "call_id": call_id, "previous": previous,
             "payload": payload or {},
@@ -310,13 +328,13 @@ class ERXUTXOEngine:
             return result
 
     def complete_operator_protocol(self, *, event_id: str, call_id: str,
-                                    actor_id: str, actor_authorized: bool,
-                                    operator_name: str, protocol_id: str,
+                                    actor_id: str, actor_authorized: bool = False,
+                                    operator_authorization: dict | None = None, operator_name: str, protocol_id: str,
                                     greeting_completed: bool, intake_started: bool,
                                     payload: dict | None = None):
         """Issue UTXO-02 only after transfer acceptance and initial protocol."""
-        if not actor_authorized:
-            raise TransitionError("operator is not institutionally authorized")
+        self._authorize(locals().get("operator_authorization"), actor_authorized,
+                        action="911:OPERATOR_PROTOCOL", subject=actor_id, resource=call_id)
         if not operator_name.strip() or not protocol_id.strip():
             raise TransitionError("operator name and approved protocol_id are required")
         if not greeting_completed or not intake_started:
@@ -367,8 +385,8 @@ class ERXUTXOEngine:
             return result
 
     def close_call(self, *, event_id: str, call_id: str, previous: dict | None = None,
-                   actor_id: str, actor_authorized: bool,
-                   closure_event: str, payload: dict | None = None):
+                   actor_id: str, actor_authorized: bool = False,
+                   closure_authorization: dict | None = None, closure_event: str, payload: dict | None = None):
         """Close any received call on disconnect, including before transfer acceptance.
 
         UTXO-01 is consumed either by authenticated transfer acceptance or,
@@ -376,8 +394,8 @@ class ERXUTXOEngine:
         closure event. UTXO-02 is created only after completed operator protocol.
         OTS-02 still records NOT_REACHED when that protocol never occurred.
         """
-        if not actor_authorized:
-            raise TransitionError("closing actor is not institutionally authorized")
+        self._authorize(locals().get("closure_authorization"), actor_authorized,
+                        action="911:CLOSE", subject=actor_id, resource=call_id)
         if not closure_event.strip():
             raise TransitionError("a terminal communication event is required")
         request = {

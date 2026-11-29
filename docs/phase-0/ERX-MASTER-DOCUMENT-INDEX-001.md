@@ -246,3 +246,14 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 - PR #39 remains OPEN and is not treated as merged. Independent review and live repository-control/backup verification remain open.
 - WP-0.11 is COMPLETED / CONDITIONALLY ACCEPTED — DOCUMENTARY SCOPE ONLY. Phase 0 remains OPEN; no Phase 1 or operational authorization is granted.
 
+
+
+## 22. WP-0.12 corrective compliance snapshot — 2026-11-29
+
+- Compliance report v0.2.0 supersedes stale WP-0.1/WP-0.9/WP-0.10/WP-0.11 snapshots and preserves their exact conditional/scope-limited acceptance boundaries.
+- WP-0.11 is COMPLETED / CONDITIONALLY ACCEPTED — documentary procedure/history scope only; PR #39 remains OPEN and unmerged.
+- WP-0.12 remains IN_PROGRESS. Full source, requirement, ADR, risk/dependency, responsibility and repository-control verification is not complete.
+- The prior catalogue snapshot (107 IDs / 104 active paths) predates IDX-115 and is stale; a new non-truncated tree comparison is required before claiming current catalogue coverage.
+- IDX-116 identifies compliance report v0.2.0. No Phase 0 closure or Phase 1 authorization is inferred.
+
+**Phase 0 remains OPEN.**

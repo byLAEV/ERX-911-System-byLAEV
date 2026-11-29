@@ -4,11 +4,12 @@
 | Control field | Value |
 |---|---|
 | Document ID | ERX-UTXO-ENGINE-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | WORKING DRAFT — WP-1.1 — REVIEW REQUIRED |
 | Project | ERX byLAEV — 911 Double-Spend System |
 | Phase / Work Package | Phase 1 — WP-1.1 |
-| Design and approval authority | LAEV |
+| Draft preparation | AI-assisted drafting using the controlled project sources |
+| Design and approval authority | LAEV / byLAEV |
 | Prepared | 2026-11-29 |
 | Governing plan | ERX-WP-PHASE-1-001 v1.0.0 |
 | Predecessor | Phase 0 — COMPLETED / ACCEPTED WITH CONTROLLED DEFERRALS |
@@ -187,6 +188,7 @@ The observations above are intentionally recorded as gaps. They must not be repr
 | UTXO-OPEN-06 | Define linked correction-record semantics after a phase manifest or call log is sealed | Historical evidence must remain immutable while legitimate corrections remain possible | WP-1.3 / WP-1.4 | OPEN |
 | UTXO-OPEN-07 | Define how multiple institutional installations coordinate one authoritative spend/transfer and what happens during a partition | A local database cannot claim global uniqueness by itself | WP-1.4 and later multi-center gates; no multi-center enablement now | OPEN / DEFERRED |
 | UTXO-OPEN-08 | Define the complete agent-availability output identity, renewal, expiry/revocation and recovery rules | Prevents duplicate assignment and stale availability resurrection | WP-1.2 / WP-1.3, then Phase 2 | OPEN |
+| UTXO-OPEN-09 | Define when the phase-01 manifest is finalized and OTS-01 is queued: at initial ingress or after the authorized transfer result is known | The adopted phase-01 evidence purpose includes the transfer result; the current prototype queues a PENDING manifest at ingress and does not replace it after acceptance | WP-1.3, with Phase 2 implementation alignment | OPEN |
 
 UTXO-OPEN-02 is a critical design gate. The draft does not resolve it by inventing a new call UTXO, reusing a consumed output, or silently assigning a predecessor. WP-1.3 must specify a transaction model consistent with the adopted three-output call model before the transition catalogue can be accepted.
 
@@ -213,6 +215,7 @@ Acceptance of this document requires explicit LAEV disposition of the field sema
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-11-29 | Initial Phase 1 WP-1.1 draft prepared from the Roadmap, foundational sources, adopted ADRs and existing reference code |
+| 0.1.1 | 2026-11-29 | Added drafting provenance and explicit OTS-01 phase-manifest finalization issue for WP-1.3 |
 
 ---
 End of ERX-UTXO-ENGINE-001.

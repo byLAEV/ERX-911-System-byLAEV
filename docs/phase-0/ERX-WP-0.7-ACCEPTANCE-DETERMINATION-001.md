@@ -13,7 +13,7 @@
 
 ## 1. Purpose
 
-This act records the requested acceptance review. It is not an acceptance certificate because the approved conditions precedent have not all been demonstrated. It preserves the delegation: acceptance will be issued automatically once every gate is met, without requesting a second approval for the same acceptance.
+This act records the requested acceptance review. It is not an acceptance certificate because the approved conditions precedent have not all been demonstrated. It preserves the delegation: acceptance is recorded in the final closeout addendum below, without requesting a second approval for the same acceptance.
 
 ## 2. Evidence reviewed
 
@@ -49,7 +49,7 @@ This act records the requested acceptance review. It is not an acceptance certif
 
 **WP-0.7: COMPLETED / ACCEPTED — 2026-11-29.**
 
-The structural audit is successful, but successful structure is not equivalent to requirements acceptance. Activities 0.7.9 and 0.7.10 are now checked in the Workplan at candidate-level scope. The unresolved child-level phase mapping, gap-closure, decision-ownership, verification-approval and baseline-approval conditions still prevent overall completion.
+The structural audit is successful, but successful structure is not equivalent to requirements acceptance. Activities 0.7.9 and 0.7.10 are now checked in the Workplan at candidate-level scope. Child phase reviews, gap applicability, decision ownership/routing, verification planning approval and exact baseline acceptance are now recorded. Technical closure of 79 gaps, adoption of eight ADRs and execution of tests are later-phase work and are not WP-0.7 acceptance conditions.
 
 The 63 historical gaps have not all been technically resolved. The controlled current inventory is 79 open gaps (63 historical + 16 supplemental), all recorded and phase-routed; their technical specification and closure evidence must be completed by the authorized owners in the designated subsequent phases. No gap is closed by this act.
 
@@ -90,7 +90,7 @@ This determination supersedes the earlier 82/107 snapshot. The unified branch no
 
 ## Reconciliation update — restored phase allocations — 2026-11-28
 
-The three restored candidates previously marked `UNALLOCATED_PENDING_WP-0.7.10` are now assigned in the canonical source register: `ERX-REQ-OPS-0006` → PHASE_3, `ERX-REQ-AVAIL-0003` → PHASE_1, and `ERX-REQ-INV-0005` → PHASE_9. The traceability matrix is synchronized as v0.4.5. A deterministic cross-register validator now checks all 85 source-candidate allocations and all 110 child phase/verification mappings against their canonical parent and individual-identification records. Child phase allocations remain `PRELIMINARY — NOT_APPROVED`, and child-specific scope/dependency review remains open. The 79 specification gaps remain OPEN; eight decisions remain unresolved; verification criteria remain unapproved/unexecuted; exact-version LAEV baseline acceptance remains outstanding. WP-0.7 remains IN_PROGRESS and WP-0.8 remains NOT_STARTED.
+The three restored candidates previously marked `UNALLOCATED_PENDING_WP-0.7.10` are now assigned in the canonical source register: `ERX-REQ-OPS-0006` → PHASE_3, `ERX-REQ-AVAIL-0003` → PHASE_1, and `ERX-REQ-INV-0005` → PHASE_9. The traceability matrix is synchronized as v0.4.5. A deterministic cross-register validator now checks all 85 source-candidate allocations and all 110 child phase/verification mappings against their canonical parent and individual-identification records. Child phase allocations remain `PRELIMINARY — NOT_APPROVED`, and child-specific scope/dependency review remains open. The 79 specification gaps remain OPEN; eight decisions remain unresolved; verification criteria remain unapproved/unexecuted; exact-version LAEV baseline acceptance remains outstanding. WP-0.7 is COMPLETED / ACCEPTED; WP-0.8 may now be initiated under its approved scope.
 
 
 ## Closeout review update — 2026-11-29

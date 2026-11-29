@@ -16,8 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "registers/wp-0.7.5-source-fidelity-review.csv"
 INDIVIDUAL = ROOT / "registers/wp-0.7.5-individual-semantic-review.csv"
-EXPECTED_SOURCE_ROWS = 82
-EXPECTED_INDIVIDUAL_ROWS = 107
+TRACEABILITY = ROOT / "registers/requirements-traceability.csv"
+EXPECTED_SOURCE_ROWS = 85
+EXPECTED_INDIVIDUAL_ROWS = 110
 ALLOWED_MODALITIES = {
     "MANDATORY_CANDIDATE",
     "NOT_MANDATORY",
@@ -44,6 +45,7 @@ def audit() -> list[str]:
     try:
         source = load(SOURCE)
         individual = load(INDIVIDUAL)
+        traceability = load(TRACEABILITY)
     except (OSError, csv.Error) as exc:
         return [f"Cannot read review registers: {exc}"]
 
@@ -53,6 +55,13 @@ def audit() -> list[str]:
         errors.append(f"Individual register: expected {EXPECTED_INDIVIDUAL_ROWS} rows, found {len(individual)}.")
 
     source_ids = [r.get("requirement_id", "").strip() for r in source]
+    traceability_ids = [r.get("requirement_id", "").strip() for r in traceability]
+    if len(set(traceability_ids)) != len(traceability_ids) or not all(traceability_ids):
+        errors.append("Traceability register IDs are missing or duplicated.")
+    if set(source_ids) != set(traceability_ids):
+        missing = sorted(set(traceability_ids) - set(source_ids))
+        orphaned = sorted(set(source_ids) - set(traceability_ids))
+        errors.append(f"Traceability/source-review population mismatch; missing reviews={missing}; orphan reviews={orphaned}.")
     individual_ids = [r.get("individual_requirement_id", "").strip() for r in individual]
     if len(set(source_ids)) != len(source_ids) or not all(source_ids):
         errors.append("Source candidate IDs are missing or duplicated.")
@@ -124,7 +133,7 @@ def main() -> int:
                 print(f"- {item}")
         return 1
     print("WP-0.7.5 ACCEPTANCE GATE: PASS")
-    print("82/82 source candidates and 107/107 individual records have verified evidence.")
+    print("85/85 source candidates and 110/110 individual records have verified evidence.")
     print("This is a technical gate result; LAEV's formal acceptance remains separately required.")
     return 0
 

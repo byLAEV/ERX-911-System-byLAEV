@@ -4,30 +4,31 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-PHASE-ALLOCATION-REGISTER-001 |
-| Version | 0.3.3 |
+| Version | 0.3.5 |
 | Status | PRELIMINARY ALLOCATION — REVIEW PENDING |
-| Date | 2026-11-25 |
+| Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
-| Snapshot | 82 candidates; 26 columns; CSV blob SHA 5a428e40a29f31558330ffc8ab25dc1f8970285e |
+| Snapshot | 85 candidates; 26 columns; CSV blob SHA 8775f3cdb5490f8f8af1fb210903e6277360a0d1 |
 
 ## Allocation rule
-Assignments are preliminary planning classifications derived from the subject of each candidate and the approved Roadmap lifecycle. They are not design decisions, phase authorization or approval. Cross-phase dependencies are retained separately. No source candidate remains unallocated in this snapshot; this does not complete child-level allocation or LAEV acceptance.
+Assignments are preliminary planning classifications derived from the subject of each candidate and the approved Roadmap lifecycle. They are not design decisions, phase authorization or approval. Cross-phase dependencies are retained separately. All 85 source candidates now have preliminary primary-phase assignments; the three restored PR #3 candidates were allocated during the unified reconciliation. This does not complete child-level allocation or LAEV acceptance.
 
 ## Distribution
 | Primary phase | Candidates |
 |---|---:|
-| PHASE_1 — Normative closure and state model | 25 |
-| PHASE_3 — Software architecture and infrastructure | 6 |
+| PHASE_1 — Normative closure and state model | 26 |
+| PHASE_3 — Software architecture and infrastructure | 7 |
 | PHASE_2 — Formal data and cryptography | 8 |
 | PHASE_6 — Documentary evidence and OpenTimestamps | 9 |
 | PHASE_4 — ERX Core development | 3 |
 | PHASE_8 — Institutional integration | 3 |
 | PHASE_5 — Identity, trust and institutional security | 13 |
 | PHASE_7 — ERX Verifier development | 6 |
-| PHASE_9 — Testing, audit and recovery | 5 |
+| PHASE_9 — Testing, audit and recovery | 6 |
 | PHASE_10 — Shadow pilot | 2 |
 | PHASE_11 — Homologation and institutional expansion | 2 |
-| **Total** | **82** |
+| UNALLOCATED_PENDING_WP-0.7.10 | 0 |
+| **Total** | **85** |
 
 ## Complete canonical allocation
 | Requirement ID | Primary phase | Allocation basis | Dependencies | Review status |
@@ -115,8 +116,17 @@ Assignments are preliminary planning classifications derived from the subject of
 | ERX-REQ-OPS-0005 | PHASE_3 — Software architecture and infrastructure | Durable local queueing and recovery timestamps are infrastructure/continuity architecture requirements. | ERX-REQ-OPS-0001; ERX-REQ-OPS-0002 | EXTRACTED — REVIEW PENDING |
 | ERX-REQ-BOUND-0001 | PHASE_1 — Normative closure and state model | Institutional scope boundaries and non-substitution of official emergency functions must be fixed in the normative baseline. | ERX-REQ-ARCH-0001; ERX-REQ-INST-0001 | EXTRACTED — REVIEW PENDING |
 
+| ERX-REQ-OPS-0006 | PHASE_3 — Software architecture and infrastructure | Storage durability, backup/recovery objectives and permanent-record confirmation semantics are infrastructure/storage architecture concerns. | ERX-REQ-OPS-0002 | EXTRACTED — REVIEW PENDING |
+| ERX-REQ-AVAIL-0003 | PHASE_1 — Normative closure and state model | The independent agent-availability cycle and its non-substitution boundary belong in the normative state model; no state names or transitions are approved by this allocation. | ERX-REQ-AVAIL-0001; ERX-REQ-AVAIL-0002; ERX-REQ-STATE-0001 | EXTRACTED — REVIEW PENDING |
+| ERX-REQ-INV-0005 | PHASE_9 — Testing, audit and recovery | Recovery must preserve consumed-state status across backup restore, rollback and replay; phase 9 owns the verification and recovery-control acceptance work. | ERX-REQ-INV-0004; ERX-REQ-UTXO-0011 | EXTRACTED — REVIEW PENDING |
+
 ## Child-level allocation gate
-The 107 individually identified records remain linked to 82 parent candidates. Parent phase inheritance is a planning proposal only; every child must be checked for scope, dependencies and any legitimate phase divergence. This register does not assert that the 107 child-level allocations have been accepted.
+The 110 individually identified records remain linked to 85 parent candidates. Parent phase inheritance is a planning proposal only; every child must be checked for scope, dependencies and any legitimate phase divergence. This register does not assert that the 110 child-level allocations have been accepted.
 
 ---
 End of reconciled phase allocation register.
+
+
+## Unified reconciliation addendum — 2026-11-28
+
+The canonical allocation inventory now covers 85 candidates. The original 82 assignments remain preliminary; three restored candidates now have preliminary assignments: OPS-0006 to Phase 3, AVAIL-0003 to Phase 1 and INV-0005 to Phase 9. No receiving phase has been invented. Activity 0.7.10 candidate-level allocation is recorded for all 85 source candidates; child-level allocation remains a separate acceptance gate.

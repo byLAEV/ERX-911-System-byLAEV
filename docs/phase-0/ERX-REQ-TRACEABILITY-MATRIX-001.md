@@ -4,15 +4,15 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-REQ-TRACEABILITY-MATRIX-001 |
-| Version | 0.4.3 |
-| Status | REGENERATED WORKING MATRIX — SOURCE / SEMANTIC ACCEPTANCE PENDING |
-| Date | 2026-11-25 |
+| Version | 0.4.5 |
+| Status | REGENERATED WORKING MATRIX — BASELINE ACCEPTANCE PENDING |
+| Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
-| Snapshot | 82 source candidates; 26 canonical columns |
-| Source CSV blob SHA | 5a428e40a29f31558330ffc8ab25dc1f8970285e |
-| Companion | registers/requirement-identification-register.csv — 107 individually identified records |
+| Snapshot | 85 source candidates; 26 canonical columns |
+| Source CSV blob SHA | 06fac8a46e85028c6ac8d6e5922e71eaa2553b22 |
+| Companion | registers/requirement-identification-register.csv — 110 individually identified records |
 
-This matrix is synchronized to the current canonical CSV blob SHA above. The 82-candidate/26-column inventory and 107-record companion remain working registers; no requirements baseline acceptance is implied. It is a navigational/traceability view, not approval of statements, modality, classification, phase allocation or verification proposals. Source locator page-bound checks passed; exact source passage/diagram fidelity remains open. The 107 individual records remain linked through the companion register and are not additional source candidates.
+This matrix is synchronized to the current canonical CSV blob SHA above. Version 0.4.5 incorporates the three restored candidate phase assignments and corrected dependency cells. The 85-candidate/26-column inventory and 110-record companion remain working registers; no requirements baseline acceptance is implied. It is a navigational/traceability view, not approval of statements, modality, classification, phase allocation or verification proposals. Source locator page-bound checks passed. Exact source fidelity is VERIFIED for the 85 candidates under Activity 0.7.5; separate bidirectional linkage and baseline acceptance gates remain open. The 110 individual records remain linked through the companion register and are not additional source candidates.
 
 | Requirement ID | Candidate statement | Source locator | Primary type | Origin | Modality assessment | Design assessment | Verification criterion | Primary phase | Dependencies | Status | Source |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
@@ -99,8 +99,12 @@ This matrix is synchronized to the current canonical CSV blob SHA above. The 82-
 | ERX-REQ-OPS-0005 | During ERX unavailability, where technically possible, events are retained in a durable protected local queue; recovery preserves original event time, recovery time and commitment-generation time separately. | PDF p.24, §16.8 | OPERATIONAL | EXTRACTED | MANDATORY_CANDIDATE — ERX-PROT-001 v1.1, PDF p.24 §16.8: the source says institutional telephony must continue during ERX unavailability and defines durable local queueing when technically possible plus separate timestamps. Candidate only; not approved. | OPERATIONAL_DESIGN_CONSTRAINT | During ERX unavailability, official telephony continues; where local durable storage is available, queued events survive process restart and preserve original-event, recovery and commitment-generation times as distinct fields. | PHASE_3 — Software architecture and infrastructure | ERX-REQ-OPS-0001; ERX-REQ-OPS-0002 | EXTRACTED — REVIEW PENDING | ERX-PROT-001 v1.1 |
 | ERX-REQ-BOUND-0001 | ERX does not replace the emergency number, telephone network, dispatch system, professional judgment of agents or public-authority competencies; each installation retains institutional independence and legal responsibilities. | PDF p.28, §20 | ARCHITECTURAL | EXTRACTED | MANDATORY_CANDIDATE — ERX-PROT-001 v1.1, PDF p.28 §20: the source states that each installation must preserve institutional independence and legal responsibilities. Candidate only; not approved. | ARCHITECTURAL_DESIGN_CONSTRAINT | Architecture and institutional responsibility documents explicitly state that ERX does not replace the emergency number, telephone network, dispatch system, agent judgment or public authority, and preserve each installation's institutional/legal responsibility. | PHASE_1 — Normative closure and state model | ERX-REQ-ARCH-0001; ERX-REQ-INST-0001 | EXTRACTED — REVIEW PENDING | ERX-PROT-001 v1.1 |
 
+| ERX-REQ-OPS-0006 | Storage failure handling must include persistence, backup and recovery mechanisms; an event must not be represented as permanently recorded before storage confirmation. | PDF p.25, §16.9 | OPERATIONAL | EXTRACTED | MANDATORY_CANDIDATE — ERX-PROT-001 v1.1, PDF p.25 §16.9: persistence, backup and recovery are required; permanent-record claims are prohibited before storage confirmation. Candidate only; not approved. | OPERATIONAL_DESIGN_CONSTRAINT | Storage failure handling includes persistence, backup and recovery; no event is represented as permanently recorded before storage confirmation. | PHASE_3 — Software architecture and infrastructure | ERX-REQ-OPS-0002 | EXTRACTED — REVIEW PENDING | ERX-PROT-001 v1.1 |
+| ERX-REQ-AVAIL-0003 | Agent availability is an independent state cycle, related to call states by identity, assignment and session references; the call's UTXO 03 must not substitute for the agent-availability UTXO. | PDF pp.4–5, §3.1 | ARCHITECTURAL | EXTRACTED | MANDATORY_CANDIDATE — ERX-ROADMAP-001 v1.0, §3.1: communication and agent-availability cycles are related but independent. Candidate only; state names/transitions remain unapproved. | ARCHITECTURAL_DESIGN_CONSTRAINT | Preserve independent communication and agent-availability state cycles; UTXO 03 does not substitute for agent availability. | PHASE_1 — Normative closure and state model | ERX-REQ-AVAIL-0001; ERX-REQ-AVAIL-0002; ERX-REQ-STATE-0001 | EXTRACTED — REVIEW PENDING | ERX-ROADMAP-001 v1.0 |
+| ERX-REQ-INV-0005 | Recovery must not restore a consumed communication state as spendable or active; continuity is reconstructed through new states linked to prior events, not by reusing consumed UTXOs. | PDF pp.9–10, §§5–6 | SECURITY | EXTRACTED | MANDATORY_CANDIDATE — UTXO-911-001 v1.0, §§5–6: continuity uses new states linked to prior events and does not reuse consumed UTXOs. Candidate only; backup rollback controls remain to be specified. | RECOVERY_INVARIANT | Recovery must preserve consumed-state status; continuity is reconstructed through new linked states, never by reactivating a consumed state. | PHASE_9 — Testing, audit and recovery | ERX-REQ-INV-0004; ERX-REQ-UTXO-0011 | EXTRACTED — REVIEW PENDING | UTXO-911-001 v1.0 |
+
 ## Structural snapshot
-- Candidate rows: 82
+- Candidate rows: 85
 - Unique requirement IDs: 82
 - CSV columns: 26
 - Normative screening: 76 MANDATORY_CANDIDATE / 6 MODALITY_UNRESOLVED.
@@ -111,11 +115,11 @@ This matrix is synchronized to the current canonical CSV blob SHA above. The 82-
 
 ## Acceptance gates
 1. Exact clause/diagram fidelity and source-native wording.
-2. Child-level semantic, modality, design and phase review for all 107 individual records.
+2. Child-level semantic, modality, design and phase review for all 110 individual records.
 3. Evidence-based disposition of 19 candidate IDs newly tracked in the gap disposition queue.
 4. Open-decision ownership, acceptance and handover to WP-0.8.
 5. Approval of criteria and quantitative targets where applicable.
 6. LAEV approval of the exact baseline version and commit.
 
 ---
-End of regenerated source-candidate traceability matrix.
+End of regenerated source-candidate traceability matrix. Unified reconciliation adds the three restored PR #3 candidates; their preliminary phase allocation remains UNALLOCATED_PENDING_WP-0.7.10 and all remain NOT_APPROVED.

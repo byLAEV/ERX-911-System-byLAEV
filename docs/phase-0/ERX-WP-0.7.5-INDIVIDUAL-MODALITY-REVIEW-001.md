@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | ERX-WP-0.7.5-INDIVIDUAL-MODALITY-REVIEW-001 |
 | Version | 1.4.0 |
-| Status | COMPLETED — 107/107 INDIVIDUAL REVIEWS VERIFIED |
+| Status | COMPLETED — 110/110 INDIVIDUAL REVIEWS VERIFIED |
 | Date | 2026-11-28 |
 | Activity | WP-0.7.5 — Identify mandatory requirements |
 | Source review matrix | registers/wp-0.7.5-source-fidelity-review.csv |
@@ -12,25 +12,25 @@
 
 ## 1. Scope
 
-This record documents independent child-level verification of all 107 individual records against their exact source passages or Atlas plates, parent lineage, scope, actor, trigger, outcome and normative force. Each record has a row-specific evidence summary and rationale. The five previously verified records were rechecked; the 102 pending records were resolved.
+This record documents independent child-level verification of all 110 individual records against their exact source passages or Atlas plates, parent lineage, scope, actor, trigger, outcome and normative force. Each record has a row-specific evidence summary and rationale. The original 107-record review was supplemented with three restored PR #3 records; all 110 currently have independent review evidence.
 
 ## 2. Population and structural checks
 
-- 107/107 individual records independently reviewed and VERIFIED.
-- 107 unique individual IDs.
-- All 82 parent candidates represented.
+- 110/110 individual records independently reviewed and VERIFIED.
+- 110 unique individual IDs.
+- All 85 parent candidates represented.
 - 0 orphan parent references.
-- All 107 records contain a source ID, locator and statement.
-- 107/107 semantic-fidelity dispositions VERIFIED; condition/scope checks PASS; actor/trigger/outcome checks PASS or explicitly justified NOT_APPLICABLE.
+- All 110 records contain a source ID, locator and statement.
+- 110/110 semantic-fidelity dispositions VERIFIED; condition/scope checks PASS; actor/trigger/outcome checks PASS or explicitly justified NOT_APPLICABLE.
 
 ## 3. Final individual modality disposition
 
 | Disposition | Count |
 |---|---:|
-| MANDATORY_CANDIDATE | 95 |
+| MANDATORY_CANDIDATE | 98 |
 | NOT_MANDATORY | 11 |
 | RECOMMENDATION_CANDIDATE | 1 |
-| **Total** | **107** |
+| **Total** | **110** |
 
 ## 4. Non-mandatory and recommendation records
 
@@ -65,7 +65,12 @@ No recommendation was promoted to a mandatory candidate. No definition, diagram-
 
 ## 6. Determination
 
-**Individual semantic/modality review COMPLETED — evidence verified.** All 107 child records have been independently checked against exact source evidence. The 95 mandatory candidates, 11 non-mandatory descriptive/derived records and one recommendation are separately classified. Scope/condition checks pass; actor/trigger/outcome is PASS or explicitly justified NOT_APPLICABLE. All candidates and children remain NOT_APPROVED pending the separate baseline approval process.
+**Individual semantic/modality review COMPLETED — evidence verified.** All 110 child records have been independently checked against exact source evidence. The 98 mandatory candidates, 11 non-mandatory descriptive/derived records and one recommendation are separately classified. Scope/condition checks pass; actor/trigger/outcome is PASS or explicitly justified NOT_APPLICABLE. All candidates and children remain NOT_APPROVED pending the separate baseline approval process.
 
 ---
 End of ERX-WP-0.7.5-INDIVIDUAL-MODALITY-REVIEW-001 v1.4.0.
+
+
+## Unified reconciliation addendum — 2026-11-28
+
+Three child records were restored from PR #3 and reviewed independently: `ERX-REQ-OPS-0006`, `ERX-REQ-AVAIL-0003`, and `ERX-REQ-INV-0005`. The current review matrix contains 110 unique individual records linked to 85 source candidates. The restored entries remain candidates, not approved baseline requirements. The deterministic acceptance gate passed for 85/110 on GitHub Actions run #105 (commit `b621ca622a2ebe7614ecaa602ff210f34ad31b43`).

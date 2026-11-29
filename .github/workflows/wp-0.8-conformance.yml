@@ -1,7 +1,7 @@
 name: WP-0.8 ERX UTXO conformance tests
 on:
   push:
-    branches: [wp-0.8-conformance-closeout]
+    branches: ['wp-0.8-*']
   pull_request:
     branches: [main]
     paths:

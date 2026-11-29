@@ -357,7 +357,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 ### WP-0.10 — Governance and Responsibilities
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_REVIEW — governance model, role-based RACI, explicit appointment-control register and acceptance-readiness assessment prepared; exact-version LAEV approval remains pending.
+**Execution status:** COMPLETED / CONDITIONALLY ACCEPTED — DOCUMENTARY GOVERNANCE SCOPE ONLY (2026-11-29). LAEV approved the exact governance baseline; conditional acceptance record preserves unassigned institutional/functional roles, independent review and operational authorizations as open limitations.
 
 **Activities**
 - [x] 0.10.1 Define the ERX governance model.
@@ -373,12 +373,12 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.10.11 Build the responsibility matrix.
 
 **Deliverables:** `docs/governance/ERX-GOVERNANCE-MODEL-001.md` v0.1.0 (CONTROLLED WORKING BASELINE — LAEV REVIEW REQUIRED); `registers/governance-raci.csv`; `docs/phase-0/ERX-WP-0.10-ROLE-APPOINTMENT-REGISTER-001.md` v1.0.0; and `docs/phase-0/ERX-WP-0.10-ACCEPTANCE-READINESS-REPORT-001.md` v1.0.0.  
-**Acceptance:** READY FOR LAEV DOCUMENTARY REVIEW — NOT YET ACCEPTED. Role definitions, authority boundaries, approval classes, review/comment workflow, role-based RACI and appointment evidence requirements are documented. Individual/institution appointments remain unassigned or not evidenced; independent reviewer not assigned; no institutional authority or independent assurance is claimed.  
+**Acceptance:** CONDITIONALLY ACCEPTED — DOCUMENTARY GOVERNANCE SCOPE ONLY. LAEV approval record: `docs/phase-0/ERX-WP-0.10-LAEV-APPROVAL-RECORD-001.md`; acceptance record: `docs/phase-0/ERX-WP-0.10-CONDITIONAL-ACCEPTANCE-RECORD-001.md`. Role definitions, authority boundaries, approval classes, review/comment workflow, role-based RACI and appointment evidence requirements are accepted. Individual/institution appointments remain unassigned or not evidenced; independent reviewer not assigned; no institutional authority or independent assurance is claimed.  
 **Dependencies:** WP-0.1, WP-0.3, and WP-0.7 through WP-0.9.
 
 ### WP-0.11 — Version Planning and Control
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_PROGRESS — version/change-control procedure and initial change log drafted; LAEV approval and full historical reconciliation remain pending.
+**Execution status:** IN_PROGRESS — version/change-control procedure v0.1.0 and initial change log drafted; historical merge evidence reconciled through main commit `a176cd22812f2f3ea80b7b3d9cc158fc5f3c3474`; LAEV approval of the exact WP-0.11 procedure and final log/catalogue validation remain pending.
 
 **Activities**
 - [x] 0.11.1 Versioning policy.
@@ -394,7 +394,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.11.11 Define documentary continuity.
 
 **Deliverables:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` v0.1.0 and `registers/change-log.md` initial baseline; both require LAEV approval and historical reconciliation.  
-**Acceptance:** DRAFTED, NOT YET ACCEPTED. Procedure and initial log exist; full historical reconstruction, LAEV approval and independent review remain pending. Git history preserves prior revisions; backup/restore is not claimed.  
+**Acceptance:** IN_PROGRESS — historical reconciliation report v0.2.0 identifies merged PRs, direct commits, the merged PR #38 correction and open PR #39. Ten initial change records and five register-maintenance PRs are reconciled; subsequent direct WP-0.9/WP-0.10 commits are identified for numbered log registration. Procedure approval and final register/catalogue validation remain pending. Git history preserves revisions; backup/restore is not claimed.  
 **Dependencies:** WP-0.4, WP-0.5, WP-0.6, and WP-0.10.
 
 ### WP-0.12 — Phase 0 Verification and Closure

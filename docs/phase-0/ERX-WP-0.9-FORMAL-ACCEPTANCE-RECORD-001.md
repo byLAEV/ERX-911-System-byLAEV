@@ -37,8 +37,8 @@ The package is **not self-accepted**. The 146 semantic dispositions are marked P
 | Dependency tokens | 152 |
 | Prior cycle tokens | 6 |
 | Remaining proposed semantic dispositions | 146 |
-| Remaining cross-phase candidates | 57 |
-| Remaining same-phase relationships | 67 |
+| Remaining cross-phase candidates | 59 |
+| Remaining same-phase relationships | 71 |
 | Remaining external/non-gap references | 16 |
 | Risks closed | 0 |
 | Risks OPEN | 88 |

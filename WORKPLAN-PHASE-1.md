@@ -146,8 +146,8 @@ A draft, repository commit or completed checklist alone is not acceptance. Indep
 | Activity | Status | Exit evidence |
 |---|---|---|
 | Phase 1 authorization and initiation | COMPLETED | Initiation record |
-| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.3 — working draft |
-| WP-1.2 State machines | IN_REVIEW | `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.3 — working draft |
+| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.2 — working draft |
+| WP-1.2 State machines | IN_REVIEW | `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.2 — working draft |
 | WP-1.3 Transition catalogue | NOT_STARTED | Transition catalogue |
 | WP-1.4 Special scenarios | NOT_STARTED | Exception specification |
 | WP-1.5 Invariants | NOT_STARTED | Invariant specification |
@@ -171,7 +171,7 @@ The initial review package was revised to v0.1.1 on both deliverables to record 
 
 ### LAEV clarification incorporated — automatic closure and next availability cycle (2026-11-29)
 
-The WP-1.1 and WP-1.2 drafts were advanced to v0.1.3 to reflect the following explicit design clarification:
+The WP-1.1 and WP-1.2 drafts were advanced to v0.1.2 to reflect the following explicit design clarification:
 
 - The authoritative 911 telephone/communication system's disconnect event automatically triggers call closure; no operator button, manual form or remembered action is required.
 - The closure transition consumes exactly the last active call output: UTXO-01 if the initial operator protocol was never reached, or UTXO-02 if it was reached. It creates UTXO-03 once.

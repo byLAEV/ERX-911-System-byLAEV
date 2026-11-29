@@ -390,5 +390,96 @@ class UTXOTests(unittest.TestCase):
                 second.close()
 
 
+    def test_closed_call_rejects_new_close_event_without_mutation(self):
+        self.accepted()
+        two = self.protocol()
+        self.e.close_call(
+            event_id="close-once", call_id="call-1", previous=two["utxo"],
+            actor_id="operator-7", actor_authorized=True,
+            closure_event="OPERATOR_ENDED_CALL",
+        )
+        before_events = self.e.call_events("call-1")
+        before_utxos = self.e.call_utxos("call-1")
+        before_ots = self.e.ots_status("call-1")
+        with self.assertRaisesRegex(TransitionError, "already terminally closed"):
+            self.e.close_call(
+                event_id="close-again", call_id="call-1",
+                previous=two["utxo"], actor_id="operator-7",
+                actor_authorized=True, closure_event="SECOND_CLOSE",
+            )
+        self.assertEqual(before_events, self.e.call_events("call-1"))
+        self.assertEqual(before_utxos, self.e.call_utxos("call-1"))
+        self.assertEqual(before_ots, self.e.ots_status("call-1"))
+
+    def test_busy_agent_cannot_be_made_available_again(self):
+        self.e.set_agent_availability(
+            agent_id="operator-7", online=True,
+            institution_confirmed_ready=True,
+        )
+        self.e.assign_agent(agent_id="operator-7", assignment_id="assign-once")
+        with self.assertRaisesRegex(TransitionError, "BUSY agent"):
+            self.e.set_agent_availability(
+                agent_id="operator-7", online=True,
+                institution_confirmed_ready=True,
+            )
+        with self.assertRaises(TransitionError):
+            self.e.assign_agent(agent_id="operator-7", assignment_id="assign-twice")
+
+    def test_concurrent_agent_assignment_has_one_winner(self):
+        self.e.set_agent_availability(
+            agent_id="operator-7", online=True,
+            institution_confirmed_ready=True,
+        )
+        barrier = threading.Barrier(8)
+        outcomes = []
+        lock = threading.Lock()
+        def attempt(index):
+            barrier.wait()
+            try:
+                self.e.assign_agent(
+                    agent_id="operator-7", assignment_id=f"parallel-{index}"
+                )
+                result = "accepted"
+            except TransitionError:
+                result = "rejected"
+            with lock:
+                outcomes.append(result)
+        workers = [threading.Thread(target=attempt, args=(i,)) for i in range(8)]
+        for worker in workers:
+            worker.start()
+        for worker in workers:
+            worker.join(timeout=10)
+        self.assertTrue(all(not worker.is_alive() for worker in workers))
+        self.assertEqual(1, outcomes.count("accepted"))
+        self.assertEqual(7, outcomes.count("rejected"))
+
+    def test_payload_cannot_override_operator_authority_fields(self):
+        self.accepted()
+        self.e.complete_operator_protocol(
+            event_id="safe-payload", call_id="call-1", actor_id="real-operator",
+            actor_authorized=True, operator_name="Verified Operator",
+            protocol_id="911-INITIAL-01", greeting_completed=True,
+            intake_started=True,
+            payload={"actor_id": "attacker", "protocol_id": "FAKE"},
+        )
+        import json
+        stored = json.loads(self.e.call_events("call-1")[-1]["payload"])
+        self.assertEqual("real-operator", stored["actor_id"])
+        self.assertEqual("911-INITIAL-01", stored["protocol_id"])
+
+    def test_payload_cannot_override_closure_authority_fields(self):
+        self.accepted()
+        two = self.protocol()
+        self.e.close_call(
+            event_id="safe-close", call_id="call-1", previous=two["utxo"],
+            actor_id="real-operator", actor_authorized=True,
+            closure_event="OPERATOR_ENDED_CALL",
+            payload={"actor_id": "attacker", "closure_event": "FAKE"},
+        )
+        import json
+        stored = json.loads(self.e.call_events("call-1")[-1]["payload"])
+        self.assertEqual("real-operator", stored["actor_id"])
+        self.assertEqual("OPERATOR_ENDED_CALL", stored["closure_event"])
+
 if __name__ == "__main__":
     unittest.main()

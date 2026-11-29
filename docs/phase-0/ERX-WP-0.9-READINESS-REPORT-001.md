@@ -48,6 +48,11 @@ Keep WP-0.9 in IN_REVIEW / READY FOR FORMAL REVIEW. Do not mark COMPLETED until 
 
 LAEV approved the qualitative severity/provisional-priority baseline for all 79 gap risks. The rating-approval gate is SATISFIED and the canonical risk register reflects the decision. Likelihood remains NOT_ASSESSED; all 79 risks and parent requirements remain OPEN.
 
-The three detected cycles have documented joint-specification/contract dispositions. Six dependency tokens are covered by those three cycle pairs. The remaining 146 source dependency tokens require semantic review: 55 cross-phase candidates and 91 same-phase/non-gap references. No topological implementation order is claimed.
+The three detected cycles have documented joint-specification/contract dispositions. Six dependency tokens are covered by those three cycle pairs. The remaining 146 source dependency tokens have role/phase triage: 55 cross-phase candidates, 75 same-phase relationships and 16 non-gap/external references. Semantic validation remains open. No topological implementation order is claimed.
 
 This readiness report remains a review document, not final WP-0.9 acceptance.
+
+
+## 7. Dependency triage and role accountability
+
+All 146 dependency tokens not covered by the three cycle dispositions have been assigned a required accountable receiving-phase role and gate in the dependency map. This is a role requirement, not an appointment of an individual or institution. The map distinguishes same-phase requirement relationships, cross-phase interface/prerequisite candidates and non-gap/external references. It deliberately does not infer strict precedence from source tokens alone. Each receiving-phase owner must validate exact meaning, authority, interface, fallback and release evidence before the edge is approved. All 79 gap-risk records also identify the required role; the execution-owner field explicitly states ROLE_ONLY_NOT_APPOINTED.

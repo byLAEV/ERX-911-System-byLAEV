@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Date | 2026-11-29 |
-| Status | VERIFIED STRUCTURAL RECONCILIATION — SEMANTIC REVIEW OPEN |
+| Status | VERIFIED POPULATION — 146 SEMANTIC DISPOSITIONS APPROVED; RECEIVING-GATE EVIDENCE OPEN |
 | Work package | WP-0.9 |
 | Baseline | main dependency map as inspected 2026-11-29 |
 | Authority | LAEV project baseline; no institutional appointment implied |
@@ -29,13 +29,13 @@ The three cycle pairs account for six source tokens: two cross-phase tokens in t
 
 **Important correction:** the 146 remaining tokens therefore comprise **71 same-phase relationships, 59 cross-phase relationships and 16 non-gap/external references**. The earlier readiness snapshot's 59 cross-phase / 71 same-phase / 16 non-gap split is the correct split of the remaining 146, not the full 152. The full-map totals are 75 / 61 / 16.
 
-## 3. Semantic status
+## 3. Semantic approval and receiving-gate status
 
-All 152 CSV rows currently carry `semantic_status = TRIAGED — SEMANTIC VALIDATION OPEN`. Six rows separately carry `status = SOURCE_DECLARED — SEMANTICALLY DISPOSITIONED; NOT A PRECEDENCE EDGE` and have cycle-specific rationale in the dependency map and cycle-review record.
+The canonical CSV contains 152 source tokens. The six cycle tokens retain their prior joint-specification dispositions and remain separately identifiable. LAEV approved the 146 remaining semantic dispositions on 2026-11-29; the canonical `semantic_status` field records `APPROVED BY LAEV — 2026-11-29; RECEIVING-GATE EVIDENCE AND INSTITUTIONAL ACCEPTANCE PENDING` for those 146 rows.
 
-This distinction is retained: a documented cycle disposition does not convert the CSV's general semantic-status field into a fully validated edge. The six cycle tokens are dispositioned as joint specification/contract relationships and excluded from strict topological ordering; they remain traceability links.
+The `status` field's legacy value `PROPOSED — SEMANTICALLY CLASSIFIED; NOT APPROVED` is not the approval-state field used by the validator; the validator checks `semantic_status` and accepts the LAEV-approved value. This distinction must remain explicit to avoid reading the legacy status label as a reversal of the recorded LAEV decision.
 
-The other 146 tokens remain semantically unvalidated. Role/phase triage is not semantic approval, appointment of a person, or institutional acceptance.
+Approval of a semantic disposition does not establish that its receiving-phase gate is satisfied, does not create a strict global topological order, and does not appoint a receiving institution or individual. Receiving-gate evidence and institutional acceptance remain pending.
 
 ## 4. Corrected WP-0.9 baseline
 
@@ -43,7 +43,7 @@ The other 146 tokens remain semantically unvalidated. Role/phase triage is not s
 - 136 direct requirement edges: 75 same-phase and 61 cross-phase.
 - 16 non-gap prerequisite/external references.
 - Six tokens in three cycle pairs have documented joint-contract dispositions.
-- 146 tokens remain open for semantic validation: 71 same-phase, 59 cross-phase and 16 non-gap/external.
+- 146 semantic dispositions are APPROVED BY LAEV: 71 same-phase, 59 cross-phase and 16 non-gap/external; receiving-gate evidence and institutional acceptance remain OPEN.
 - 88 risk records and 110 child requirement links remain as previously recorded.
 - 79 parent specification gaps remain OPEN.
 - Likelihood remains NOT_ASSESSED.
@@ -59,7 +59,7 @@ The other 146 tokens remain semantically unvalidated. Role/phase triage is not s
 
 ## 6. Conclusion
 
-The structural population is reconciled. The semantic dependency gate is **OPEN**. WP-0.9 remains **IN_PROGRESS / NOT ACCEPTED** until its remaining acceptance gates are resolved or validly deferred by the competent authority. This record does not authorize implementation, institutional integration, live 911 operations or Phase 1.
+The structural population is reconciled and the 146 semantic dispositions are APPROVED BY LAEV. Receiving-gate evidence, risk treatment/assessment, institutional appointments and independent review remain OPEN. WP-0.9 is CONDITIONALLY ACCEPTED for documentary scope only; this does not satisfy receiving gates or close risks. This record does not authorize implementation, institutional integration, live 911 operations or Phase 1.
 
 ---
 End of ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001

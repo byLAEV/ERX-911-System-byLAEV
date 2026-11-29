@@ -78,3 +78,8 @@ LAEV review of the proposed rating framework; individual consequence-chain valid
 The risk register now distinguishes proposed mitigation from existing/evidenced controls. For the 79 gap-risk records, the accepted WP-0.7 baseline proves source identification, routing and child applicability mapping, but does not prove that the missing receiving-phase technical control exists. Accordingly, those records state `NOT_EVIDENCED_IN_ACCEPTED_WP-0.7_BASELINE`; this is not an assertion that no informal or external control exists.
 
 The nine WP-0.8 residual risks record the limited prototype or documentary controls actually evidenced and their residual limitations. Proposed mitigations remain separate from existing controls. All 79 gap-risk residual exposures remain OPEN and unscored pending LAEV review.
+
+
+## 7. Qualitative assessment update
+
+All 79 gap-risk records now contain a source-linked consequence scenario, provisional severity, provisional receiving-gate priority, likelihood NOT_ASSESSED, rating rationale and required receiving-phase owner role. These ratings are not quantitative, and do not close the underlying requirement gaps. Actual named execution owners and institutional controls remain pending.

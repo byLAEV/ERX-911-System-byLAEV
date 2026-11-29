@@ -4,7 +4,7 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-WP-PHASE-1-001 |
-| Version | 1.0.1 |
+| Version | 1.0.2 |
 | Status | APPROVED TO START / IN_PROGRESS |
 | Project | ERX byLAEV — 911 Double-Spend System |
 | Phase | 1 — Normative Closure and State Model |
@@ -146,8 +146,8 @@ A draft, repository commit or completed checklist alone is not acceptance. Indep
 | Activity | Status | Exit evidence |
 |---|---|---|
 | Phase 1 authorization and initiation | COMPLETED | Initiation record |
-| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.0 — working draft |
-| WP-1.2 State machines | IN_REVIEW | `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.0 — working draft |
+| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.1 — working draft |
+| WP-1.2 State machines | IN_REVIEW | `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.1 — working draft |
 | WP-1.3 Transition catalogue | NOT_STARTED | Transition catalogue |
 | WP-1.4 Special scenarios | NOT_STARTED | Exception specification |
 | WP-1.5 Invariants | NOT_STARTED | Invariant specification |
@@ -165,3 +165,5 @@ A controlled working branch, `phase-1/wp-1.1-wp-1.2-normative-drafts-20261129`, 
 WP-1.1 and WP-1.2 are moved to IN_REVIEW because their initial deliverables have been submitted for substantive review. This is not acceptance or approval. Both drafts identify unresolved details and preserve the controlling Phase 1 scope. In particular, WP-1.3 must resolve the UTXO-03 transaction/input mapping when UTXO-01 has already been consumed by transfer acceptance and UTXO-02 was never created.
 
 The update does not modify the approved scope, authorize production implementation, or release WP-1.3/WP-1.4/WP-1.5 dependencies. Phase 1 remains IN_PROGRESS.
+
+The initial review package was revised to v0.1.1 on both deliverables to record drafting provenance and clarify the phase-01 manifest/OTS-01 finalization issue. The unresolved issue is tracked as UTXO-OPEN-09 and remains OPEN. No implementation or acceptance status has changed.

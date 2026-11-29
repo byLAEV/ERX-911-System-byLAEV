@@ -4,15 +4,15 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-REQ-TRACEABILITY-MATRIX-001 |
-| Version | 0.4.3 |
-| Status | REGENERATED WORKING MATRIX — SOURCE / SEMANTIC ACCEPTANCE PENDING |
-| Date | 2026-11-25 |
+| Version | 0.4.4 |
+| Status | REGENERATED WORKING MATRIX — BASELINE ACCEPTANCE PENDING |
+| Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
 | Snapshot | 85 source candidates; 26 canonical columns |
-| Source CSV blob SHA | 5a428e40a29f31558330ffc8ab25dc1f8970285e |
-| Companion | registers/requirement-identification-register.csv — 107 individually identified records |
+| Source CSV blob SHA | 7e2d0a0d503b912eb29f764f3679797e0d45abb9 |
+| Companion | registers/requirement-identification-register.csv — 110 individually identified records |
 
-This matrix is synchronized to the current canonical CSV blob SHA above. The 85-candidate/26-column inventory and 110-record companion remain working registers; no requirements baseline acceptance is implied. It is a navigational/traceability view, not approval of statements, modality, classification, phase allocation or verification proposals. Source locator page-bound checks passed; exact source passage/diagram fidelity remains open. The 107 individual records remain linked through the companion register and are not additional source candidates.
+This matrix is synchronized to the current canonical CSV blob SHA above. The 85-candidate/26-column inventory and 110-record companion remain working registers; no requirements baseline acceptance is implied. It is a navigational/traceability view, not approval of statements, modality, classification, phase allocation or verification proposals. Source locator page-bound checks passed. Exact source fidelity is VERIFIED for the 85 candidates under Activity 0.7.5; separate bidirectional linkage and baseline acceptance gates remain open. The 110 individual records remain linked through the companion register and are not additional source candidates.
 
 | Requirement ID | Candidate statement | Source locator | Primary type | Origin | Modality assessment | Design assessment | Verification criterion | Primary phase | Dependencies | Status | Source |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
@@ -115,7 +115,7 @@ This matrix is synchronized to the current canonical CSV blob SHA above. The 85-
 
 ## Acceptance gates
 1. Exact clause/diagram fidelity and source-native wording.
-2. Child-level semantic, modality, design and phase review for all 107 individual records.
+2. Child-level semantic, modality, design and phase review for all 110 individual records.
 3. Evidence-based disposition of 19 candidate IDs newly tracked in the gap disposition queue.
 4. Open-decision ownership, acceptance and handover to WP-0.8.
 5. Approval of criteria and quantitative targets where applicable.

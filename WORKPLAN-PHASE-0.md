@@ -4,7 +4,7 @@
 - **Project:** ERX-911-System-byLAEV
 - **Identifier:** ERX-WP-PHASE-0-001
 - **Phase:** 0 — Project Governance and Preparation
-- **Version:** 1.7.0
+- **Version:** 1.7.1
 - **Status:** COMPLETED / ACCEPTED — PHASE 0 CLOSEOUT, 2026-11-29
 - **Design and Approval Authority:** LAEV
 
@@ -393,7 +393,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.11.10 Maintain change log.
 - [x] 0.11.11 Define documentary continuity.
 
-**Deliverables:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` v0.1.0 — APPROVED; `registers/change-log.md` through ERX-CHG-2026-024; `docs/phase-0/ERX-WP-0.11-HISTORICAL-CHANGE-RECONCILIATION-002.md` v0.3.0; `docs/phase-0/ERX-WP-0.11-LAEV-APPROVAL-AND-ACCEPTANCE-001.md` v1.0.0; document register and master index synchronized.
+**Deliverables:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` v0.1.0 — APPROVED; `registers/change-log.md` through ERX-CHG-2026-025; `docs/phase-0/ERX-WP-0.11-HISTORICAL-CHANGE-RECONCILIATION-002.md` v0.3.0; `docs/phase-0/ERX-WP-0.11-LAEV-APPROVAL-AND-ACCEPTANCE-001.md` v1.0.0; document register and master index synchronized.
 **Acceptance:** COMPLETED / CONDITIONALLY ACCEPTED — documentary procedure and history reconciliation only. LAEV approval is recorded against exact procedure version. PR #39 remains OPEN and excluded from accepted main history. Independent review, live GitHub branch protection/access verification and backup/restore evidence remain open/not claimed.
 **Dependencies:** WP-0.4, WP-0.5, WP-0.6, and WP-0.10. This acceptance does not close Phase 0 or authorize Phase 1/operations.
 
@@ -410,7 +410,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.12.6 Verify decisions — eight ADR entries are ADOPTED_SCOPE_LIMITED; deferred production/institutional limits remain explicit.
 - [x] 0.12.7 Verify risks and dependencies — 88 risks remain OPEN / likelihood NOT_ASSESSED; 79 gap risks have mitigation/closure conditions and receiving-phase routing; nine residual-risk records have carry-forward role/impact/assessment/routing metadata; 152 dependencies include 146 LAEV-approved semantic dispositions and six prior cycle dispositions; receiving gates remain pending.
 - [x] 0.12.8 Verify responsibilities — role model/RACI and appointment register checked; LAEV project authority recorded; institutional and independent-review appointments remain unassigned.
-- [x] 0.12.9 Verify version control — procedure v0.1.0 approved; change log through ERX-CHG-2026-024; catalogue/tree structural check PASS; PR #39 remains OPEN/unmerged and excluded; branch/access/backup limitations deferred.
+- [x] 0.12.9 Verify version control — procedure v0.1.0 approved; change log through ERX-CHG-2026-025; catalogue/tree structural check PASS; PR #39 remains OPEN/unmerged and excluded; branch/access/backup limitations deferred.
 - [x] 0.12.10 Record pending comments — only open PR is #39; no review comments recorded; PR remains unmerged and excluded from accepted history.
 - [x] 0.12.11 Issue final compliance report v0.4.0 and controlled open-item deferral register.
 - [x] 0.12.12 Obtain and record LAEV approval of Phase 0 closure — explicit instruction dated 2026-11-29.

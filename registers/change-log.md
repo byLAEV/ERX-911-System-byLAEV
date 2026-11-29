@@ -1,0 +1,11 @@
+# ERX Change Log — Controlled Project Change Register
+
+This log supplements, and does not replace, document/approval records, PR history, risk registers or technical evidence. Merge does not imply substantive approval.
+
+| Change ID | Date | Class | Scope | Rationale / impact | Review | Decision authority | PR / merge SHA | Result | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| ERX-CHG-2026-001 | 2026-11-29 | DOCUMENTARY / REGISTER-RISK | WP-0.9 rating baseline and risk records | Record LAEV approval of 79 severity/priority classifications; likelihood NOT_ASSESSED; risks OPEN | Structural validation; independent reviewer NOT_ASSIGNED | LAEV baseline approval; not WP-0.9 acceptance | PR #22 / 4b034f3801af0b0a86b2f5ae0306837ac67d6e04 | Rating baseline synchronized | Approved baseline only |
+| ERX-CHG-2026-002 | 2026-11-29 | DOCUMENTARY / REGISTER-RISK | WP-0.9 risk/dependency/readiness records | Reconcile baseline and triage; retain semantic/institutional gates | Structural checks reported; independent reviewer NOT_ASSIGNED | Project records; no final WP-0.9 acceptance | PR #24 / b6196cc73cce7b6fad299aa64bfed4a6809f088d | Registers/readiness synchronized | 146 dependency tokens remain semantically open |
+| ERX-CHG-2026-003 | 2026-11-29 | DOCUMENTARY | WP-0.9 Workplan/acceptance state | Keep institutional and closure gates open | Consistency review; independent reviewer NOT_ASSIGNED | Project record; no final WP-0.9 acceptance | PR #25 / b8fe7e0f96f30ab5f0a5277daa79c2f9447d417e | Gate alignment | WP-0.9 IN_PROGRESS |
+| ERX-CHG-2026-004 | 2026-11-29 | DOCUMENTARY / GOVERNANCE | WP-0.10 governance model, RACI, Workplan | Define authority boundaries, roles, review/comments and independent review separation | Repository review; reviewer NOT_ASSIGNED | LAEV approval pending | PR #26 / 72410ddaad0d1429c40c0853c73106fc3b0fdfe1 | Governance model v0.1.0 | Working baseline only |
+| ERX-CHG-2026-005 | 2026-11-29 | DOCUMENTARY / CHANGE-CONTROL | WP-0.11 procedure, log and catalogue | Establish project-wide change lifecycle and traceability | Pending PR review; reviewer NOT_ASSIGNED | LAEV approval pending | PR / merge SHA NOT_RECORDED at drafting | Procedure v0.1.0 and initial log | Draft only |

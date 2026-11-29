@@ -264,35 +264,50 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 **Dependency and authorization boundary:** WP-0.3 and WP-0.6 are COMPLETED / ACCEPTED. WP-0.7 execution is authorized under its approved scope. WP-0.8 remains NOT_STARTED until WP-0.7 is formally completed and accepted. No Phase 1 execution, implementation, deployment or institutional operation is authorized.
 
 ### WP-0.8 — Architecture Decision Register (ADR)
-**Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_PROGRESS — eight ADR directions formally ADOPTED — SCOPE-LIMITED by LAEV on 2026-11-29; final WP-0.8 acceptance remains pending. ADR-001–008 are v0.4.0. See `docs/decisions/ERX-WP-0.8-LAEV-DECISION-RECORD-001.md` and `registers/decision-register.csv`.
+**Approval status:** APPROVED — LAEV, 2026-11-24.
+**Execution status:** COMPLETED / ACCEPTED — SCOPE-LIMITED — 2026-11-29. Eight ADR directions adopted by LAEV, and the reference UTXO prototype passed the WP-0.8 conformance workflow. Acceptance is limited to the architecture decision register, documented call lifecycle and SQLite reference prototype; it is not production, institutional or external certification.
 
 **Controlling requirement baseline**
-- Each incoming call has exactly three call UTXO stages and three corresponding OTS commitments.
-- UTXO-01: unique incoming call request and authorized regional transfer; consumed once on successful authenticated acceptance by the authorized destination.
-- UTXO-02: authorized operator answers, identifies themselves, completes the initial prescribed protocol and begins receiving the caller's declaration.
-- UTXO-03: any disconnection between the caller's device and the 911 center triggers communication closure, even if it occurs at the beginning or before operator protocol completion. The closure state commits to all events that actually occurred and marks uncompleted earlier stages NOT_REACHED; it never fabricates missing protocol/dialogue evidence.
-- OTS-01/02/03 are the fixed phase evidence slots and operate asynchronously outside the emergency critical path. OTS-03 anchors every communication disconnect. OTS-02 always timestamps the phase-02 manifest: COMPLETED if the operator initial protocol occurred, or NOT_REACHED if it did not. UTXO-02 is created only on actual protocol completion; no false protocol UTXO is fabricated.
+- Each incoming call has three defined UTXO stage types and three corresponding OTS phase commitments. A phase that did not occur is represented truthfully as NOT_REACHED; no missing UTXO is fabricated.
+- UTXO-01: unique incoming call request and authorized regional transfer; consumed once on authenticated acceptance by the authorized destination.
+- UTXO-02: exists only when the authorized operator answers, identifies themselves, completes the initial prescribed protocol and begins receiving the caller's declaration.
+- UTXO-03: any device-to-center communication disconnect triggers terminal communication closure, including before operator protocol completion.
+- OTS-01/02/03 are the fixed phase evidence slots and operate asynchronously outside the emergency critical path. OTS-02 timestamps COMPLETED or NOT_REACHED. OTS-03 anchors every communication disconnect.
 - Operator ONLINE/OFFLINE and its separate availability UTXO lifecycle are not a fourth call UTXO.
 
 **Activities**
 - [x] 0.8.1 ADR purpose and format documented.
 - [x] 0.8.2 Eight decisions mapped one-to-one to WP-0.7 candidates.
-- [x] 0.8.3 Context recorded in all eight ADR drafts.
+- [x] 0.8.3 Context recorded in all eight ADRs.
 - [x] 0.8.4 Decision problems recorded.
 - [x] 0.8.5 Alternatives recorded.
-- [x] 0.8.6 Formal adoption of the eight ADR directions recorded by LAEV on 2026-11-29; incomplete/aborted-call handling explicitly remains open.
+- [x] 0.8.6 Eight ADR directions formally adopted by LAEV, scope-limited, 2026-11-29.
 - [x] 0.8.7 Rationale documented.
 - [x] 0.8.8 Consequences and dependencies documented.
-- [x] 0.8.9 Adopted decisions distinguished from deferred technical specifications and unresolved cross-cutting policy.
-- [x] 0.8.10 Deferred technical specifications identified; early-disconnect closure semantics resolved by LAEV on 2026-11-29.
-- [x] 0.8.11 History and superseded versions retained in ADR histories.
+- [x] 0.8.9 Adopted decisions distinguished from deferred technical specifications.
+- [x] 0.8.10 Deferred specifications and early-disconnect closure semantics explicitly recorded.
+- [x] 0.8.11 History and superseded versions retained.
+- [x] 0.8.12 Prototype corrected for early disconnect; UTXO-02 is not fabricated.
+- [x] 0.8.13 Regression coverage added for early and normal closure, replay, double-spend, concurrency and persistence.
+- [x] 0.8.14 WP-0.8 conformance CI passed on final PR head.
+- [x] 0.8.15 Traceability and scope-limited acceptance evidence recorded.
 
-**Deliverables:** eight ADRs in `docs/decisions/`, `registers/decision-register.csv`, and the controlling clarification `ERX-WP-0.8-CLARIFICATION-001-UTXO-OTS-BOUNDARY.md`.
+**Deliverables and evidence**
+- Eight ADRs: `docs/decisions/ERX-ADR-001.md` through `ERX-ADR-008.md`.
+- Decision register: `registers/decision-register.csv`, eight entries `ADOPTED_SCOPE_LIMITED`.
+- Controlling clarification: `docs/decisions/ERX-WP-0.8-CLARIFICATION-001-UTXO-OTS-BOUNDARY.md`.
+- Architecture PR #7 merged to `main`: merge commit `83b22581826b34c6edab0e7569baa95094518b26`.
+- Implementation PR #10 merged to `main`: merge commit `a419e02b736f5bfe02e46cb201dde0ebe0210097`.
+- Conformance workflow run #10: `46246723136`, conclusion `success`; `unit-tests` job and `Run UTXO conformance tests` step completed successfully.
+- Test suite: 24 unit tests in `tests/test_utxo_core.py`.
+- Formal record: `docs/acceptance/WP-0.8-FORMAL-ACCEPTANCE-RECORD-001.md`.
 
-**Acceptance:** all eight ADRs map to the eight decision candidates; ADR v0.4.0 and the decision register record LAEV's scope-limited adoption; the three-call-UTXO/three-OTS model and separate availability lifecycle are consistent; deferred technical specifications and the early-disconnect closure rule is explicit: every communication disconnect triggers UTXO-03/OTS-03 and unoccurred earlier stages are NOT_REACHED. WP-0.8 can close after final traceability/consistency and CI checks pass and acceptance/closeout evidence is recorded; deferred technical profiles remain explicitly assigned to later work packages.
+**Acceptance boundary and deferred scope**
+WP-0.8 is accepted as an architectural decision package and a passing SQLite single-authority reference prototype. The prototype's authorization booleans are test stubs; it does not prove production institutional identity, cryptographic credential validation, distributed/multi-authority consensus, live OpenTimestamps submission/verification, telecom/CAD interoperability, regulatory certification, operational emergency readiness or production deployment. JSON Schema and production cryptographic profiles, institutional credential integration, external OTS verification and deployment/integration testing remain deferred to their receiving work packages. Independent external technical review is NOT_PERFORMED / NOT_CLAIMED.
 
-**Dependencies:** WP-0.3, WP-0.6, WP-0.7.
+**Acceptance:** SATISFIED for the bounded WP-0.8 deliverable above. Formal acceptance does not close Phase 0 or authorize Phase 1 or live 911 operation.
+
+**Dependencies:** WP-0.3, WP-0.6 and WP-0.7 accepted. WP-0.9 is now eligible to begin under its previously approved scope.
 
 ### WP-0.9 — Risk and Dependency Register
 **Approval status:** APPROVED — LAEV, 2026-11-24
@@ -410,7 +425,7 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 | WP-0.5 | ERX Repository | APPROVED — execution COMPLETED / ACCEPTED | LAEV | [Governance v1.0.0](docs/phase-0/ERX-REPOSITORY-GOVERNANCE-001.md) · [Tree inventory](docs/phase-0/ERX-WP-0.5-REPOSITORY-TREE-INVENTORY-001.md) · [Acceptance readiness](docs/phase-0/ERX-WP-0.5-ACCEPTANCE-READINESS-REPORT-001.md) · [Closeout audit](docs/phase-0/ERX-WP-0.5-CLOSEOUT-AUDIT-001.md) · [Acceptance record](docs/phase-0/ERX-WP-0.5-ACCEPTANCE-RECORD-001.md) · [Access matrix](docs/phase-0/ERX-WP-0.5-ACCESS-AND-RESPONSIBILITY-MATRIX-001.md) · [Evidence register](registers/repository-governance-evidence.csv) | All ten documentary activities accepted. Residual limitations remain explicit: full access roster NOT_VERIFIED; main unprotected; no license assigned; independent backup/restore and reviewer not verified/assigned. WP-0.6 dependency gate SATISFIED. No Phase 1 authorization. |
 | WP-0.6 | Master Index | APPROVED — execution COMPLETED / ACCEPTED | LAEV / project drafting | [Initiation](docs/phase-0/ERX-WP-0.6-INITIATION-RECORD-001.md) · [Master index v1.5.2](docs/phase-0/ERX-MASTER-DOCUMENT-INDEX-001.md) · [Completion matrix v0.5.9](docs/phase-0/ERX-WP-0.6-DELIVERABLE-COMPLETION-MATRIX-001.md) · [Internal review v0.3.8](docs/phase-0/ERX-WP-0.6-INTERNAL-REVIEW-001.md) · [Relationship register v0.2.2](docs/phase-0/ERX-WP-0.6-DOCUMENT-RELATIONSHIP-REGISTER-001.md) · [ERX-DOCUMENT-REGISTER-001 v1.2.4](registers/document-register.csv) · [Acceptance record](docs/phase-0/ERX-WP-0.6-ACCEPTANCE-RECORD-001.md) | WP-0.6 accepted under the recorded conditional acceptance. Current post-acceptance synchronization confirms 80 catalogue records/16 columns, 79 live paths plus one NOT_LOCATED reference, 79/79 path coverage and zero duplicate IDs/paths or stale/missing paths. WP-0.7 execution was initiated under its existing approval; no Phase 1 or implementation authorization. |
 | WP-0.7 | Requirements | APPROVED — execution COMPLETED / ACCEPTED (2026-11-29) | LAEV / project drafting | [Initiation](docs/phase-0/ERX-WP-0.7-INITIATION-RECORD-001.md) · [Method](docs/phase-0/ERX-REQUIREMENTS-METHOD-001.md) · [Source register](registers/requirements-traceability.csv) · [Individual register](registers/requirement-identification-register.csv) · [Traceability matrix v0.4.5](docs/phase-0/ERX-REQ-TRACEABILITY-MATRIX-001.md) · [Acceptance determination v1.4.0](docs/phase-0/ERX-WP-0.7-ACCEPTANCE-DETERMINATION-001.md) · [Accepted baseline pack v0.5.0](docs/phase-0/ERX-WP-0.7-LAEV-BASELINE-DECISION-PACK-001.md) | 85 source candidates and 110 individual records accepted at exact blob identities; source fidelity 85/85 and child semantics 110/110 VERIFIED; child phase and gap applicability 110/110 reviewed; 79 gaps OPEN and routed to receiving phases; eight decisions OPEN and routed to WP-0.8; verification criteria approved for planning only, NOT_EXECUTED. CI runs #168 and #169 SUCCESS on closeout head. No normative promotion or Phase 1/implementation authorization. |
-| WP-0.8 | ADR Decisions | APPROVED — execution NOT_STARTED | LAEV / to be assigned | — | — |
+| WP-0.8 | ADR Decisions | APPROVED — execution COMPLETED / ACCEPTED (SCOPE-LIMITED, 2026-11-29) | LAEV | [Formal acceptance record](docs/acceptance/WP-0.8-FORMAL-ACCEPTANCE-RECORD-001.md) · [Eight ADRs](docs/decisions/) · [Conformance workflow run #10](https://github.com/byLAEV/ERX-911-System-byLAEV/actions/runs/46246723136) | Architecture and SQLite reference prototype accepted within stated limits; production cryptography, institutional credentials, live OTS, distributed consensus and telecom/CAD integration remain deferred. WP-0.9 dependency gate satisfied. |
 | WP-0.9 | Risks and Dependencies | APPROVED — execution NOT_STARTED | To be assigned | — | — |
 | WP-0.10 | Governance | APPROVED — execution NOT_STARTED | LAEV / to be assigned | — | — |
 | WP-0.11 | Versions and Changes | APPROVED — execution NOT_STARTED | To be assigned | — | — |

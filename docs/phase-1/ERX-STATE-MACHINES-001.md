@@ -4,11 +4,12 @@
 | Control field | Value |
 |---|---|
 | Document ID | ERX-STATE-MACHINES-001 |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | WORKING DRAFT — WP-1.2 — REVIEW REQUIRED |
 | Project | ERX byLAEV — 911 Double-Spend System |
 | Phase / Work Package | Phase 1 — WP-1.2 |
-| Design and approval authority | LAEV |
+| Draft preparation | AI-assisted drafting using the controlled project sources |
+| Design and approval authority | LAEV / byLAEV |
 | Prepared | 2026-11-29 |
 | Governing plan | ERX-WP-PHASE-1-001 v1.0.0 |
 | Predecessor | Phase 0 — COMPLETED / ACCEPTED WITH CONTROLLED DEFERRALS |
@@ -193,6 +194,7 @@ This document becomes an accepted normative baseline only after explicit LAEV ap
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-11-29 | Initial Phase 1 WP-1.2 draft based on the Roadmap, foundational protocol/atlas, adopted ADRs and existing prototype boundaries |
+| 0.1.1 | 2026-11-29 | Added drafting provenance and clarified that agent-state vocabulary remains subject to LAEV disposition |
 
 ---
 End of ERX-STATE-MACHINES-001.

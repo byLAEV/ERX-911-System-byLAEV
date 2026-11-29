@@ -2,10 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
-| Status | PENDING — TRANSFER REQUIREMENTS CLARIFIED; FEDERATION MODEL NOT APPROVED |
+| Version | 0.4.0 |
+| Status | ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
+
+
+## Formal decision
+LAEV authorized adoption of the recommended direction for this ADR on 2026-11-29. This adoption approves the architectural direction and stated boundaries in this version; it does not approve deferred implementation profiles, production deployment, institutional certification or any detail explicitly left for a later work package.
 
 ## 1. Context
 UTXO-01 authorizes one incoming 911 request to be transferred through an institution-authorized route to a real, certified 911 operator/center in the appropriate region. Transfer is a real call-routing operation, not merely a database label. The incoming-call UTXO is consumed once when the authorized destination has successfully accepted the transfer. A failed attempt must not be represented as a completed transfer.
@@ -37,7 +41,7 @@ Where the destination belongs to another center/institution, origin and destinat
 - Federated protocol with explicit membership, quorum and partition behavior.
 
 ## 6. Decision status
-**PENDING.** The transfer sequence and invariants are clarified. The cross-institution authority mechanism, handoff finality, timeout/retry behavior and partition policy need approval before multi-center operation.
+**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** The transfer sequence and invariants are clarified. The cross-institution authority mechanism, handoff finality, timeout/retry behavior and partition policy need approval before multi-center operation.
 
 ## 7. Dependencies
 ADR-001 defines UTXO-01; ADR-004 defines endpoint/center trust; ADR-006 defines idempotency and recovery; ADR-008 defines whether consensus is needed for multi-center coordination.
@@ -52,5 +56,7 @@ ADR-001 defines UTXO-01; ADR-004 defines endpoint/center trust; ADR-006 defines 
 - 2026-11-29 — v0.1.0 initial.
 - 2026-11-29 — v0.2.0 prior transfer model.
 - 2026-11-29 — v0.3.0 clarifies successful authorized destination acceptance as the UTXO-01 consumption boundary.
+
+- 2026-11-29 — v0.4.0 adopted by LAEV, scope-limited; deferred specifications remain open.
 
 ---

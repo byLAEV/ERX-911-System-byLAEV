@@ -1,65 +1,54 @@
-# ERX-ADR-002 — Independent operator availability lifecycle
+# ERX-ADR-002 — Independent operator availability UTXO lifecycle
 
 | Field | Value |
 |---|---|
-| Version | 0.2.0 |
-| Status | PENDING — REQUIREMENT BASELINE CLARIFIED; IMPLEMENTATION NOT APPROVED |
+| Version | 0.3.0 |
+| Status | PENDING — LAEV ONLINE/OFFLINE FLOW CLARIFIED; FORMAL DECISION PENDING |
 | Authority | LAEV |
 | Date | 2026-11-29 |
 
-## 1. Controlling requirement
-The three call UTXOs represent authorized 911 reception, authorized operator/initial protocol, and conversation closure. Operator availability is a separate lifecycle, not a fourth call UTXO.
+## 1. Governing requirement
+Operator availability is a separate UTXO lifecycle from the three UTXOs and three OTS commitments belonging to each call. UTXO-03 closes the conversation; it does not automatically make the operator available.
 
-After UTXO-03 closes the conversation, a new availability authorization may be issued only if the operator is actually ready and institutionally permitted to receive another call. If the operator sets themselves unavailable, is busy, paused, signed out or cannot be verified, no AVAILABLE authorization is active.
+After the operator hangs up/ends the call, the operator explicitly chooses ONLINE or OFFLINE. If ONLINE and institutionally eligible, the system creates a fresh one-time agent-availability UTXO. If OFFLINE, no AVAILABLE UTXO is created.
 
-## 2. Decision problem
-Define availability states, authority, assignment lock, pause/unavailable behavior, release and recovery without changing the three call UTXOs.
+## 2. Lifecycle
+- **AVAILABLE:** a valid, unconsumed availability UTXO exists, supported by the institution's current status.
+- **ASSIGNED/RESERVED:** an incoming call has been assigned to that operator; the availability UTXO is consumed once so it cannot allocate a second concurrent call.
+- **BUSY:** the operator is handling a call; no AVAILABLE UTXO exists.
+- **OFFLINE/PAUSED:** the operator selected unavailable or institution status disallows calls; no AVAILABLE UTXO exists.
+- **UNKNOWN/STALE/RECOVERY:** state cannot be trusted; fail closed for new ERX assignment, while preserving the institution's emergency routing/fallback.
 
-## 3. Alternatives
-1. AVAILABLE → RESERVED/ASSIGNED → BUSY → RELEASE_PENDING → AVAILABLE, with PAUSED/UNAVAILABLE and UNKNOWN/RECOVERY.
-2. Binary AVAILABLE/UNAVAILABLE with one-time assignment token and busy lock.
-3. Institution-native states mapped to a minimal ERX canonical set.
+After closure, only an explicit ONLINE choice plus institutional readiness can issue a new AVAILABLE UTXO. ONLINE selection is not proof by itself if the operator is still busy, paused, signed out or disqualified by institutional status.
 
-## 4. Required behavior
-| Agent condition | Availability authorization |
-|---|---|
-| Institution confirms ready and operator is AVAILABLE | Fresh AVAILABLE state may be issued |
-| Incoming call assigned | AVAILABLE consumed once; reservation/busy established |
-| Operator conducting call | No AVAILABLE state |
-| Operator sets unavailable/paused | No AVAILABLE; existing authorization invalidated by controlled transition |
-| Operator signs out | No AVAILABLE |
-| State unknown, stale or unreconciled | No AVAILABLE; fail closed for new assignment |
-| UTXO-03 closes call | Availability is not automatically restored |
-| Operator confirmed ready after closure | Fresh AVAILABLE state may be issued |
+## 3. Required invariants
+- Availability UTXO is not a fourth call UTXO and has no call-phase OTS among OTS-01/02/03.
+- One availability UTXO authorizes at most one assignment.
+- Assignment consumes availability exactly once and is idempotent under retries.
+- UTXO-03 does not automatically create availability.
+- OFFLINE/PAUSED/BUSY/SIGNED_OUT/UNKNOWN/STALE means no spendable AVAILABLE state.
+- A stale restore cannot resurrect a consumed availability UTXO.
+- Availability failure must not interrupt or delay emergency service; institution-native dispatch fallback remains authoritative.
 
-## 5. Invariants
-- Availability outputs are independent of call UTXO-01/02/03.
-- One AVAILABLE authorization supports at most one assignment.
-- No incompatible concurrent calls use the same availability authorization.
-- Call closure does not prove operator readiness.
-- Unavailable/paused prevents new assignment.
-- Unknown/stale status is not AVAILABLE.
-- Availability/evidence failures must not delay the emergency call; institutional dispatch fallback remains available.
+## 4. Alternatives
+1. Explicit ONLINE/OFFLINE choice after each closed call with institution readiness gate — matches LAEV's described workflow.
+2. Automatic availability on call closure — rejected; contradicts the operator's explicit choice.
+3. Binary status without a single-use UTXO — rejected for the ERX allocation path because it cannot itself prevent double assignment.
 
-## 6. Evaluation and decision
-Alternative 1 expresses the operational distinctions; alternative 2 is simpler but less expressive; alternative 3 supports integration but requires normative mapping.
-**PENDING — implementation decision not approved.** Separation from call UTXOs and no-AVAILABLE-while-unavailable are controlling requirements. Canonical vocabulary, transition authority, expiry/lease and recovery need LAEV review.
+## 5. Decision status
+**PENDING.** The lifecycle requirements are clarified; state vocabulary, credential authority, lease/expiry and recovery semantics remain to be formally approved.
 
-## 7. Consequences and dependencies
-- ADR-001 owns the three-stage call lifecycle.
-- ADR-004 defines credentials authorizing availability changes.
-- ADR-005 defines cross-center assignment/transfer.
-- ADR-006 prevents stale restore from resurrecting consumed AVAILABLE outputs.
-- Tests cover double assignment, unavailable toggles, stale status, call closure without readiness, sign-out and recovery.
+## 6. Dependencies
+ADR-001 defines call closure. ADR-004 authenticates the operator and status event. ADR-005 addresses inter-center assignment. ADR-006 protects consumed availability during recovery. ADR-007 verifies availability separately from call evidence.
 
-## 8. Sources
-- ERX-WP-0.8-CLARIFICATION-001.
-- ERX-ROADMAP-001, Phase 1.
-- UTXO DE COMUNICACIÓN 911 byLAEV.
-- WP-0.3 DOC-ISS-010 / DP-03; ERX-DEC-CAND-002.
+## 7. Sources
+- UTXO-911-001 v1.0, sections 4.5 and 5.
+- ERX-ROADMAP-001 v1.0, section 3.1.
+- LAEV clarification in this project conversation, 2026-11-29.
 
-## 9. History
+## 8. History
 - 2026-11-29 — v0.1.0 initial draft.
-- 2026-11-29 — v0.2.0 clarified separate availability lifecycle and no automatic AVAILABLE on call closure.
+- 2026-11-29 — v0.2.0 prior interpretation.
+- 2026-11-29 — v0.3.0 explicitly requires operator ONLINE/OFFLINE selection and fresh availability UTXO only for eligible ONLINE operators.
 
 ---

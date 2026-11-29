@@ -253,7 +253,7 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 - Compliance report v0.2.0 supersedes stale WP-0.1/WP-0.9/WP-0.10/WP-0.11 snapshots and preserves their exact conditional/scope-limited acceptance boundaries.
 - WP-0.11 is COMPLETED / CONDITIONALLY ACCEPTED — documentary procedure/history scope only; PR #39 remains OPEN and unmerged.
 - WP-0.12 remains IN_PROGRESS. Full source, requirement, ADR, risk/dependency, responsibility and repository-control verification is not complete.
-- Current recursive tree comparison is non-truncated (208 entries): 112 catalogue records, 112 unique IDs, 109 unique active paths, zero duplicate IDs/paths, and all 109 active paths present. Historical non-path aliases are explicitly retained.
+- Current recursive tree comparison is non-truncated (209 entries): 113 catalogue records, 112 unique IDs, 110 unique active paths, zero duplicate IDs/paths, and all 110 active paths present. Historical non-path aliases are explicitly retained.
 - Existing catalogue entry IDX-108 is updated to compliance report v0.2.0; no duplicate catalogue entry is created. No Phase 0 closure or Phase 1 authorization is inferred.
 
 **Phase 0 remains OPEN.**
@@ -262,7 +262,7 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 ## 23. WP-0.12 final audit determination — 2026-11-29
 
 - Compliance report v0.3.0 is issued as the final audit determination of the current repository state: Phase 0 is NOT READY FOR CLOSURE.
-- Current verified inventories: five accepted baseline source PDFs; supplemental ERX-CONSENSUS-001 text/PDF separately catalogued as proposal-for-review; 85 unique requirement candidates; 110 individual records with no orphan parent references; eight scope-limited adopted ADRs; 152 dependency tokens including 146 LAEV-approved semantic dispositions; 88 open risks; 112 catalogue records and 109 active paths present in the non-truncated 208-entry tree.
+- Current verified inventories: five accepted baseline source PDFs; supplemental ERX-CONSENSUS-001 text/PDF separately catalogued as proposal-for-review; 85 unique requirement candidates; 110 individual records with no orphan parent references; eight scope-limited adopted ADRs; 152 dependency tokens including 146 LAEV-approved semantic dispositions; 88 open risks; 113 catalogue records and 110 active paths present in the non-truncated 208-entry tree.
 - All 88 risks remain OPEN and likelihood remains NOT_ASSESSED. Receiving-gate evidence, named institutional owners, residual-risk authority and independent review remain open.
 - WP-0.12 inventory/status audit activities 0.12.1–0.12.11 are recorded complete within the bounded documentary audit scope. Final LAEV closure decision, formal closure record and separate next-phase authorization remain pending.
 - PR #39 remains OPEN and unmerged; no comments are recorded. No live branch protection/access/backup assurance is claimed.
@@ -276,7 +276,7 @@ This section is the controlling post-closeout snapshot and supersedes older popu
 
 ### 10.1 Current repository and catalogue
 
-- Main recursive tree: 208 entries; truncated=false.
+- Main recursive tree: 209 entries; truncated=false.
 - Document register: 113 catalogue records; 113 unique IDX identifiers.
 - Active repository paths: 110 unique paths after adding the Phase 0 open-item deferral register; all active paths are required to be present in the current tree.
 - Canonical archive baseline: five supplied foundational PDFs; all five paths present and SHA-256 verified.

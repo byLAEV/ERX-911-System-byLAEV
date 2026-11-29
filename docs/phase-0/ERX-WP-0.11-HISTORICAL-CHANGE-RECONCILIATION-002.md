@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-WP-0.11-HISTORICAL-CHANGE-RECONCILIATION-002 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Date | 2026-11-29 |
 | Work package | WP-0.11 |
-| Status | REPOSITORY HISTORY RECONCILED THROUGH CURRENT MAIN — PROCEDURE APPROVAL PENDING |
+| Status | REPOSITORY HISTORY RECONCILED THROUGH CURRENT MAIN — PROCEDURE APPROVED — WP-0.11 CONDITIONALLY ACCEPTED |
 | Reviewed main commit | a176cd22812f2f3ea80b7b3d9cc158fc5f3c3474 |
 | Authority | LAEV |
 
@@ -47,9 +47,9 @@ ERX-CHG-2026-001 through ERX-CHG-2026-010 were mapped to merged implementation P
 - PR #38: MERGED; status corrected.
 - PR #39: OPEN; not merged.
 - Direct WP-0.9/WP-0.10 main commits: identified and require log registration.
-- WP-0.11 procedure approval: PENDING.
+- WP-0.11 procedure approval: APPROVED by LAEV on 2026-11-29; exact-version approval record published.
 - Independent review: NOT_ASSIGNED.
-- WP-0.11 acceptance: NOT GRANTED.
+- WP-0.11 acceptance: CONDITIONALLY ACCEPTED — DOCUMENTARY SCOPE ONLY; see approval/acceptance record.
 - Phase 0: OPEN.
 
 ## 6. Required next controls
@@ -59,6 +59,10 @@ ERX-CHG-2026-001 through ERX-CHG-2026-010 were mapped to merged implementation P
 3. Re-run consistency checks on the updated change log and document register.
 4. Preserve the open PR #39 as unmerged until its contents are reviewed and reconciled; do not count it as a completed change.
 5. Include this report in WP-0.12 final evidence.
+
+## 7. WP-0.11 approval and acceptance update — 2026-11-29
+
+LAEV approved the exact change-control procedure v0.1.0. Approval and conditional acceptance are recorded in `ERX-WP-0.11-LAEV-APPROVAL-AND-ACCEPTANCE-001` v1.0.0. Change-log entry ERX-CHG-2026-018 records the decision. WP-0.11 is conditionally accepted for documentary procedure and historical reconciliation. PR #39 remains OPEN, independent review remains NOT_ASSIGNED, and live branch protection/access/backup controls remain unverified.
 
 ---
 End of reconciliation.

@@ -81,7 +81,7 @@ No agent-availability output may be counted as a call-stage output.
 Acceptance test: run full lifecycle and every early-close branch; enumerate outputs by type.
 
 ### INV-10 — UTXO-02 requires actual operator protocol
-UTXO-02 exists only if an institutionally authorized operator actually answered, identified themselves, completed the configured initial protocol and began caller intake.
+UTXO-02 is created atomically when an identified, institutionally authorized operator accepts the call and consumes UTXO-01. The initial protocol and development events are recorded against the active UTXO-02.
 Acceptance test: no-answer, wrong operator, incomplete greeting or no intake cannot create UTXO-02.
 
 ### INV-11 — UTXO-03 is terminal and unique
@@ -89,7 +89,7 @@ Once communication closure is committed, the call cannot transition back to an a
 Acceptance test: duplicate close with new event ID, post-close protocol completion and post-close ordinary event are rejected.
 
 ### INV-12 — Early closure does not fabricate protocol
-If communication closes before operator protocol completion, phase 2 is NOT_REACHED, UTXO-02 does not exist, and the closure path records only events that actually occurred.
+If communication closes before operator acceptance, UTXO-02 does not exist and OTS-02 is NOT_REACHED. If the operator accepted but initial protocol was interrupted, UTXO-02 exists and is consumed by closure; OTS-02 is ACCEPTED_PROTOCOL_INCOMPLETE.
 Acceptance test: close from RECEIVED and TRANSFER_ACCEPTED; verify no phase-02 output and explicit NOT_REACHED evidence.
 
 ### INV-13 — Communication closure is not incident closure
@@ -143,7 +143,7 @@ Failure or delay in timestamp submission/confirmation cannot prevent emergency a
 Acceptance test: simulate OTS outage throughout a full call lifecycle; call transitions complete and outbox remains pending/retriable.
 
 ### INV-24 — Three evidence phases are distinct
-The phase evidence slots are OTS-01, OTS-02 and OTS-03. OTS-02 must explicitly represent COMPLETED or NOT_REACHED. The manifest timing and finality of OTS-01 remain subject to ERX-D-01.
+The phase evidence slots are OTS-01 for receipt, OTS-02 for operator acceptance plus initial protocol, and OTS-03 for development/closure. OTS-02 status is COMPLETED, ACCEPTED_PROTOCOL_INCOMPLETE or NOT_REACHED according to actual events.
 Acceptance test: inspect all branches and verify one unambiguous commitment record per phase according to the finally approved sealing rule.
 
 ## 7. Recovery, concurrency and provenance invariants

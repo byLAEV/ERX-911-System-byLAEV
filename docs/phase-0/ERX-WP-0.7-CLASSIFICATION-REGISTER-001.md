@@ -4,16 +4,16 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-CLASSIFICATION-REGISTER-001 |
-| Version | 0.2.0 |
+| Version | 0.2.1 |
 | Status | WORKING CLASSIFICATION — CLAUSE-LEVEL REVIEW PENDING |
-| Date | 2026-11-25 |
+| Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
-| Snapshot | 82 source candidates; 26 columns; source CSV blob 703567101acf1634e8791ab9a9ccb3aa82ef786f |
+| Snapshot | 85 source candidates; 26 columns; source CSV blob 7e2d0a0d503b912eb29f764f3679797e0d45abb9 |
 | Method | ERX-REQUIREMENTS-METHOD-001 v1.0.0 |
 
 ## 1. Control and conflict correction
 
-This revision replaces the stale 65-candidate scope in v0.1.0. It is generated from the canonical source-candidate register, which currently contains 82 unique IDs. The 107-record individual-identification register is a linked companion and is not counted as 107 additional source candidates.
+This revision replaces the stale 65-candidate scope in v0.1.0. It is generated from the canonical source-candidate register, which currently contains 85 unique IDs. The 110-record individual-identification register is a linked companion and is not counted as 107 additional source candidates.
 
 Classification labels below are copied from the current canonical register; they are not independently approved. Modality remains provisional until exact source passages are reviewed. Candidate statements remain EXTRACTED — REVIEW PENDING / NOT_APPROVED.
 
@@ -104,6 +104,10 @@ Classification labels below are copied from the current canonical register; they
 | ERX-REQ-OPS-0005 | During ERX unavailability, where technically possible, events are retained in a durable protected local queue; recovery preserves original event time, recovery time and commitment-generation time separately. | PDF p.24, §16.8 | OPERATIONAL | DATA_AND_RECORDS;SECURITY | EXTRACTED | MODALITY_UNRESOLVED — The candidate was added during later extraction and its evidence summary does not preserve the exact normative modal. Do not infer mandatory force from the requirement-like wording. | NOT_ASSESSED — WP-0.7.6 | CLASSIFIED — WP-0.7.4 / REVIEW PENDING |
 | ERX-REQ-BOUND-0001 | ERX does not replace the emergency number, telephone network, dispatch system, professional judgment of agents or public-authority competencies; each installation retains institutional independence and legal responsibilities. | PDF p.28, §20 | ARCHITECTURAL | GOVERNANCE;OPERATIONAL | EXTRACTED | MODALITY_UNRESOLVED — The candidate was added during later extraction and its evidence summary does not preserve the exact normative modal. Do not infer mandatory force from the requirement-like wording. | NOT_ASSESSED — WP-0.7.6 | CLASSIFIED — WP-0.7.4 / REVIEW PENDING |
 
+| ERX-REQ-OPS-0006 | Storage failure handling must include persistence, backup and recovery mechanisms; an event must not be represented as permanently recorded before storage confirmation. | PDF p.25, §16.9 | OPERATIONAL | DATA_AND_RECORDS | EXTRACTED | MANDATORY_CANDIDATE — exact source fidelity reviewed in WP-0.7.5; candidate remains NOT_APPROVED. | OPERATIONAL_CONTROL | CLASSIFIED — WP-0.7.4 / REVIEW PENDING |
+| ERX-REQ-AVAIL-0003 | Agent availability is an independent state cycle, related to call states by identity, assignment and session references; the call's UTXO 03 must not substitute for the agent-availability UTXO. | PDF pp.4–5, §3.1 | FUNCTIONAL | DESIGN | EXTRACTED | MANDATORY_CANDIDATE — exact source fidelity reviewed in WP-0.7.5; state vocabulary and transitions remain unspecified; candidate remains NOT_APPROVED. | ARCHITECTURAL_CONSTRAINT | CLASSIFIED — WP-0.7.4 / REVIEW PENDING |
+| ERX-REQ-INV-0005 | Recovery must not restore a consumed communication state as spendable or active; continuity is reconstructed through new states linked to prior events, not by reusing consumed UTXOs. | PDF pp.9–10, §§5–6 | SECURITY | RECOVERY; TRANSACTIONAL | EXTRACTED | MANDATORY_CANDIDATE — exact source fidelity reviewed in WP-0.7.5; backup rollback safeguards remain unspecified; candidate remains NOT_APPROVED. | RECOVERY_INVARIANT | CLASSIFIED — WP-0.7.4 / REVIEW PENDING |
+
 ## 3. Review boundaries
 - Primary type and secondary tags remain working taxonomy assignments.
 - Source modality is not accepted merely because a normalized statement contains requirement-like language.
@@ -112,3 +116,8 @@ Classification labels below are copied from the current canonical register; they
 
 ---
 End of reconciled classification snapshot.
+
+
+## Unified reconciliation addendum — 2026-11-28
+
+Three candidates restored from PR #3 have been added to the working classification snapshot. Their primary and secondary classifications are copied from the canonical traceability register; they remain candidates and their phase allocations are pending WP-0.7.10. Exact source fidelity is recorded separately in the WP-0.7.5 review matrix; no baseline approval is implied.

@@ -1,12 +1,12 @@
 # ERX-PHASE-0-COMPLIANCE-REPORT-001
-## Final Compliance Audit and Readiness Determination
+## Final Phase 0 Compliance Review and Closure Determination
 
 | Field | Value |
 |---|---|
 | Document ID | ERX-PHASE-0-COMPLIANCE-REPORT-001 |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Date | 2026-11-29 |
-| Status | FINAL AUDIT DETERMINATION — PHASE 0 NOT READY FOR CLOSURE |
+| Status | FINAL PROJECT-LEVEL DETERMINATION — PHASE 0 COMPLETED / ACCEPTED WITH CONTROLLED DEFERRALS |
 | Authority | LAEV |
 | Baseline | main after WP-0.11 conditional documentary acceptance; current snapshot 2026-11-29 |
 
@@ -170,3 +170,69 @@ This is a final audit determination of the currently verifiable repository state
 
 ---
 End of final audit determination.
+
+
+## 11. Final Phase 0 closure addendum — 2026-11-29 (CONTROLLING)
+
+### 11.1 Governing criterion and reconciliation
+
+This addendum supersedes every earlier preliminary or “not ready for closure” determination in this report. The earlier v0.3.0 assessment applied institutional, independent-review, risk-acceptance and operational-readiness gates as if they were unconditional Phase 0 exit criteria. Re-reading ERX-ROADMAP-001 v1.0 and the Phase 0 Workplan shows that the Phase 0 advancement criterion is to identify, classify and link existing requirements to a documentary source or a clearly identified decision. The Workplan also permits open items to be carried forward when classified and documented with an accountable project authority, impact, mitigation and receiving phase. Open items must remain visibly OPEN.
+
+This final determination applies that Phase 0-specific criterion. It does not waive or close any later-phase technical or institutional condition.
+
+### 11.2 Reverified canonical populations
+
+- Five supplied foundational PDFs are archived; their SHA-256 identities match the accepted source baseline.
+- ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED within the inspected source/repository scope. ERX-CONSENSUS-001 v0.1 remains a proposal for review.
+- Requirements: 85 unique source candidates; source fidelity 85/85 VERIFIED.
+- Individual requirements: 110 unique records; all 85 parents represented; zero orphan parent references; child semantic review 110/110 VERIFIED.
+- ADR register: eight decisions, ADR-001–ADR-008, ADOPTED_SCOPE_LIMITED.
+- Dependency map: 152 tokens; 146 semantic dispositions approved by LAEV on 2026-11-29; six earlier cycle dispositions retained; receiving-gate evidence remains pending.
+- Risk register: 88 records; all 88 OPEN; all 88 likelihood values NOT_ASSESSED. The 79 gap risks have a LAEV-approved provisional qualitative rating baseline and recorded mitigations/closure conditions/receiving-phase routes. Nine residual WP-0.8 risks now have explicit required role, impact domain, assessment boundary, receiving phase and review requirement; none is closed.
+- Governance: WP-0.10 governance model, RACI, approval classes and appointment-control register approved. Institutional/functional appointments and independent reviewer remain unassigned.
+- Change control: WP-0.11 procedure v0.1.0 approved; PR #39 remains OPEN/unmerged and excluded from accepted main history.
+- Repository: recursive main tree non-truncated, 208 entries. Document catalogue: 112 records, 112 unique IDs, 109 unique active paths, all active paths present, no duplicate active IDs or paths.
+- The repository snapshot does not prove live branch protection, complete access-roster reconciliation, license, backup/restore, independent review or institutional authorization.
+
+### 11.3 Phase 0 exit-criteria determination
+
+| Criterion | Final result |
+|---|---|
+| Sources inventoried/preserved or identified missing | SATISFIED WITH LIMITATION — five verified sources; missing proposal and proposal-for-review explicitly recorded |
+| Document hierarchy and subject-matter authority | SATISFIED — WP-0.3 |
+| Document identity, versioning and statuses | SATISFIED — WP-0.4 and approved WP-0.11 procedure |
+| Repository, access model and change control | SATISFIED WITH LIMITATIONS — governance approved; live controls deferred |
+| Master index and catalogue | SATISFIED — structural snapshot verified |
+| Requirements identified, classified and source-linked | SATISFIED — 85/85 source candidates, 110/110 child semantic records verified |
+| Architecture decisions, including limited/deferred decisions | SATISFIED — eight ADOPTED_SCOPE_LIMITED ADRs |
+| Risks/dependencies inventoried with mitigations and receiving routes | SATISFIED FOR DOCUMENTARY CONTROL — 88 risks remain OPEN; receiving gates pending |
+| Governance, review and approval defined | SATISFIED WITH LIMITATIONS — role model approved; appointments and independent reviewer pending |
+| Documentary continuity | SATISFIED WITH LIMITATIONS — approved procedure and history; PR #39 remains unmerged |
+| Compliance report and closure record | SATISFIED — this report, deferral register and closure record published |
+| LAEV Phase 0 closure decision | SATISFIED — explicit instruction dated 2026-11-29 recorded in the closure record |
+| Separate Phase 1 authorization | NOT GRANTED — requires a separate express decision |
+
+### 11.4 Controlled deferrals
+
+Ten deferral categories, their accountable project authority, required receiving role, receiving phase/gate and closure evidence are recorded in ERX-PHASE-0-OPEN-ITEM-DEFERRAL-REGISTER-001 v1.0.0.
+
+The material deferrals are: normative approval of the requirement candidates; closure of 79 gap risks; treatment of nine residual risks; receiving-gate evidence for 146 semantic dependency dispositions; missing ERX-IMPL-PROPOSAL-001; review/exclusion of ERX-CONSENSUS-001; institutional and functional appointments; independent technical review; live repository safeguards; and disposition of open PR #39.
+
+LAEV remains accountable for project-level sequencing. A role-only owner is not a personal appointment. Institutional/legal/privacy and residual-risk acceptance decisions remain with competent authorities. No risk is accepted or closed by this report.
+
+### 11.5 Final determination
+
+**WP-0.12: COMPLETED / ACCEPTED — 2026-11-29.**
+
+**PHASE 0: COMPLETED / ACCEPTED — 2026-11-29, WITH CONTROLLED DEFERRALS.**
+
+This is a project-level documentary/governance closeout only. It is not an independent audit opinion, institutional certification, legal or regulatory approval, production-readiness assessment or authorization to operate ERX in a live 911 environment.
+
+**PHASE 1: NOT AUTHORIZED.** A separate explicit LAEV decision is required.
+
+Controlling records:
+- docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md v1.0.0.
+- docs/reports/ERX-PHASE-0-OPEN-ITEM-DEFERRAL-REGISTER-001.md v1.0.0.
+- WORKPLAN-PHASE-0.md and the canonical registers identified in the closure record.
+
+This addendum is the controlling final determination; prior v0.3.0 “NOT READY FOR CLOSURE” statements are retained only as historical audit findings and are superseded.

@@ -351,13 +351,13 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 **Current baseline:** 88 risks (9 WP-0.8 residual + 79 WP-0.7 gap risks); all 88 remain OPEN. Severity/priority baseline for 79 gap risks is LAEV-approved; likelihood remains NOT_ASSESSED. There are 152 dependency tokens: 6 cycle tokens already dispositioned and 146 remaining tokens individually proposed as 59 cross-phase, 71 same-phase and 16 external/non-gap references. The 146 proposals await LAEV approval; receiving-phase evidence, institutional appointments, residual-risk authority and independent review remain open. No mitigation effectiveness, probability, institutional acceptance or production readiness is claimed.
 
-**Acceptance:** ANALYTICAL/DOCUMENTARY DRAFT COMPLETE — FINAL WP-0.9 ACCEPTANCE NOT ISSUED. Remaining gates: LAEV semantic decision; receiving-phase contract/gate confirmation; institutional appointments and control evidence or authorized deferrals; risk acceptance by competent authorities; independent review; passing validators on final head; signed acceptance record.
+**Acceptance:** CONDITIONALLY ACCEPTED — DOCUMENTARY SCOPE ONLY, by LAEV's explicit authorization on 2026-11-29. The conditional acceptance record is `docs/phase-0/ERX-WP-0.9-CONDITIONAL-ACCEPTANCE-RECORD-001.md`. The 146 semantic dispositions are approved; the 88 risks remain OPEN; likelihood remains NOT_ASSESSED; receiving-phase evidence, institutional appointments/control evidence, competent residual-risk acceptance and independent review remain open. No operational authorization or Phase 1 release.
 
 **Dependencies:** WP-0.6, WP-0.7 and WP-0.8 — COMPLETED / ACCEPTED within their recorded boundaries.
 
 ### WP-0.10 — Governance and Responsibilities
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_PROGRESS — governance model and role-based RACI drafted; LAEV approval and independent review remain pending.
+**Execution status:** IN_REVIEW — governance model, role-based RACI, explicit appointment-control register and acceptance-readiness assessment prepared; exact-version LAEV approval remains pending.
 
 **Activities**
 - [x] 0.10.1 Define the ERX governance model.
@@ -372,8 +372,8 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.10.10 Define handling of comments.
 - [x] 0.10.11 Build the responsibility matrix.
 
-**Deliverables:** `docs/governance/ERX-GOVERNANCE-MODEL-001.md` v0.1.0 (CONTROLLED WORKING BASELINE — LAEV REVIEW REQUIRED) and `registers/governance-raci.csv` (role-based; no individual/institution appointments implied).  
-**Acceptance:** DRAFTED, NOT YET ACCEPTED. Authority boundaries, functional roles, approval classes, review/comment workflow and role-based RACI are documented. LAEV approval, independent reviewer appointment/review, and institutional role appointments remain open. No institutional authority or independent assurance is claimed.  
+**Deliverables:** `docs/governance/ERX-GOVERNANCE-MODEL-001.md` v0.1.0 (CONTROLLED WORKING BASELINE — LAEV REVIEW REQUIRED); `registers/governance-raci.csv`; `docs/phase-0/ERX-WP-0.10-ROLE-APPOINTMENT-REGISTER-001.md` v1.0.0; and `docs/phase-0/ERX-WP-0.10-ACCEPTANCE-READINESS-REPORT-001.md` v1.0.0.  
+**Acceptance:** READY FOR LAEV DOCUMENTARY REVIEW — NOT YET ACCEPTED. Role definitions, authority boundaries, approval classes, review/comment workflow, role-based RACI and appointment evidence requirements are documented. Individual/institution appointments remain unassigned or not evidenced; independent reviewer not assigned; no institutional authority or independent assurance is claimed.  
 **Dependencies:** WP-0.1, WP-0.3, and WP-0.7 through WP-0.9.
 
 ### WP-0.11 — Version Planning and Control

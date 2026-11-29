@@ -148,8 +148,8 @@ A draft, repository commit or completed checklist alone is not acceptance. Indep
 | Phase 1 authorization and initiation | COMPLETED | Initiation record |
 | WP-1.1 UTXO definition | IN_PROGRESS | UTXO model specification |
 | WP-1.2 State machines | IN_PROGRESS | State-machine specification |
-| WP-1.3 Transition catalogue | NOT_STARTED | Transition catalogue |
-| WP-1.4 Special scenarios | NOT_STARTED | Exception specification |
-| WP-1.5 Invariants | NOT_STARTED | Invariant specification |
+| WP-1.3 Transition catalogue | DRAFTED — REVIEW REQUIRED | ERX-TRANSITIONS-001 v0.1.0 |
+| WP-1.4 Special scenarios | DRAFTED — REVIEW REQUIRED | ERX-EXCEPTIONS-001 v0.1.0 |
+| WP-1.5 Invariants | DRAFTED — REVIEW REQUIRED | ERX-INVARIANTS-001 v0.1.0 |
 
 **Phase 1 status: IN_PROGRESS.** No Phase 1 completion or Phase 2 authorization is claimed.

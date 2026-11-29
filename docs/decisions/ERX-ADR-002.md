@@ -2,10 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
-| Status | PENDING — LAEV ONLINE/OFFLINE FLOW CLARIFIED; FORMAL DECISION PENDING |
+| Version | 0.4.0 |
+| Status | ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
+
+
+## Formal decision
+LAEV authorized adoption of the recommended direction for this ADR on 2026-11-29. This adoption approves the architectural direction and stated boundaries in this version; it does not approve deferred implementation profiles, production deployment, institutional certification or any detail explicitly left for a later work package.
 
 ## 1. Governing requirement
 Operator availability is a separate UTXO lifecycle from the three UTXOs and three OTS commitments belonging to each call. UTXO-03 closes the conversation; it does not automatically make the operator available.
@@ -36,7 +40,7 @@ After closure, only an explicit ONLINE choice plus institutional readiness can i
 3. Binary status without a single-use UTXO — rejected for the ERX allocation path because it cannot itself prevent double assignment.
 
 ## 5. Decision status
-**PENDING.** The lifecycle requirements are clarified; state vocabulary, credential authority, lease/expiry and recovery semantics remain to be formally approved.
+**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** The lifecycle requirements are clarified; state vocabulary, credential authority, lease/expiry and recovery semantics remain to be formally approved.
 
 ## 6. Dependencies
 ADR-001 defines call closure. ADR-004 authenticates the operator and status event. ADR-005 addresses inter-center assignment. ADR-006 protects consumed availability during recovery. ADR-007 verifies availability separately from call evidence.
@@ -50,5 +54,7 @@ ADR-001 defines call closure. ADR-004 authenticates the operator and status even
 - 2026-11-29 — v0.1.0 initial draft.
 - 2026-11-29 — v0.2.0 prior interpretation.
 - 2026-11-29 — v0.3.0 explicitly requires operator ONLINE/OFFLINE selection and fresh availability UTXO only for eligible ONLINE operators.
+
+- 2026-11-29 — v0.4.0 adopted by LAEV, scope-limited; deferred specifications remain open.
 
 ---

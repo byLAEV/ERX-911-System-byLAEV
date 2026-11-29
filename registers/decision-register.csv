@@ -1,0 +1,9 @@
+decision_id,title,status,decision_authority,source_candidate,version
+ERX-ADR-001,"Communication state machine",PENDING,LAEV,ERX-DEC-CAND-001,0.1.0
+ERX-ADR-002,"Independent agent availability lifecycle",PENDING,LAEV,ERX-DEC-CAND-002,0.1.0
+ERX-ADR-003,"Event manifest and UTXO data boundary",PENDING,LAEV,ERX-DEC-CAND-003,0.1.0
+ERX-ADR-004,"Digital signatures and trust",PENDING,LAEV,ERX-DEC-CAND-004,0.1.0
+ERX-ADR-005,"Cross-center coordination and transfer authority",PENDING,LAEV,ERX-DEC-CAND-005,0.1.0
+ERX-ADR-006,"Recovery and monotonic state history",PENDING,LAEV,ERX-DEC-CAND-006,0.1.0
+ERX-ADR-007,"Independent verifier trust boundary",PENDING,LAEV,ERX-DEC-CAND-007,0.1.0
+ERX-ADR-008,"Operational consensus status",PENDING,LAEV,ERX-DEC-CAND-008,0.1.0

@@ -8,7 +8,7 @@ from erx_utxo import ERXUTXOEngine, TransitionError
 
 class UTXOTests(unittest.TestCase):
     def setUp(self):
-        self.e = ERXUTXOEngine()
+        self.e = ERXUTXOEngine(allow_unsafe_test_authorizations=True)
 
     def tearDown(self):
         self.e.close()
@@ -35,6 +35,19 @@ class UTXOTests(unittest.TestCase):
             protocol_id="911-INITIAL-01", greeting_completed=True,
             intake_started=True,
         )
+
+    def test_production_mode_fails_closed_without_cryptographic_authority(self):
+        production = ERXUTXOEngine()
+        try:
+            with self.assertRaises(TransitionError):
+                production.receive_call(
+                    event_id="no-auth", call_id="no-auth-call",
+                    endpoint_id="endpoint", destination_id="center",
+                    endpoint_authorized=True, destination_authorized=True,
+                )
+            self.assertEqual([], production.call_utxos("no-auth-call"))
+        finally:
+            production.close()
 
     def test_three_utxo_three_ots_complete_call_lifecycle(self):
         one = self.incoming()
@@ -66,13 +79,13 @@ class UTXOTests(unittest.TestCase):
         self.assertEqual(3, three["phase"])
         self.assertEqual("COMPLETED", __import__("json").loads(self.e.ots_status("call-1")[1]["manifest_json"])["state"])
 
-    def test_ots01_is_queued_at_incoming_request(self):
+    def test_ots01_is_queued_only_after_final_transfer_outcome(self):
         self.incoming()
+        self.assertEqual([], self.e.ots_status("call-1"))
+        self.accepted()
         ots = self.e.ots_status("call-1")
         self.assertEqual([1], [x["phase"] for x in ots])
-        self.assertEqual("INCOMING_REQUEST_RECEIVED", __import__("json").loads(ots[0]["manifest_json"])["state"])
-        self.accepted()
-        self.assertEqual([1], [x["phase"] for x in self.e.ots_status("call-1")])
+        self.assertEqual("TRANSFER_ACCEPTED", __import__("json").loads(ots[0]["manifest_json"])["state"])
 
     def test_transfer_requires_authorized_destination_acceptance(self):
         one = self.incoming()
@@ -83,7 +96,7 @@ class UTXOTests(unittest.TestCase):
                 destination_acceptance_authorized=False,
             )
         self.assertIsNone(self.e.call_utxos("call-1")[0]["spent_by"])
-        self.assertEqual([1], [x["phase"] for x in self.e.ots_status("call-1")])
+        self.assertEqual([], self.e.ots_status("call-1"))
 
     def test_operator_protocol_requires_transfer_and_required_steps(self):
         self.incoming()
@@ -121,7 +134,8 @@ class UTXOTests(unittest.TestCase):
         self.assertTrue(self.e.call_utxos("call-1")[0]["spent_by"])
         ots = self.e.ots_status("call-1")
         self.assertEqual([1, 2, 3], [x["phase"] for x in ots])
-        self.assertEqual("INCOMING_REQUEST_RECEIVED", __import__("json").loads(ots[0]["manifest_json"])["state"])
+        self.assertEqual("TRANSFER_FAILED_FINAL", __import__("json").loads(ots[0]["manifest_json"])["state"])
+        self.assertEqual("FAILED", __import__("json").loads(ots[0]["manifest_json"])["transfer_state"])
         self.assertEqual("NOT_REACHED", __import__("json").loads(ots[1]["manifest_json"])["state"])
         self.assertEqual("RECEIVED_NOT_TRANSFERRED", __import__("json").loads(ots[2]["manifest_json"])["phase_01"])
         with self.assertRaises(TransitionError):
@@ -254,8 +268,8 @@ class UTXOTests(unittest.TestCase):
     def test_two_database_connections_cannot_double_spend(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "shared.sqlite")
-            first = ERXUTXOEngine(path)
-            second = ERXUTXOEngine(path)
+            first = ERXUTXOEngine(path, allow_unsafe_test_authorizations=True)
+            second = ERXUTXOEngine(path, allow_unsafe_test_authorizations=True)
             try:
                 one = first.receive_call(
                     event_id="shared-receive", call_id="shared-call",
@@ -298,7 +312,10 @@ class UTXOTests(unittest.TestCase):
             event_type="LOCATION_UPDATE", payload={"ref": "private-location"},
         )
         self.assertEqual(1, len(self.e.call_utxos("call-1")))
+        self.assertEqual(0, len(self.e.ots_status("call-1")))
+        self.accepted()
         self.assertEqual(1, len(self.e.ots_status("call-1")))
+        self.assertEqual(1, len(self.e.call_utxos("call-1")))
 
     def test_call_log_is_immutable_after_closure(self):
         self.accepted()
@@ -366,7 +383,7 @@ class UTXOTests(unittest.TestCase):
     def test_persistent_database_reopens_with_spent_state(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "erx.sqlite")
-            first = ERXUTXOEngine(path)
+            first = ERXUTXOEngine(path, allow_unsafe_test_authorizations=True)
             one = first.receive_call(
                 event_id="receive-persist", call_id="persisted",
                 endpoint_id="911-main", destination_id="center-A",
@@ -377,7 +394,7 @@ class UTXOTests(unittest.TestCase):
                 previous=one["utxo"], destination_acceptance_authorized=True,
             )
             first.close()
-            second = ERXUTXOEngine(path)
+            second = ERXUTXOEngine(path, allow_unsafe_test_authorizations=True)
             try:
                 self.assertTrue(second.call_utxos("persisted")[0]["spent_by"])
                 self.assertEqual([1], [x["phase"] for x in second.ots_status("persisted")])
@@ -389,6 +406,167 @@ class UTXOTests(unittest.TestCase):
             finally:
                 second.close()
 
+
+    def test_closed_call_rejects_new_close_event_without_mutation(self):
+        self.accepted()
+        two = self.protocol()
+        self.e.close_call(
+            event_id="close-once", call_id="call-1", previous=two["utxo"],
+            actor_id="operator-7", actor_authorized=True,
+            closure_event="OPERATOR_ENDED_CALL",
+        )
+        before_events = self.e.call_events("call-1")
+        before_utxos = self.e.call_utxos("call-1")
+        before_ots = self.e.ots_status("call-1")
+        with self.assertRaisesRegex(TransitionError, "already terminally closed"):
+            self.e.close_call(
+                event_id="close-again", call_id="call-1",
+                previous=two["utxo"], actor_id="operator-7",
+                actor_authorized=True, closure_event="SECOND_CLOSE",
+            )
+        self.assertEqual(before_events, self.e.call_events("call-1"))
+        self.assertEqual(before_utxos, self.e.call_utxos("call-1"))
+        self.assertEqual(before_ots, self.e.ots_status("call-1"))
+
+    def test_busy_agent_cannot_be_made_available_again(self):
+        self.e.set_agent_availability(
+            agent_id="operator-7", online=True,
+            institution_confirmed_ready=True,
+        )
+        self.e.assign_agent(agent_id="operator-7", assignment_id="assign-once")
+        with self.assertRaisesRegex(TransitionError, "BUSY agent"):
+            self.e.set_agent_availability(
+                agent_id="operator-7", online=True,
+                institution_confirmed_ready=True,
+            )
+        with self.assertRaises(TransitionError):
+            self.e.assign_agent(agent_id="operator-7", assignment_id="assign-twice")
+
+    def test_concurrent_agent_assignment_has_one_winner(self):
+        self.e.set_agent_availability(
+            agent_id="operator-7", online=True,
+            institution_confirmed_ready=True,
+        )
+        barrier = threading.Barrier(8)
+        outcomes = []
+        lock = threading.Lock()
+        def attempt(index):
+            barrier.wait()
+            try:
+                self.e.assign_agent(
+                    agent_id="operator-7", assignment_id=f"parallel-{index}"
+                )
+                result = "accepted"
+            except TransitionError:
+                result = "rejected"
+            with lock:
+                outcomes.append(result)
+        workers = [threading.Thread(target=attempt, args=(i,)) for i in range(8)]
+        for worker in workers:
+            worker.start()
+        for worker in workers:
+            worker.join(timeout=10)
+        self.assertTrue(all(not worker.is_alive() for worker in workers))
+        self.assertEqual(1, outcomes.count("accepted"))
+        self.assertEqual(7, outcomes.count("rejected"))
+
+    def test_payload_cannot_override_operator_authority_fields(self):
+        self.accepted()
+        self.e.complete_operator_protocol(
+            event_id="safe-payload", call_id="call-1", actor_id="real-operator",
+            actor_authorized=True, operator_name="Verified Operator",
+            protocol_id="911-INITIAL-01", greeting_completed=True,
+            intake_started=True,
+            payload={"actor_id": "attacker", "protocol_id": "FAKE"},
+        )
+        import json
+        stored = json.loads(self.e.call_events("call-1")[-1]["payload"])
+        self.assertEqual("real-operator", stored["actor_id"])
+        self.assertEqual("911-INITIAL-01", stored["protocol_id"])
+
+    def test_payload_cannot_override_closure_authority_fields(self):
+        self.accepted()
+        two = self.protocol()
+        self.e.close_call(
+            event_id="safe-close", call_id="call-1", previous=two["utxo"],
+            actor_id="real-operator", actor_authorized=True,
+            closure_event="OPERATOR_ENDED_CALL",
+            payload={"actor_id": "attacker", "closure_event": "FAKE"},
+        )
+        import json
+        stored = json.loads(self.e.call_events("call-1")[-1]["payload"])
+        self.assertEqual("real-operator", stored["actor_id"])
+        self.assertEqual("OPERATOR_ENDED_CALL", stored["closure_event"])
+
+
+    def test_ots01_commits_only_after_successful_transfer_outcome(self):
+        one = self.incoming()
+        self.assertEqual([], self.e.ots_status("call-1"))
+        accepted = self.accepted(incoming=one)
+        status = self.e.ots_status("call-1")
+        self.assertEqual(1, len(status))
+        self.assertEqual("PENDING", status[0]["status"])
+        import json
+        manifest = json.loads(status[0]["manifest_json"])
+        self.assertEqual("ACCEPTED", manifest["transfer_state"])
+        self.assertEqual(accepted["event"]["event_hash"], manifest["acceptance_event"]["event_hash"])
+
+    def test_ots01_commits_final_failed_transfer_without_fabricating_success(self):
+        one = self.incoming()
+        result = self.e.finalize_transfer_failure(
+            event_id="fail-final", call_id="call-1", previous=one["utxo"],
+            reason_code="DESTINATION_UNAVAILABLE",
+            payload={"fallback_reference": "institutional-fallback-001"},
+        )
+        status = self.e.ots_status("call-1")
+        self.assertEqual(1, len(status))
+        import json
+        manifest = json.loads(status[0]["manifest_json"])
+        self.assertEqual("FAILED", manifest["transfer_state"])
+        self.assertEqual("TRANSFER_FAILED_FINAL", manifest["state"])
+        self.assertTrue(self.e.call_utxos("call-1")[0]["spent_by"])
+        self.assertEqual("TRANSFER_FAILED_FINAL", result["state"])
+        with self.assertRaises(TransitionError):
+            self.e.accept_transfer(
+                event_id="accept-after-final-failure", call_id="call-1",
+                previous=one["utxo"], destination_acceptance_authorized=True,
+            )
+
+    def test_ots01_manifest_is_stable_on_idempotent_accept_retry(self):
+        one = self.incoming()
+        first = self.accepted(incoming=one)
+        second = self.e.accept_transfer(
+            event_id="accept-1", call_id="call-1", previous=one["utxo"],
+            destination_acceptance_authorized=True,
+            payload={"route_id": "regional-route-A"},
+        )
+        self.assertEqual(first, second)
+        self.assertEqual(1, len(self.e.ots_status("call-1")))
+
+
+    def test_ots01_and_transfer_authority_fields_cannot_be_overridden(self):
+        one = self.e.receive_call(
+            event_id="protected-ingress", call_id="protected-call",
+            endpoint_id="official-endpoint", destination_id="official-destination",
+            endpoint_authorized=True, destination_authorized=True,
+            payload={"endpoint_id": "attacker-endpoint",
+                     "destination_id": "attacker-destination"},
+        )
+        self.assertEqual([], self.e.ots_status("protected-call"))
+        accepted = self.e.accept_transfer(
+            event_id="protected-accept", call_id="protected-call",
+            previous=one["utxo"], destination_acceptance_authorized=True,
+            payload={"destination_acceptance": "FORGED"},
+        )
+        import json
+        ingress = json.loads(self.e.call_events("protected-call")[0]["payload"])
+        acceptance = json.loads(self.e.call_events("protected-call")[1]["payload"])
+        self.assertEqual("official-endpoint", ingress["endpoint_id"])
+        self.assertEqual("official-destination", ingress["destination_id"])
+        self.assertEqual("AUTHENTICATED", acceptance["destination_acceptance"])
+        manifest = json.loads(self.e.ots_status("protected-call")[0]["manifest_json"])
+        self.assertEqual("ACCEPTED", manifest["transfer_state"])
+        self.assertEqual(accepted["event"]["event_hash"], manifest["acceptance_event"]["event_hash"])
 
 if __name__ == "__main__":
     unittest.main()

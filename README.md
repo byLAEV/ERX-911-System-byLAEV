@@ -133,6 +133,19 @@ The WP-0.8 acceptance record reports a regression suite of **25 test methods** a
 
 The recorded tests cover the normal call lifecycle, early disconnects, single-spend and replay rejection, idempotency, concurrent spend attempts, persistence, event-log closure behavior, pending OTS behavior and the separate availability lifecycle. Passing prototype tests demonstrate the tested behavior in this reference environment; they do not establish production readiness or institutional interoperability.
 
+## 4A. Installable product module: UTXO-01 + OTS-01
+
+The laboratory branch packages the first commercial module as `erx-utxo-ots` (version 0.1.0):
+
+- UTXO-01 single-use incoming-call transfer authorization.
+- OTS-01 phase-1 JSON commitment, created only after a final accepted or failed transfer outcome.
+- Optional `erx-ots stamp` and `erx-ots verify` commands backed by the OpenTimestamps client.
+- Python package metadata in `pyproject.toml`; core runtime uses the standard library.
+
+Install from the repository root with `python -m pip install .`. Install the optional timestamp client with `python -m pip install '.[ots]'`. See [the product specification](docs/product/ERX-UTXO-01-OTS-01-PRODUCT-001.md).
+
+**Commercial boundary:** this is an installable reference module, not yet a production-ready emergency-services product. Institutional authorization booleans remain test seams and must be replaced by a formally approved credential/signature adapter before deployment. OpenTimestamps is asynchronous and never blocks emergency handling. OTS proves temporal commitment, not the truth or authority of a call record.
+
 ## 5. Repository guide
 
 | Path | Contents |
@@ -196,3 +209,12 @@ ERX is part of the broader research direction **911 — Sistema de Doble Gasto**
 ---
 
 *This README describes the repository's documented design and current reference implementation. It does not expand the authority, acceptance scope or operational status of any project document.*
+
+## Institutional authorization and release artifacts
+
+The package now includes an Ed25519 institutional-grant verifier. Production mode is fail-closed: boolean authorization flags are accepted only when the engine is explicitly created with `allow_unsafe_test_authorizations=True` for isolated tests. Production must configure issuer trust roots and pass signed, scoped grants. See [the security specification](docs/security/ERX-INSTITUTIONAL-AUTH-ED25519-001.md).
+
+Version tags matching `v*` trigger the release workflow. It installs the package, runs the complete test suite, builds a wheel and source distribution, and attaches both plus `SHA256SUMS.txt` to the GitHub Release. A release is not created by ordinary branch commits.
+
+A real OpenTimestamps proof still requires stamping the actual canonical ERX manifest with the OTS client and later independently verifying the resulting `.ots` file. A synthetic CI run or a pending outbox record is not a Bitcoin anchor.
+

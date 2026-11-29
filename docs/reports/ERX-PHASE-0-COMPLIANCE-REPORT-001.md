@@ -100,7 +100,7 @@ The Phase 0 exit criteria are **not yet satisfied**. In particular:
 - Risk/dependency completeness and accountable named owners/competent acceptance authorities are not demonstrated by documentary role definitions alone.
 - Institutional appointments, privacy/legal/regulatory authority, 911 service ownership and independent review remain unassigned or unevidenced.
 - Repository access reconciliation, branch protection enforcement and independent backup/restore remain unverified.
-- The master index/document register must be checked against the exact current recursive tree after IDX-115 and the WP-0.12 updates.
+- Current master-index/document-register structural comparison: PASS for the checked snapshot (non-truncated tree, 208 entries; 112 unique catalogue IDs; 109 unique active paths; all active paths present; zero duplicate IDs/paths). This does not establish semantic completeness or external assurance.
 - Open requirements/gaps and architecture decisions must remain explicitly routed; a recorded deferral is not closure without a competent authority, accountable owner, impact, mitigation, review date and fallback.
 - PR #39 remains open and excluded from the accepted main history.
 

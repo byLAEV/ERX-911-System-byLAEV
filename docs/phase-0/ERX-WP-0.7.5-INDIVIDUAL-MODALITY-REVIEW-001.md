@@ -27,7 +27,7 @@ This record documents independent child-level verification of all 107 individual
 
 | Disposition | Count |
 |---|---:|
-| MANDATORY_CANDIDATE | 95 |
+| MANDATORY_CANDIDATE | 98 |
 | NOT_MANDATORY | 11 |
 | RECOMMENDATION_CANDIDATE | 1 |
 | **Total** | **110** |
@@ -65,7 +65,7 @@ No recommendation was promoted to a mandatory candidate. No definition, diagram-
 
 ## 6. Determination
 
-**Individual semantic/modality review COMPLETED — evidence verified.** All 107 child records have been independently checked against exact source evidence. The 95 mandatory candidates, 11 non-mandatory descriptive/derived records and one recommendation are separately classified. Scope/condition checks pass; actor/trigger/outcome is PASS or explicitly justified NOT_APPLICABLE. All candidates and children remain NOT_APPROVED pending the separate baseline approval process.
+**Individual semantic/modality review COMPLETED — evidence verified.** All 110 child records have been independently checked against exact source evidence. The 98 mandatory candidates, 11 non-mandatory descriptive/derived records and one recommendation are separately classified. Scope/condition checks pass; actor/trigger/outcome is PASS or explicitly justified NOT_APPLICABLE. All candidates and children remain NOT_APPROVED pending the separate baseline approval process.
 
 ---
 End of ERX-WP-0.7.5-INDIVIDUAL-MODALITY-REVIEW-001 v1.4.0.

@@ -4,7 +4,7 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-WP-PHASE-1-001 |
-| Version | 1.0.0 |
+| Version | 1.0.2 |
 | Status | APPROVED TO START / IN_PROGRESS |
 | Project | ERX byLAEV — 911 Double-Spend System |
 | Phase | 1 — Normative Closure and State Model |
@@ -34,7 +34,7 @@ This phase is normative and model-defining. It does not authorize production cod
 ## 3. Work packages and deliverables
 
 ### WP-1.1 — Institutional UTXO definition
-**Status:** IN_PROGRESS
+**Status:** IN_REVIEW — INITIAL DRAFT SUBMITTED
 
 Define every Roadmap field and distinguish the event document from the transactional UTXO record.
 
@@ -55,7 +55,7 @@ Required fields:
 Deliverable: `docs/phase-1/ERX-UTXO-ENGINE-001.md` (normative data/consumption model; not software implementation).
 
 ### WP-1.2 — Independent state machines
-**Status:** IN_PROGRESS
+**Status:** IN_REVIEW — INITIAL DRAFT SUBMITTED
 
 Specify two distinct machines.
 
@@ -146,10 +146,36 @@ A draft, repository commit or completed checklist alone is not acceptance. Indep
 | Activity | Status | Exit evidence |
 |---|---|---|
 | Phase 1 authorization and initiation | COMPLETED | Initiation record |
-| WP-1.1 UTXO definition | IN_PROGRESS | UTXO model specification |
-| WP-1.2 State machines | IN_PROGRESS | State-machine specification |
+| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.3 — working draft |
+| WP-1.2 State machines | IN_REVIEW | `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.2 — working draft |
 | WP-1.3 Transition catalogue | NOT_STARTED | Transition catalogue |
 | WP-1.4 Special scenarios | NOT_STARTED | Exception specification |
 | WP-1.5 Invariants | NOT_STARTED | Invariant specification |
 
 **Phase 1 status: IN_PROGRESS.** No Phase 1 completion or Phase 2 authorization is claimed.
+
+
+## 8. Phase 1 execution update — 2026-11-29
+
+A controlled working branch, `phase-1/wp-1.1-wp-1.2-normative-drafts-20261129`, contains the initial WP-1.1 and WP-1.2 draft deliverables:
+
+- `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.0 — WORKING DRAFT / REVIEW REQUIRED.
+- `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.0 — WORKING DRAFT / REVIEW REQUIRED.
+
+WP-1.1 and WP-1.2 are moved to IN_REVIEW because their initial deliverables have been submitted for substantive review. This is not acceptance or approval. Both drafts identify unresolved details and preserve the controlling Phase 1 scope. In particular, WP-1.3 must resolve the UTXO-03 transaction/input mapping when UTXO-01 has already been consumed by transfer acceptance and UTXO-02 was never created.
+
+The update does not modify the approved scope, authorize production implementation, or release WP-1.3/WP-1.4/WP-1.5 dependencies. Phase 1 remains IN_PROGRESS.
+
+The initial review package was revised to v0.1.1 on both deliverables to record drafting provenance and clarify the phase-01 manifest/OTS-01 finalization issue. The unresolved issue is tracked as UTXO-OPEN-09 and remains OPEN. No implementation or acceptance status has changed.
+
+
+### LAEV clarification incorporated — automatic closure and next availability cycle (2026-11-29)
+
+The WP-1.1 and WP-1.2 drafts were advanced to v0.1.2 to reflect the following explicit design clarification:
+
+- The authoritative 911 telephone/communication system's disconnect event automatically triggers call closure; no operator button, manual form or remembered action is required.
+- The closure transition consumes exactly the last active call output: UTXO-01 if the initial operator protocol was never reached, or UTXO-02 if it was reached. It creates UTXO-03 once.
+- Transfer acceptance alone is an event within phase 01; it does not consume UTXO-01.
+- After UTXO-03, the separate agent-availability lifecycle may issue a fresh AGENT_AVAILABLE output for the next waiting-for-call cycle only if the operator remains available and institutional readiness is confirmed. This is not a fourth call UTXO and does not revive a spent output.
+
+WP-1.3 must formalize the authenticated disconnect source, atomic transition, idempotent duplicate-event handling, races, and acceptance tests. This clarification resolves the intended predecessor semantics at the conceptual level; implementation-level verification remains pending. OTS evidence remains asynchronous and must not delay closure or the next eligible availability cycle.

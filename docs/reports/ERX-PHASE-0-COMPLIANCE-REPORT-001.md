@@ -36,7 +36,7 @@ This preliminary report consolidates the evidence visible in WORKPLAN-PHASE-0.md
 | Document hierarchy and subject-matter authority approved | SATISFIED WITH RECORDED LIMITATIONS | WP-0.3 decision record and issue dispositions |
 | Document identification, versioning and statuses defined | PARTIALLY SATISFIED | WP-0.4 approved; project-wide WP-0.11 procedure remains working draft |
 | Repository, access and change control approved | PARTIALLY SATISFIED | WP-0.5 conditional acceptance; live permissions/branch protection not verified; WP-0.11 approval pending |
-| Master index consistent with actual documents | REVALIDATION REQUIRED | WP-0.6 accepted baseline; new governance/change/closure artifacts must be synchronized and checked |
+| Master index consistent with actual documents | SATISFIED AT 2026-11-29 SNAPSHOT | 107 unique index IDs; 104 unique active paths; zero duplicate IDs/active paths; all 104 active paths found in non-truncated main tree; new Phase 0 artifacts catalogued; historical aliases are Git-history-only |
 | Requirements identified and traced to sources | SATISFIED WITH OPEN GAPS | WP-0.7 accepted; 79 gaps remain open and routed to later phases |
 | Architecture decisions recorded, including pending decisions | SATISFIED WITH SCOPE LIMITS | WP-0.8 accepted within its scope; specified production/institutional capabilities deferred |
 | Risks/dependencies have mitigations and owners | NOT SATISFIED | WP-0.9 in progress; risk owners are role-only, 146 dependency semantics open, institutional authority/controls unverified |
@@ -67,3 +67,9 @@ Phase 0 is documentary and governance preparation. It does not authorize detaile
 | Independent reviewer | Independent assurance | NOT_ASSIGNED | — |
 ---
 End of preliminary report
+
+## 8. Repository and catalogue verification update — 2026-11-29
+
+The current main tree was inspected through the recursive Git tree endpoint and reported `truncated=false` with 181 repository files. The canonical document register contains 107 records and 107 unique index IDs. It has 104 active repository paths; all 104 are present in the current tree. There are zero duplicate index IDs and zero duplicate active paths. Historical/superseded IDX-096 and IDX-097 remain as Git-history-only aliases with NOT_APPLICABLE current paths; IDX-099 and IDX-100 are the active controlling records. New WP-0.10, WP-0.11, WP-0.12 and WP-0.1 closeout artifacts are catalogued under IDX-105 through IDX-110.
+
+This satisfies the repository snapshot and catalogue/index consistency checks for WP-0.12. It does not verify GitHub access permissions, branch protection, backup/restore, independent review, institutional controls, or full semantic completeness of all requirements and dependencies.

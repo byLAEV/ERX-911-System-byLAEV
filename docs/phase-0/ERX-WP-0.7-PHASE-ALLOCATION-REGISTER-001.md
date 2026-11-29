@@ -8,7 +8,7 @@
 | Status | PRELIMINARY ALLOCATION — REVIEW PENDING |
 | Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
-| Snapshot | 85 candidates; 26 columns; CSV blob SHA 7e2d0a0d503b912eb29f764f3679797e0d45abb9 |
+| Snapshot | 85 candidates; 26 columns; CSV blob SHA 8775f3cdb5490f8f8af1fb210903e6277360a0d1 |
 
 ## Allocation rule
 Assignments are preliminary planning classifications derived from the subject of each candidate and the approved Roadmap lifecycle. They are not design decisions, phase authorization or approval. Cross-phase dependencies are retained separately. All 85 source candidates now have preliminary primary-phase assignments; the three restored PR #3 candidates were allocated during the unified reconciliation. This does not complete child-level allocation or LAEV acceptance.

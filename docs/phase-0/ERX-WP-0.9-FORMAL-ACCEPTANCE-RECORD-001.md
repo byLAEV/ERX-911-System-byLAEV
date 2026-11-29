@@ -26,8 +26,8 @@ The WP-0.9 documentary package is submitted for formal review. The available rep
 
 ## 3. Exceptions preventing unconditional acceptance
 
-1. LAEV approved the 79 provisional severity/priority classifications as the WP-0.9 baseline on 2026-11-29. Likelihood remains NOT_ASSESSED.
-2. The remaining cross-phase edges and non-gap prerequisite/external references require semantic review.
+1. LAEV approved the 79 severity/provisional-priority classifications as the WP-0.9 baseline on 2026-11-29. The rating-approval gate is SATISFIED. Likelihood remains NOT_ASSESSED.
+2. OPEN — 146 remaining dependency tokens require semantic review: 55 cross-phase candidates and 91 same-phase/non-gap references.
 3. Actual institutional execution owners and risk-accepting authorities have not been appointed in the repository evidence.
 4. Institutional control evidence and independent external assurance are not supplied.
 5. Likelihood remains NOT_ASSESSED due to lack of operational evidence.

@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Work package | WP-0.9 — Risk and Dependency Register |
-| Version | 0.1.0 |
-| Status | WORKING DRAFT — WP-0.9 IN PROGRESS |
+| Version | 0.1.1 |
+| Status | CONTROLLED WORKING METHOD — WP-0.9 IN PROGRESS |
 | Authority | LAEV |
 | Date | 2026-11-29 |
 
@@ -75,6 +75,13 @@ The initial register begins with residuals explicitly disclosed by WP-0.8 accept
 
 ## 9. Individual WP-0.7 gap risk assessment
 
-The derivative WP-0.9 assessment contains 79 unique parent-gap risk records and 110 child-to-parent/no-gap links. It preserves all source locators and receiving phases. Impact domains and consequences are classified descriptively. Severity, likelihood and priority remain UNASSESSED until LAEV approves the scale and reviews the individual entries; absence of operational evidence is not converted into a fabricated score.
+The derivative WP-0.9 assessment contains 79 unique parent-gap risk records and 110 child-to-parent/no-gap links. It preserves all source locators and receiving phases. Impact domains and consequences are classified descriptively. Severity and provisional priority have been approved by LAEV as the 2026-11-29 baseline. Likelihood remains NOT_ASSESSED for all 79 because operational evidence is absent; absence of evidence is not converted into a fabricated score.
 
 See `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md` and the two synchronized CSV registers.
+
+
+## 10. LAEV-approved baseline and controlled configuration
+
+LAEV approved the qualitative severity and provisional priority classifications for all 79 gap-risk records on 2026-11-29. The canonical register records this in `assessment_status=LAEV_APPROVED_BASELINE_2026-11-29`. This approval is limited to the qualitative rating baseline. It does not close risks, assign likelihood, prove control effectiveness, or appoint a person/institution as execution owner.
+
+Implementation may expose configurable severity, priority, thresholds, accountable roles and review conditions. It must preserve the approved baseline and prior versions; every change must record actor, timestamp, reason, evidence and approval reference. Invalid values and silent risk closure/deletion must be rejected. A baseline change requires a versioned LAEV decision.

@@ -314,7 +314,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 ### WP-0.9 — Risk and Dependency Register
 **Approval status:** APPROVED — LAEV, 2026-11-24.
-**Execution status:** IN_PROGRESS — initiated 2026-11-29; individual gap-risk and dependency extraction baselines published; LAEV review and final acceptance remain pending.
+**Execution status:** IN_PROGRESS — initiated 2026-11-29; 79-risk qualitative severity/priority baseline approved by LAEV; remaining dependency semantics, institutional appointments and final acceptance remain open.
 
 **Activities**
 - [x] 0.9.1 Risk identification method prepared as WORKING DRAFT v0.1.0.
@@ -322,7 +322,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.9.3 Initial architectural risk inventory seeded; completeness review remains open.
 - [x] 0.9.4 Initial technical risk inventory seeded; completeness review remains open.
 - [x] 0.9.5 Initial institutional risk inventory seeded; completeness review remains open.
-- [x] 0.9.6 Applied the qualitative severity/priority framework to all 79 gap risks under LAEV's 2026-11-29 direction; severity/priority baseline approved by LAEV 2026-11-29; likelihood NOT_ASSESSED; institutional and final acceptance gates remain open.
+- [x] 0.9.6 Applied the qualitative severity/priority framework to all 79 gap risks; LAEV approved the baseline 2026-11-29; likelihood NOT_ASSESSED.
 - [x] 0.9.7 Mitigation proposals and objective closure evidence drafted for all 79 gap-risk records; effectiveness is not verified.
 - [x] 0.9.8 Documentary source/requirement references recorded; semantic dependency review remains open.
 - [x] 0.9.9 Extracted and structurally validated 152 source-declared dependency tokens; three cycles dispositioned as joint specification/contract relationships without deleting source edges. Remaining cross-phase and external-reference semantics remain open.
@@ -338,9 +338,9 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md` v0.1.0 WORKING ASSESSMENT.
 - `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` and `registers/wp-0.9-dependency-map.csv`.
 - `docs/phase-0/ERX-WP-0.9-DEPENDENCY-CYCLE-REVIEW-001.md`.
-- `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md` applied provisionally; final LAEV review pending.
+- `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md` — LAEV-approved baseline 2026-11-29.
 - `docs/phase-0/ERX-WP-0.9-RISK-INVENTORY-RECONCILIATION-001.md`.
-- `docs/phase-0/ERX-WP-0.9-RATING-DECISION-001.md` — LAEV baseline approval recorded 2026-11-29.
+- `docs/phase-0/ERX-WP-0.9-RATING-DECISION-001.md` v0.1.1 — LAEV baseline approval recorded 2026-11-29.
 - `docs/phase-0/ERX-WP-0.9-RISK-TREATMENT-COMPLETION-MATRIX-001.md`.
 - `docs/phase-0/ERX-WP-0.9-READINESS-REPORT-001.md`.
 - `docs/phase-0/ERX-WP-0.9-FORMAL-ACCEPTANCE-RECORD-001.md` DRAFT — NOT SIGNED.
@@ -348,9 +348,9 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - `registers/wp-0.9-child-risk-linkage.csv`: 110 individual requirement links.
 - `scripts/validate_wp_0_9_risk_register.py` and `scripts/validate_wp_0_9_dependency_map.py`, with passing GitHub Actions workflows.
 
-**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles dispositioned as joint specification/contract relationships; remaining cross-phase edge semantics and institutional references remain open. The 79 underlying WP-0.7 gaps remain OPEN. 79 gap risks have LAEV-approved qualitative severity and provisional priority baseline; likelihood remains NOT_ASSESSED. Actual receiving-phase appointments and semantic dependency dispositions remain pending. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
+**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles dispositioned as joint specification/contract relationships; remaining cross-phase edge semantics and institutional references remain open. The 79 underlying WP-0.7 gaps remain OPEN. 79 gap risks have LAEV-approved qualitative severity and provisional priority baseline; likelihood remains NOT_ASSESSED. Three cycles have documented semantic dispositions; 146 dependency tokens remain under semantic review. Actual receiving-phase appointments remain pending. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
 
-**Acceptance:** READY FOR FORMAL REVIEW — NOT YET COMPLETED. Three cycles have a documented semantic disposition. Remaining gates: LAEV final review of provisional ratings; semantic review of remaining cross-phase and external references; appoint actual institutional execution owners; obtain institutional control evidence where required; complete and sign the formal acceptance record.
+**Acceptance:** READY FOR FORMAL REVIEW — NOT YET COMPLETED. Three cycles have a documented semantic disposition. Remaining gates: semantic review of 146 remaining dependency tokens; confirm actual institutional execution-owner appointments or approved deferral; obtain institutional control evidence where required; complete and sign the formal acceptance record.
 
 **Dependencies:** WP-0.6, WP-0.7 and WP-0.8 — COMPLETED / ACCEPTED within their recorded boundaries.
 
@@ -449,7 +449,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 | WP-0.6 | Master Index | APPROVED — execution COMPLETED / ACCEPTED | LAEV / project drafting | [Initiation](docs/phase-0/ERX-WP-0.6-INITIATION-RECORD-001.md) · [Master index v1.5.2](docs/phase-0/ERX-MASTER-DOCUMENT-INDEX-001.md) · [Completion matrix v0.5.9](docs/phase-0/ERX-WP-0.6-DELIVERABLE-COMPLETION-MATRIX-001.md) · [Internal review v0.3.8](docs/phase-0/ERX-WP-0.6-INTERNAL-REVIEW-001.md) · [Relationship register v0.2.2](docs/phase-0/ERX-WP-0.6-DOCUMENT-RELATIONSHIP-REGISTER-001.md) · [ERX-DOCUMENT-REGISTER-001 v1.2.4](registers/document-register.csv) · [Acceptance record](docs/phase-0/ERX-WP-0.6-ACCEPTANCE-RECORD-001.md) | WP-0.6 accepted under the recorded conditional acceptance. Current post-acceptance synchronization confirms 80 catalogue records/16 columns, 79 live paths plus one NOT_LOCATED reference, 79/79 path coverage and zero duplicate IDs/paths or stale/missing paths. WP-0.7 execution was initiated under its existing approval; no Phase 1 or implementation authorization. |
 | WP-0.7 | Requirements | APPROVED — execution COMPLETED / ACCEPTED (2026-11-29) | LAEV / project drafting | [Initiation](docs/phase-0/ERX-WP-0.7-INITIATION-RECORD-001.md) · [Method](docs/phase-0/ERX-REQUIREMENTS-METHOD-001.md) · [Source register](registers/requirements-traceability.csv) · [Individual register](registers/requirement-identification-register.csv) · [Traceability matrix v0.4.5](docs/phase-0/ERX-REQ-TRACEABILITY-MATRIX-001.md) · [Acceptance determination v1.4.0](docs/phase-0/ERX-WP-0.7-ACCEPTANCE-DETERMINATION-001.md) · [Accepted baseline pack v0.5.0](docs/phase-0/ERX-WP-0.7-LAEV-BASELINE-DECISION-PACK-001.md) | 85 source candidates and 110 individual records accepted at exact blob identities; source fidelity 85/85 and child semantics 110/110 VERIFIED; child phase and gap applicability 110/110 reviewed; 79 gaps OPEN and routed to receiving phases; eight decisions OPEN and routed to WP-0.8; verification criteria approved for planning only, NOT_EXECUTED. CI runs #168 and #169 SUCCESS on closeout head. No normative promotion or Phase 1/implementation authorization. |
 | WP-0.8 | ADR Decisions | APPROVED — execution COMPLETED / ACCEPTED (SCOPE-LIMITED, 2026-11-29) | LAEV | [Formal acceptance record](docs/acceptance/WP-0.8-FORMAL-ACCEPTANCE-RECORD-001.md) · [Eight ADRs](docs/decisions/) · [Conformance workflow run #10](https://github.com/byLAEV/ERX-911-System-byLAEV/actions/runs/46246723136) | Architecture and SQLite reference prototype accepted within stated limits; production cryptography, institutional credentials, live OTS, distributed consensus and telecom/CAD integration remain deferred. WP-0.9 dependency gate satisfied. |
-| WP-0.9 | Risks and Dependencies | APPROVED — execution IN_PROGRESS (2026-11-29) | LAEV | [Initiation record](docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md) · [Risk method draft](docs/phase-0/ERX-RISK-METHOD-001.md) · [Initial risk register](registers/risk-dependency-register.csv) | Initial nine records seeded; 79 WP-0.7 gaps remain to be individually assessed. No WP-0.9 acceptance claimed. |
+| WP-0.9 | Risks and Dependencies | APPROVED — execution IN_PROGRESS (2026-11-29) | LAEV | [Initiation](docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md) · [Risk method](docs/phase-0/ERX-RISK-METHOD-001.md) · [Risk register](registers/risk-dependency-register.csv) · [Dependency map](registers/wp-0.9-dependency-map.csv) · [Readiness report](docs/phase-0/ERX-WP-0.9-READINESS-REPORT-001.md) · [Acceptance draft](docs/phase-0/ERX-WP-0.9-FORMAL-ACCEPTANCE-RECORD-001.md) | 88 risks / 79 individually assessed gap risks; LAEV rating baseline approved; three cycles dispositioned; 146 dependency tokens still require semantic review; institutional appointments/control evidence and final acceptance remain open. |
 | WP-0.10 | Governance | APPROVED — execution NOT_STARTED | LAEV / to be assigned | — | — |
 | WP-0.11 | Versions and Changes | APPROVED — execution NOT_STARTED | To be assigned | — | — |
 | WP-0.12 | Verification and Closure | APPROVED — execution NOT_STARTED | LAEV | — | — |

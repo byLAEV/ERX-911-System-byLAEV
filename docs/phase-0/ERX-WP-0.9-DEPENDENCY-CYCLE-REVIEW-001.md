@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.1.0 |
-| Status | FINDINGS RECORDED — LAEV DISPOSITION REQUIRED |
+| Status | PARTIALLY DISPOSITIONED — 3 CYCLES; REMAINING DEPENDENCY REVIEW OPEN |
 | Date | 2026-11-29 |
 | Source | `registers/wp-0.9-dependency-map.csv` |
 
@@ -46,7 +46,7 @@ Until disposition:
 
 ## 5. Conclusion
 
-The dependency extraction is structurally traceable and reproducible, but its semantic graph is not yet an approved execution plan. Three cycles and 61 cross-phase candidates require LAEV review before WP-0.9 can claim complete dependency validation.
+The dependency extraction is structurally traceable and reproducible, but its semantic graph is not yet an approved execution plan. Three cycles have been dispositioned as joint specification/contract relationships. Six source tokens belong to those cycle pairs. The remaining 146 dependency tokens (55 cross-phase candidates and 91 same-phase/non-gap references) still require semantic validation before WP-0.9 can claim complete dependency validation.
 
 
 ## 6. LAEV-directed semantic disposition — 2026-11-29

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.1.0 |
-| Status | WORKING INVENTORY RECONCILIATION |
+| Status | RECONCILED BASELINE — LAEV RATING APPROVAL RECORDED |
 | Date | 2026-11-29 |
 | Authority | LAEV |
 
@@ -64,8 +64,8 @@
 - The nine initial residual risks include prototype authorization, single-authority storage, OTS live-proof gap, schema/canonicalization, sensitive-data controls, telecom/CAD integration, operator availability, independent audit and the 79-gap dependency population.
 - The 79 gap-risk records are individually traceable to source gap IDs and receiving phases.
 - 136 source dependency tokens map to requirement IDs within the open-gap population; 16 tokens point to non-gap prerequisites or external/documentary references.
-- The dependency map identifies cross-phase candidates, but their direction, criticality and hard-gate meaning have not yet been approved.
-- Severity, likelihood and priority remain unassessed for the 79 gap risks. Existing controls have not been evidenced for those records; proposed mitigations are not counted as controls.
+- The dependency map identifies 61 cross-phase candidates; six tokens in the three detected cycles are dispositioned as joint specification/contract relationships. The remaining 55 cross-phase candidates and 85 same-phase/non-gap references still require semantic validation.
+- Severity and provisional priority are approved by LAEV as the 2026-11-29 baseline. Likelihood remains NOT_ASSESSED. Existing controls have not been evidenced in the accepted WP-0.7 baseline for those records; proposed mitigations are not counted as controls.
 - Risk categories describe the primary concern inferred from the gap subject. A single gap can have secondary impacts not captured by its primary category.
 
 ## 5. Remaining work
@@ -83,3 +83,8 @@ The nine WP-0.8 residual risks record the limited prototype or documentary contr
 ## 7. Qualitative assessment update
 
 All 79 gap-risk records now contain a source-linked consequence scenario, provisional severity, provisional receiving-gate priority, likelihood NOT_ASSESSED, rating rationale and required receiving-phase owner role. These ratings are not quantitative, and do not close the underlying requirement gaps. Actual named execution owners and institutional controls remain pending.
+
+
+## 8. Baseline approval synchronization
+
+The canonical CSV now records `LAEV_APPROVED_BASELINE_2026-11-29` for all 79 gap-risk assessments. This records the rating decision only; all 79 risk statuses remain OPEN, all 79 parent gaps remain OPEN, and likelihood remains NOT_ASSESSED.

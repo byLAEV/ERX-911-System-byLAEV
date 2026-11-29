@@ -28,7 +28,7 @@ The review preserves the controlling sources: UTXO-911-001 v1.0, ERX-PROT-001 v1
 
 ## 3. Technical review and recommended direction
 
-| ADR | Review finding | Recommended direction for LAEV's consideration | Decision still required |
+| ADR | Review finding | Adopted direction (scope-limited) | Decision still required |
 |---|---|---|---|
 | ADR-001 — Call UTXO lifecycle | Three-stage model is consistent across the source set and clarification. | Adopt the three defined call stages; keep intermediate events in the call log; specify exact predecessor/successor transaction envelope in the later implementation specification. | Incomplete/aborted-call handling remains open; transaction envelope deferred. |
 | ADR-002 — Agent availability | Correctly separated from call lifecycle. | Adopt explicit ONLINE/OFFLINE after call closure, gated by institutional readiness; one availability output consumed once on assignment. | State vocabulary, expiry/lease, revocation and recovery details deferred. |
@@ -41,9 +41,8 @@ The review preserves the controlling sources: UTXO-911-001 v1.0, ERX-PROT-001 v1
 
 ## 4. Decisions that cannot be made by implementation
 
-The following require LAEV's explicit selection/approval and must not be silently inferred from code or passing tests:
-- Formal adoption/rejection of each ADR's alternatives.
-- Whether incomplete/aborted calls receive a defined closure record or remain an incomplete evidence case, while preserving the exactly-three-stage rule for completed calls.
+The following remain deferred or unresolved and must not be silently inferred from the adopted architectural directions, code or passing tests:
+- Incomplete/aborted-call representation while preserving the three-stage rule for completed calls.
 - Institutional trust-root and credential governance.
 - The exact inter-center ownership/handoff model.
 - Production persistence and anti-rollback authority.

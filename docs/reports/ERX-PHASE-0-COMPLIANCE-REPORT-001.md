@@ -4,9 +4,9 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-PHASE-0-COMPLIANCE-REPORT-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Date | 2026-11-29 |
-| Status | PRELIMINARY UPDATE — NOT APPROVED; PHASE 0 OPEN |
+| Status | FINAL AUDIT DETERMINATION — PHASE 0 NOT READY FOR CLOSURE |
 | Authority | LAEV |
 | Baseline | main after WP-0.11 conditional documentary acceptance; current snapshot 2026-11-29 |
 
@@ -120,7 +120,7 @@ The following counts were read from the current canonical CSV registers on `main
 
 | Register | Current population | Verified state |
 |---|---:|---|
-| Foundational source register | 5 source records | Five source PDFs are present in the repository tree; the accepted WP-0.2 dossier records SHA-256 and Git-blob identity matches. ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED. |
+| Foundational source register | 5 source records | Five baseline source PDFs are present and their accepted WP-0.2 dossier records SHA-256/Git-blob identity matches. Supplemental ERX-CONSENSUS-001 v0.1 text and PDF are separately catalogued as proposal-for-review; ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED. |
 | Source requirement candidates | 85 | All remain `EXTRACTED — REVIEW PENDING`; all 85 owner fields are NOT_ASSIGNED. |
 | Individual requirement records | 110 | All remain `CANDIDATE — REVIEW PENDING` and `NOT_APPROVED`. |
 | Architecture decision register | 8 | ADR-001–ADR-008 are `ADOPTED_SCOPE_LIMITED`; limits and deferred implementation remain binding. |
@@ -131,3 +131,42 @@ The following counts were read from the current canonical CSV registers on `main
 **Important reconciliation:** the dependency map's `semantic_status` field records LAEV approval for 146 dispositions, while its legacy `status` field retains the phrase `PROPOSED — SEMANTICALLY CLASSIFIED; NOT APPROVED`. The validator uses `semantic_status` to recognize the approved state. The updated WP-0.9 count-reconciliation record v0.2.0 explains this distinction. This is not receiving-gate satisfaction.
 
 **WP-0.12 result:** source/register population counts are now independently re-read from the canonical files. Requirements remain unapproved candidates, all risks remain open, likelihood is unassessed, and named institutional/independent owners are not evidenced. Full semantic audit and formal closure criteria remain open.
+
+
+## 10. Final audit determination — 2026-11-29
+
+### 10.1 Audit coverage completed
+
+The following Phase 0 documentary inventories and state snapshots were directly checked against the current `main` repository:
+
+1. **Sources:** foundational register contains five accepted baseline sources. All five PDF paths are present. Supplemental ERX-CONSENSUS-001 v0.1 text/PDF is separately catalogued and remains a proposal for review. ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED.
+2. **Requirements:** 85 unique source-candidate IDs and 110 unique individual records; all 85 parent IDs are represented and no orphan child-parent references were found. Candidate status remains EXTRACTED — REVIEW PENDING; all 85 owner fields are NOT_ASSIGNED. The 110 child records remain CANDIDATE — REVIEW PENDING / NOT_APPROVED. This is an accepted identification/classification inventory, not approval of 85 normative requirements.
+3. **Architecture decisions:** eight ADR entries (ADR-001 through ADR-008) are recorded as ADOPTED_SCOPE_LIMITED. The explicit exclusions and deferred production/institutional capabilities remain binding.
+4. **Dependencies:** 152 source tokens are present; six cycle tokens retain prior joint-specification dispositions; 146 semantic dispositions have LAEV approval recorded. Receiving-gate evidence and institutional acceptance remain pending. The legacy `status` field and `semantic_status` field use different meanings; v0.2.0 of the count-reconciliation record documents that distinction.
+5. **Risks:** 88 records are present and all remain OPEN; all 88 likelihood values are NOT_ASSESSED. The 79 gap-risk records have a LAEV-approved rating baseline and pass the existing structural validator's required-field checks. Nine residual-risk records have incomplete assessment/execution-owner fields. The 79 execution-owner values are role-only and explicitly NOT_APPOINTED; no named institutional risk owner or residual-risk accepting authority is evidenced.
+6. **Responsibilities:** the role/appointment register defines the required roles. LAEV's project authority is recorded; institutional operations, privacy/legal, security, software, protocol, risk-treatment and independent-review appointments remain unassigned/not evidenced.
+7. **Version and change control:** procedure v0.1.0 is approved; the log is reconciled through ERX-CHG-2026-020; the document register/master index structural check passed on the current snapshot. PR #39 is the only open PR, remains unmerged, and has no review comments recorded. It is excluded from the accepted main history.
+8. **Repository/index:** current recursive tree is non-truncated (208 entries). The catalogue has 112 records and 112 unique IDs; 109 unique active paths are present, with zero duplicate IDs or active paths. This is structural verification only; branch protection, access roster and independent backup/restore are not proven.
+
+### 10.2 Conditions preventing Phase 0 closure
+
+The audit finds the documentary records coherent enough to identify the outstanding conditions, but the Phase 0 exit criteria are not all satisfied:
+
+- 85 source requirements remain candidate records pending review; 110 child records remain unapproved.
+- 146 approved dependency dispositions still require receiving-gate evidence; six prior cycle dispositions do not imply global dependency satisfaction.
+- All 88 risks remain open and likelihood is unassessed. Nine residual-risk records require further assessment; the 79 gap-risk execution owners are roles, not appointed persons.
+- No competent institutional operations owner, privacy/legal authority, named risk-accepting authority or independent technical reviewer is appointed/evidenced.
+- PR #39 remains open; live branch protection, full access reconciliation and backup/restore capability remain unverified.
+- ERX-IMPL-PROPOSAL-001 remains not located; ERX-CONSENSUS-001 remains a proposal for review.
+- No valid deferral package is evidenced for every open condition with a competent authority, named accountable owner, impact, mitigation, review date and fallback.
+
+### 10.3 Determination
+
+**WP-0.12 documentary audit snapshot: COMPLETED FOR THE VERIFIED INVENTORIES AND CURRENT STATUS REVIEW; FORMAL CLOSURE ACTIVITIES REMAIN OPEN.**
+
+**PHASE 0: NOT READY FOR FORMAL CLOSURE — OPEN.**
+
+This is a final audit determination of the currently verifiable repository state, not a compliance certification, independent audit opinion, residual-risk acceptance, institutional approval, Phase 0 closure, or Phase 1/operational authorization. Activities requiring LAEV's final decision or competent external authority remain pending.
+
+---
+End of final audit determination.

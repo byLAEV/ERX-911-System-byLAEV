@@ -2,7 +2,7 @@
 Controlled prototype only; SQLite is the single-institution atomicity boundary.
 """
 from __future__ import annotations
-import hashlib, json, sqlite3, time, uuid
+import hashlib, json, sqlite3, time, uuid, threading
 from pathlib import Path
 from typing import Any
 PHASES={1:"INCOMING_TRANSFER",2:"OPERATOR_PROTOCOL",3:"CONVERSATION_CLOSED"}
@@ -12,7 +12,7 @@ def canonical_json(value:Any)->bytes:
 def digest(value:Any)->str: return hashlib.sha256(canonical_json(value)).hexdigest()
 class ERXUTXOEngine:
     def __init__(self,database=":memory:"):
-        self.db=sqlite3.connect(str(database),isolation_level=None,check_same_thread=False); self.db.row_factory=sqlite3.Row
+        self.db=sqlite3.connect(str(database),isolation_level=None,check_same_thread=False); self.db.row_factory=sqlite3.Row; self._lock=threading.RLock()
         self.db.execute("PRAGMA foreign_keys=ON")
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS utxos(txid TEXT NOT NULL,output_index INTEGER NOT NULL,call_id TEXT NOT NULL,phase INTEGER NOT NULL,payload TEXT NOT NULL,created_at INTEGER NOT NULL,spent_by TEXT,PRIMARY KEY(txid,output_index));
@@ -33,7 +33,7 @@ class ERXUTXOEngine:
         self.db.execute("INSERT INTO ots_outbox(commitment_id,call_id,phase,manifest_hash,created_at) VALUES(?,?,?,?,?)",(cid,call_id,phase,mh,int(time.time())))
         return {"commitment_id":cid,"manifest_hash":mh,"status":"PENDING"}
     def _apply(self,event_id,request,call_id,phase,event_type,payload,predecessor):
-        rh=digest(request); self.db.execute("BEGIN IMMEDIATE")
+        rh=digest(request); self._lock.acquire(); self.db.execute("BEGIN IMMEDIATE")
         try:
             old=self.db.execute("SELECT request_hash,result_json FROM operations WHERE event_id=?",(event_id,)).fetchone()
             if old:
@@ -48,10 +48,11 @@ class ERXUTXOEngine:
             self.db.execute("INSERT INTO utxos VALUES(?,?,?,?,?,?,NULL)",(txid,0,call_id,phase,canonical_json(out).decode(),int(time.time())))
             manifest={"schema":"ERX-CALL-PHASE-MANIFEST-0.1","call_id":call_id,"phase":phase,"state":PHASES[phase],"event_sequence":ev["sequence"],"event_hash":ev["event_hash"],"utxo":{"txid":txid,"vout":0}}
             ots=self._commitment(call_id,phase,manifest)
-            result={"call_id":call_id,"phase":phase,"utxo":{"txid":txid,"vout":0},"event":ev,"ots":ots,"state":PHASES[phase]}
+            result={"call_id":call_id,"phase":phase,"utxo":{"txid":txid,"vout":0,"call_id":call_id,"phase":phase},"event":ev,"ots":ots,"state":PHASES[phase]}
             self.db.execute("INSERT INTO operations VALUES(?,?,?,?,?)",(event_id,rh,txid,canonical_json(result).decode(),int(time.time())))
             self.db.execute("COMMIT"); return result
         except Exception: self.db.execute("ROLLBACK"); raise
+        finally: self._lock.release()
     def receive_call(self,*,event_id,call_id,endpoint_id,destination_id,endpoint_authorized,destination_authorized,payload=None):
         if not endpoint_authorized or not destination_authorized: raise TransitionError("institutional endpoint or regional destination not authorized")
         request={"call_id":call_id,"endpoint_id":endpoint_id,"destination_id":destination_id,"payload":payload or {}}

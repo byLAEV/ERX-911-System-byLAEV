@@ -21,10 +21,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install distributable package and runtime dependencies
+        run: python -m pip install .
       - name: Run end-to-end synthetic scenario
         run: python -m simulation.run_lab
-      - name: Install distributable package
-        run: python -m pip install .
       - name: Verify installed product command
         run: erx-ots --help
       - name: Run complete test suite

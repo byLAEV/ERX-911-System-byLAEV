@@ -322,11 +322,11 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.9.3 Initial architectural risk inventory seeded; completeness review remains open.
 - [x] 0.9.4 Initial technical risk inventory seeded; completeness review remains open.
 - [x] 0.9.5 Initial institutional risk inventory seeded; completeness review remains open.
-- [ ] 0.9.6 LAEV severity/priority review pending; proposed rating framework v0.1.0 published for decision. All 79 gap-risk ratings remain UNASSESSED. Existing-control and residual-exposure fields added to the register.
+- [x] 0.9.6 Applied the qualitative severity/priority framework to all 79 gap risks under LAEV's 2026-11-29 direction; ratings remain provisional, likelihood NOT_ASSESSED, final review pending.
 - [x] 0.9.7 Mitigation proposals and objective closure evidence drafted for all 79 gap-risk records; effectiveness is not verified.
 - [x] 0.9.8 Documentary source/requirement references recorded; semantic dependency review remains open.
 - [x] 0.9.9 Extracted and structurally validated 152 source-declared dependency tokens across 79 gaps; three directed cycles and 61 cross-phase candidates identified. Semantic direction, criticality and failure-propagation review remain open.
-- [ ] 0.9.10 Institutional dependency review and receiving-phase execution-owner designation remain open.
+- [ ] 0.9.10 Institutional dependency review remains open; required accountable roles mapped for all receiving phases, but actual institutional execution-owner appointments and external authority evidence are not available in the repository.
 - [x] 0.9.11 Primary receiving-phase routes imported for all 79 gaps; source-declared cross-phase edge candidates mapped, not approved as execution order.
 - [x] 0.9.12 Draft closure conditions recorded for all 79 gap-risk records; LAEV approval remains pending.
 
@@ -342,9 +342,9 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - `registers/wp-0.9-child-risk-linkage.csv`: 110 individual requirement links.
 - `scripts/validate_wp_0_9_risk_register.py` and `scripts/validate_wp_0_9_dependency_map.py`, with passing GitHub Actions workflows.
 
-**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles recorded for LAEV disposition. The 79 underlying WP-0.7 gaps remain OPEN. Severity, likelihood and priority remain UNASSESSED pending LAEV approval of the rating framework and individual review. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
+**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles recorded for LAEV disposition. The 79 underlying WP-0.7 gaps remain OPEN. 79 gap risks now have provisional qualitative severity and priority; likelihood remains NOT_ASSESSED. Actual receiving-phase appointments and semantic dependency dispositions remain pending. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
 
-**Acceptance:** pending. Remaining gates: approve/amend the rating framework; review severity/priority and consequence chains; validate dependency semantics/cycles and institutional dependencies; designate execution owners at receiving gates; review existing controls and residual exposure; reconcile risk treatment and produce the completion matrix, readiness report and formal acceptance record.
+**Acceptance:** READY FOR FORMAL REVIEW — NOT YET COMPLETED. Remaining gates: LAEV final review of provisional ratings; disposition the three dependency cycles and cross-phase candidates; appoint actual institutional execution owners; obtain external authority/control evidence where required; approve the completion matrix, readiness report and formal acceptance record.
 
 **Dependencies:** WP-0.6, WP-0.7 and WP-0.8 — COMPLETED / ACCEPTED within their recorded boundaries.
 

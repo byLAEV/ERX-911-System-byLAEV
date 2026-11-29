@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.1.0 |
-| Status | PROPOSAL — LAEV APPROVAL REQUIRED |
+| Status | APPLIED FOR QUALITATIVE REGISTER REVIEW — FINAL ACCEPTANCE PENDING |
 | Date | 2026-11-29 |
 | Work package | WP-0.9 |
 | Authority | LAEV |
@@ -49,7 +49,7 @@ Every rating decision must include: evidence basis, affected asset/process, init
 
 ## 6. Proposed review sequence
 
-1. LAEV approves or amends this scale.
+1. LAEV instructed continuation on 2026-11-29; the scale is applied provisionally in the WP-0.9 register, with final acceptance still pending.
 2. Review the nine WP-0.8 residual risk records against the scale.
 3. Review the 79 WP-0.7 gap-risk records individually.
 4. Assign priority only where a receiving gate and consequence justify it.
@@ -59,3 +59,8 @@ Every rating decision must include: evidence basis, affected asset/process, init
 ## 7. Explicit limitations
 
 This proposal does not constitute a quantitative risk assessment, external audit, safety case, legal opinion, institutional certification or production readiness determination.
+
+
+## 8. Application record
+
+The 79 open-gap risk records have received provisional source-based severity and priority ratings. Likelihood remains NOT_ASSESSED. See `ERX-WP-0.9-RATING-DECISION-001.md` for the decision basis and limitations.

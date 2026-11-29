@@ -403,9 +403,9 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 **Activities**
 - [x] 0.12.1 Consolidate deliverables — current WP-0.1 through WP-0.11 acceptance/approval evidence gathered; conditional limitations preserved.
-- [x] 0.12.2 Verify repository — current recursive main tree non-truncated; 208 entries at the verification snapshot.
+- [x] 0.12.2 Verify repository — current recursive main tree non-truncated; 209 entries at the verification snapshot.
 - [x] 0.12.3 Verify sources — five accepted baseline PDFs present; supplemental ERX-CONSENSUS-001 text/PDF separately catalogued as proposal-for-review; ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED.
-- [x] 0.12.4 Verify master index/catalogue — 112 catalogue records, 112 unique IDs, 109 unique active paths; all 109 active paths present in current non-truncated tree; zero duplicate IDs/active paths. Three historical rows are explicitly non-path references.
+- [x] 0.12.4 Verify master index/catalogue — 113 catalogue records, 112 unique IDs, 109 unique active paths; all 110 active paths present in current non-truncated tree; zero duplicate IDs/active paths. Three historical rows are explicitly non-path references.
 - [x] 0.12.5 Verify requirements — 85 unique source candidates, 110 unique individual records, 85/85 source-fidelity dispositions VERIFIED, 110/110 child semantic reviews VERIFIED, zero orphan parents; normative implementation approval remains a Phase 1 gate.
 - [x] 0.12.6 Verify decisions — eight ADR entries are ADOPTED_SCOPE_LIMITED; deferred production/institutional limits remain explicit.
 - [x] 0.12.7 Verify risks and dependencies — 88 risks remain OPEN / likelihood NOT_ASSESSED; 79 gap risks have mitigation/closure conditions and receiving-phase routing; nine residual-risk records have carry-forward role/impact/assessment/routing metadata; 152 dependencies include 146 LAEV-approved semantic dispositions and six prior cycle dispositions; receiving gates remain pending.
@@ -463,7 +463,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 | Document hierarchy and subject-matter authority approved | SATISFIED | WP-0.3 accepted; DP-01–DP-09 and DOC-ISS-001–011 dispositioned. |
 | Document identification, versioning and statuses defined | SATISFIED | WP-0.4 accepted; WP-0.11 procedure v0.1.0 approved. |
 | Repository, access model and change control approved | SATISFIED WITH LIMITATIONS | Repository governance/access model and change procedure accepted; live branch protection, complete access roster, license and backup/restore evidence deferred. |
-| Master index consistent with actual documents | SATISFIED — STRUCTURAL SNAPSHOT | 112 catalogue records / 112 unique IDs / 109 active paths; all present in non-truncated 208-entry tree. |
+| Master index consistent with actual documents | SATISFIED — STRUCTURAL SNAPSHOT | 113 catalogue records / 112 unique IDs / 109 active paths; all present in non-truncated 208-entry tree. |
 | Requirements identified, classified and source-linked | SATISFIED — PHASE 0 SCOPE | 85 source candidates / 85 source-fidelity VERIFIED; 110 individual records / 110 child semantic VERIFIED; zero orphan parents. Normative implementation approval remains a later gate. |
 | Architecture decisions recorded, including pending decisions | SATISFIED WITH SCOPE LIMITS | Eight ADRs ADOPTED_SCOPE_LIMITED; exclusions remain binding. |
 | Risks and dependencies have mitigations and receiving-phase routing | SATISFIED — DOCUMENTARY CONTROL ONLY | 88 risks all OPEN; likelihood NOT_ASSESSED. 79 gap risks have mitigations/closure conditions/routes; nine residual risks have carry-forward metadata/routes; 152 dependency tokens include 146 approved semantic dispositions and six prior cycle dispositions. Receiving-gate evidence remains pending. |

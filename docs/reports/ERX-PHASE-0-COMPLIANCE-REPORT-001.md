@@ -112,3 +112,22 @@ The Phase 0 exit criteria are **not yet satisfied**. In particular:
 **Phase 1 and operational authorization: NOT GRANTED.**
 
 The next audit must verify each source and controlled register against its authoritative current repository content. This report does not assert that all 146 dependency dispositions or all risk records are complete merely because WP-0.9 received conditional documentary acceptance.
+
+
+### 9.3 Canonical requirements, decisions, dependencies and risk-register snapshot — 2026-11-29
+
+The following counts were read from the current canonical CSV registers on `main`:
+
+| Register | Current population | Verified state |
+|---|---:|---|
+| Foundational source register | 5 source records | Five source PDFs are present in the repository tree; the accepted WP-0.2 dossier records SHA-256 and Git-blob identity matches. ERX-IMPL-PROPOSAL-001 remains NOT LOCATED / UNVERIFIED. |
+| Source requirement candidates | 85 | All remain `EXTRACTED — REVIEW PENDING`; all 85 owner fields are NOT_ASSIGNED. |
+| Individual requirement records | 110 | All remain `CANDIDATE — REVIEW PENDING` and `NOT_APPROVED`. |
+| Architecture decision register | 8 | ADR-001–ADR-008 are `ADOPTED_SCOPE_LIMITED`; limits and deferred implementation remain binding. |
+| Dependency map | 152 | Six prior cycle tokens retain their separate disposition; 146 semantic dispositions are approved by LAEV. Receiving-gate evidence/institutional acceptance remain pending. |
+| Risk/dependency register | 88 | All 88 risks are OPEN; all 88 likelihood values are NOT_ASSESSED. The 79 gap-risk records have LAEV-approved rating-baseline status; nine residual-risk records retain incomplete assessment fields. |
+| WP-0.10 appointment register | 10 defined role/authority categories | LAEV project authority is recorded; operational, privacy/legal, technical, risk and independent-review appointments remain unassigned/not evidenced. |
+
+**Important reconciliation:** the dependency map's `semantic_status` field records LAEV approval for 146 dispositions, while its legacy `status` field retains the phrase `PROPOSED — SEMANTICALLY CLASSIFIED; NOT APPROVED`. The validator uses `semantic_status` to recognize the approved state. The updated WP-0.9 count-reconciliation record v0.2.0 explains this distinction. This is not receiving-gate satisfaction.
+
+**WP-0.12 result:** source/register population counts are now independently re-read from the canonical files. Requirements remain unapproved candidates, all risks remain open, likelihood is unassessed, and named institutional/independent owners are not evidenced. Full semantic audit and formal closure criteria remain open.

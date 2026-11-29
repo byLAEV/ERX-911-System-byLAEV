@@ -410,14 +410,14 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.12.6 Verify decisions — eight ADR entries are ADOPTED_SCOPE_LIMITED; deferred production/institutional limits remain explicit.
 - [x] 0.12.7 Verify risks and dependencies — 88 risks all OPEN / likelihood NOT_ASSESSED; 79 gap-risk records have role-only unappointed execution owners; nine residual-risk records have incomplete assessment fields; 152 dependencies include 146 LAEV-approved semantic dispositions with receiving gates pending.
 - [x] 0.12.8 Verify responsibilities — role model/RACI and appointment register checked; LAEV project authority recorded; institutional and independent-review appointments remain unassigned.
-- [x] 0.12.9 Verify version control — procedure v0.1.0 approved; change log through ERX-CHG-2026-021; catalogue/tree structural check PASS; PR #39 remains OPEN/unmerged; branch/access/backup limitations retained.
+- [x] 0.12.9 Verify version control — procedure v0.1.0 approved; change log through ERX-CHG-2026-022; catalogue/tree structural check PASS; PR #39 remains OPEN/unmerged; branch/access/backup limitations retained.
 - [x] 0.12.10 Record pending comments — only open PR is #39; no review comments recorded; PR remains unmerged and excluded from accepted history.
 - [x] 0.12.11 Issue compliance report — v0.3.0 final audit determination issued: Phase 0 NOT READY FOR CLOSURE.
 - [ ] 0.12.12 Obtain LAEV approval — no final closure approval yet.
 - [ ] 0.12.13 Formally record closure — not authorized until prerequisites and deferrals meet the approved criteria.
 - [ ] 0.12.14 Authorize the start of the next phase — separate decision; not granted.
 
-**Deliverables:** `docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md` v0.3.0 FINAL AUDIT DETERMINATION — NOT READY FOR CLOSURE; `docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md` v0.1.0 TEMPLATE — NOT APPROVED; WP-0.11 approval/acceptance record; synchronized change log through ERX-CHG-2026-021 and catalogue updates.
+**Deliverables:** `docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md` v0.3.0 FINAL AUDIT DETERMINATION — NOT READY FOR CLOSURE; `docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md` v0.1.0 TEMPLATE — NOT APPROVED; WP-0.11 approval/acceptance record; synchronized change log through ERX-CHG-2026-022 and catalogue updates.
 **Acceptance:** NOT SATISFIED. WP-0.12 remains IN_PROGRESS. Conditional documentary acceptance of WP-0.9/WP-0.10/WP-0.11 does not satisfy institutional, risk-acceptance, independent-review or operational gates. Final LAEV review/decision and any valid deferral or closure package remain outstanding. Phase 0 remains OPEN; Phase 1 NOT AUTHORIZED.
 **Dependencies:** WP-0.1 through WP-0.11.
 

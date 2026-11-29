@@ -9,7 +9,7 @@
 | Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
 | Snapshot | 85 source candidates; 26 canonical columns |
-| Source CSV blob SHA | 7e2d0a0d503b912eb29f764f3679797e0d45abb9 |
+| Source CSV blob SHA | 8775f3cdb5490f8f8af1fb210903e6277360a0d1 |
 | Companion | registers/requirement-identification-register.csv — 110 individually identified records |
 
 This matrix is synchronized to the current canonical CSV blob SHA above. The 85-candidate/26-column inventory and 110-record companion remain working registers; no requirements baseline acceptance is implied. It is a navigational/traceability view, not approval of statements, modality, classification, phase allocation or verification proposals. Source locator page-bound checks passed. Exact source fidelity is VERIFIED for the 85 candidates under Activity 0.7.5; separate bidirectional linkage and baseline acceptance gates remain open. The 110 individual records remain linked through the companion register and are not additional source candidates.

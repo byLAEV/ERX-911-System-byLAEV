@@ -94,7 +94,7 @@ The no-answer/contact-outcome issuance rule is also unresolved under ERX-SOURCE-
 - ERX-ADR-001 through ERX-ADR-008, within their approved scope.
 - Required special scenarios in WP-1.4 and minimum invariants in WP-1.5.
 
-WP-1.3 remains DRAFT / REVIEW REQUIRED until every Roadmap transition is cross-referenced to source clauses and LAEV resolves the phase-01 OTS sealing question and all source conflicts.
+WP-1.3 remains DRAFT / REVIEW REQUIRED until every Roadmap transition is cross-referenced to source clauses and LAEV resolves SC-01 (UTXO-02 no-response semantics), retry/rerouting, assignment binding and remaining authority decisions.
 
 ---
 End of ERX-TRANSITIONS-001.

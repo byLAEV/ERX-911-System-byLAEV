@@ -6,7 +6,7 @@
 | Document ID | ERX-VERSION-AND-CHANGE-CONTROL-001 |
 | Version | 0.1.0 |
 | Date | 2026-11-29 |
-| Status | CONTROLLED WORKING BASELINE — LAEV REVIEW REQUIRED |
+| Status | APPROVED — LAEV, 2026-11-29 |
 | Work package | WP-0.11 |
 | Design and approval authority | LAEV |
 
@@ -62,10 +62,10 @@ No merge, CI pass or author assertion substitutes for approval. Changes to appro
 Controlled workflow: change request → dedicated branch → reviewable PR → applicable validation → explicit approval → merge → register/version update. Live branch-protection and permission configuration must be verified separately. This document does not claim branch protection or access reconciliation.
 
 ## 9. Limitations and approval
-This working baseline is pending LAEV approval. It does not appoint reviewers, change GitHub permissions, prove backup/restore, authorize protocol/software changes, establish institutional acceptance or authorize Phase 1/production.
+This procedure is approved by LAEV as a project-level documentary control baseline; see ERX-WP-0.11-LAEV-APPROVAL-AND-ACCEPTANCE-001 v1.0.0. It does not appoint reviewers, change GitHub permissions, prove backup/restore, authorize protocol/software changes, establish institutional acceptance or authorize Phase 1/production.
 | Authority | Decision | Status | Date |
 |---|---|---|---|
-| LAEV | Approve version/change-control baseline | PENDING | — | Versioned approval record required |
+| LAEV | Approve version/change-control baseline | APPROVED | 2026-11-29 | See ERX-WP-0.11-LAEV-APPROVAL-AND-ACCEPTANCE-001 v1.0.0 |
 | Independent reviewer | Review procedure | NOT_ASSIGNED | — | No independent review claimed |
 ---
 End of ERX-VERSION-AND-CHANGE-CONTROL-001

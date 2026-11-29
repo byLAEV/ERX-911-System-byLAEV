@@ -40,13 +40,13 @@ class ERXUTXOEngine:
                 if old["request_hash"]!=rh: raise TransitionError("event_id reused with different request payload")
                 self.db.execute("COMMIT"); return json.loads(old["result_json"])
             if predecessor is not None:
-                cur=self.db.execute("UPDATE utxos SET spent_by=? WHERE txid=? AND output_index=? AND spent_by IS NULL",(event_id,predecessor[0],predecessor[1]))
+                cur=self.db.execute("UPDATE utxos SET spent_by=? WHERE txid=? AND output_index=? AND call_id=? AND phase=? AND spent_by IS NULL",(event_id,predecessor[0],predecessor[1],call_id,phase-1))
                 if cur.rowcount!=1: raise TransitionError("UTXO missing, already spent, or concurrently consumed")
             ev=self._event(call_id,event_id,event_type,payload)
             out={"call_id":call_id,"phase":phase,"state":PHASES[phase],"event_hash":ev["event_hash"]}
             txid=digest({"event_id":event_id,"call_id":call_id,"phase":phase,"predecessor":predecessor,"output":out})
             self.db.execute("INSERT INTO utxos VALUES(?,?,?,?,?,?,NULL)",(txid,0,call_id,phase,canonical_json(out).decode(),int(time.time())))
-            manifest={"schema":"ERX-CALL-PHASE-MANIFEST-0.1","call_id":call_id,"phase":phase,"state":PHASES[phase],"event_sequence":ev["sequence"],"event_hash":ev["event_hash"],"utxo":{"txid":txid,"vout":0}}
+            manifest={"schema":"ERX-CALL-PHASE-MANIFEST-0.1","call_id":call_id,"phase":phase,"state":PHASES[phase],"event_sequence":ev["sequence"],"event_hash":ev["event_hash"],"input":None if predecessor is None else {"txid":predecessor[0],"vout":predecessor[1]},"utxo":{"txid":txid,"vout":0}}
             ots=self._commitment(call_id,phase,manifest)
             result={"call_id":call_id,"phase":phase,"utxo":{"txid":txid,"vout":0,"call_id":call_id,"phase":phase},"event":ev,"ots":ots,"state":PHASES[phase]}
             self.db.execute("INSERT INTO operations VALUES(?,?,?,?,?)",(event_id,rh,txid,canonical_json(result).decode(),int(time.time())))

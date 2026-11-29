@@ -58,7 +58,7 @@ The event document MUST NOT be treated as a spendable UTXO. A UTXO MUST NOT be t
 
 ## 5. Three call stages and evidence slots
 
-### 5.1 UTXO-01 — Incoming request / authorized transfer
+### 5.1 UTXO-01 — Incoming request / receipt
 
 A unique incoming request creates UTXO-01 after the configured institutional ingress checks. It identifies the call as received and awaiting operator acceptance. Acceptance by an identified, institutionally authorized operator consumes UTXO-01 and creates UTXO-02 atomically.
 
@@ -78,7 +78,7 @@ OTS-02 commits JSON 02 and the selected contact outcome. Retry/rerouting after N
 
 ### 5.3 UTXO-03 — Development and communication closure
 
-UTXO-03 is created when the communication ends and consumes the active call output: UTXO-02 if an operator accepted the call, or UTXO-01 on the exceptional early-disconnect path before acceptance. It consolidates the development and closure record for the call. The closure manifest records only events that occurred and marks uncompleted stages explicitly (NOT_REACHED or ACCEPTED_PROTOCOL_INCOMPLETE). It must never invent an operator, protocol, dialogue, declaration or action.
+UTXO-03 is created when the communication ends and consumes the active call output: UTXO-02 if a contact outcome has been recorded under the LAEV-approved SC-01 rule, or UTXO-01 if closure occurs before any UTXO-02 outcome exists. It consolidates the development and closure record for the call. The closure manifest records only events that occurred and marks uncompleted stages explicitly (NOT_REACHED or ACCEPTED_PROTOCOL_INCOMPLETE). It must never invent an operator, protocol, dialogue, declaration or action.
 
 OTS-03 commits the final closure manifest. Communication closure is distinct from closure of the emergency incident/CAD case.
 
@@ -113,7 +113,7 @@ A compare-and-set/conditional update or equivalent database constraint MUST ensu
 - ERX unavailable: institutional emergency handling continues independently; recovery reconciles records without resurrecting consumed outputs.
 - Unknown/stale state: fail closed for new ERX authorization and use institutional fallback; never infer AVAILABLE or unconsumed from missing evidence.
 
-## 9. Implementation alignment requirement
+## 9. Implementation alignment requirement and source conflict
 
 The current prototype creates UTXO-02 only in complete_operator_protocol, after the initial protocol checks pass. The source documents differ on whether UTXO-02 is issued at operator acceptance or at the recorded contact-attempt outcome, including no response (SC-01). After LAEV resolves SC-01, the implementation must issue UTXO-02 at the approved point and consume it at closure to create UTXO-03. No fourth call UTXO is introduced.
 

@@ -3,108 +3,55 @@
 | Field | Value |
 |---|---|
 | Work package | WP-0.9 — Risk and Dependency Register |
-| Version | 0.1.0 |
-| Status | WORKING DEPENDENCY MAP — LAEV REVIEW REQUIRED |
+| Version | 0.2.0 |
+| Status | SEMANTIC DISPOSITION DRAFT — LAEV REVIEW REQUIRED |
 | Date | 2026-11-29 |
 | Source | `registers/requirements-traceability.csv` on accepted WP-0.7 baseline |
+| Canonical map | `registers/wp-0.9-dependency-map.csv` |
 
-## 1. Method
+## 1. Method and source fidelity
 
-The map imports the exact dependency text from each of the 79 open-gap parent rows in the canonical WP-0.7 requirements traceability CSV. A dependency token is classified as a direct requirement edge only when it exactly matches another ID in the 79-gap population. All other tokens are preserved verbatim as non-gap prerequisite/external references. No semantic dependency is invented from proximity or domain similarity.
+The map preserves the exact dependency token text and source/target requirement IDs extracted from the 79 accepted WP-0.7 gap-parent rows. A direct edge exists only where the token exactly matches another requirement ID in that 79-gap population. All other tokens remain explicit external/non-gap references. No source edge is silently deleted or reversed.
 
 ## 2. Reconciliation
 
 - Open-gap parent rows examined: 79/79.
 - Source dependency fields populated: 79/79.
-- Dependency tokens recorded: 152.
-- Explicit requirement-to-requirement edges within the 79-gap set: 136.
-- Cross-phase edges based on existing preliminary phase allocations: 61.
-- Same-phase edges: 75.
-- Non-gap prerequisite/external-reference tokens retained for review: 16.
+- Source-declared tokens: 152.
+- Direct requirement references: 136.
+- External/non-gap references: 16.
+- Cross-phase direct references: 61.
+- Same-phase direct references: 75.
+- Cycle tokens previously dispositioned by LAEV: 6 across three pairs.
+- Remaining tokens proposed for semantic disposition: 146.
 
-## 3. Cross-phase dependency candidates
+The 146 remaining tokens comprise 57 cross-phase candidates, 67 same-phase relationships and 16 external/non-gap references. The 61 cross-phase and 75 same-phase totals include the six tokens already covered by the three cycle dispositions.
 
-- `ERX-REQ-UTXO-0003` (PHASE_1 — Normative closure and state model) → `ERX-REQ-UTXO-0004` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-UTXO-0004` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-UTXO-0003` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-UTXO-0007` (PHASE_1 — Normative closure and state model) → `ERX-REQ-UTXO-0004` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-UTXO-0010` (PHASE_1 — Normative closure and state model) → `ERX-REQ-UTXO-0004` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-OPS-0001` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-UTXO-0012` (PHASE_6 — Documentary evidence and OpenTimestamps)
-- `ERX-REQ-OPS-0002` (PHASE_4 — ERX Core development) → `ERX-REQ-UTXO-0004` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-ARCH-0001` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-UTXO-0003` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-ARCH-0001` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-INT-0001` (PHASE_8 — Institutional integration)
-- `ERX-REQ-PRIV-0001` (PHASE_6 — Documentary evidence and OpenTimestamps) → `ERX-REQ-INST-0001` (PHASE_5 — Identity, trust and institutional security)
-- `ERX-REQ-TRANS-0001` (PHASE_1 — Normative closure and state model) → `ERX-REQ-INT-0001` (PHASE_8 — Institutional integration)
-- `ERX-REQ-VERIFY-0001` (PHASE_7 — ERX Verifier development) → `ERX-REQ-OPS-0002` (PHASE_4 — ERX Core development)
-- `ERX-REQ-AGENT-0001` (PHASE_5 — Identity, trust and institutional security) → `ERX-REQ-OPS-0001` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-INV-0002` (PHASE_1 — Normative closure and state model) → `ERX-REQ-UTXO-0006` (PHASE_2 — Formal data and cryptography)
-- `ERX-REQ-INV-0003` (PHASE_1 — Normative closure and state model) → `ERX-REQ-UTXO-0004` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-INV-0004` (PHASE_1 — Normative closure and state model) → `ERX-REQ-UTXO-0004` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-INV-0004` (PHASE_1 — Normative closure and state model) → `ERX-REQ-KEY-0002` (PHASE_5 — Identity, trust and institutional security)
-- `ERX-REQ-DATA-0001` (PHASE_2 — Formal data and cryptography) → `ERX-REQ-CLOSE-0001` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-CRYPTO-0001` (PHASE_2 — Formal data and cryptography) → `ERX-REQ-KEY-0001` (PHASE_5 — Identity, trust and institutional security)
-- `ERX-REQ-CRYPTO-0001` (PHASE_2 — Formal data and cryptography) → `ERX-REQ-KEY-0002` (PHASE_5 — Identity, trust and institutional security)
-- `ERX-REQ-CRYPTO-0002` (PHASE_2 — Formal data and cryptography) → `ERX-REQ-UTXO-0002` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-TRANS-0002` (PHASE_8 — Institutional integration) → `ERX-REQ-TRANS-0001` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-TRANS-0002` (PHASE_8 — Institutional integration) → `ERX-REQ-ARCH-0001` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-ARCH-0002` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-VERIFY-0004` (PHASE_7 — ERX Verifier development)
-- `ERX-REQ-UTXO-0013` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-UTXO-0007` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-UTXO-0013` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-UTXO-0012` (PHASE_6 — Documentary evidence and OpenTimestamps)
-- `ERX-REQ-CORE-0001` (PHASE_4 — ERX Core development) → `ERX-REQ-UTXO-0003` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-CORE-0001` (PHASE_4 — ERX Core development) → `ERX-REQ-UTXO-0010` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-CORE-0002` (PHASE_4 — ERX Core development) → `ERX-REQ-ARCH-0001` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-CORE-0002` (PHASE_4 — ERX Core development) → `ERX-REQ-ARCH-0002` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-TEST-0002` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-UTXO-0001` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-TEST-0002` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-STATE-0001` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-TEST-0003` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-UTXO-0003` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-TEST-0003` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-UTXO-0010` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-TEST-0003` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-INV-0004` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-KEY-0003` (PHASE_5 — Identity, trust and institutional security) → `ERX-REQ-CRYPTO-0001` (PHASE_2 — Formal data and cryptography)
-- `ERX-REQ-SEC-0001` (PHASE_5 — Identity, trust and institutional security) → `ERX-REQ-CRYPTO-0001` (PHASE_2 — Formal data and cryptography)
-- `ERX-REQ-OTS-0002` (PHASE_6 — Documentary evidence and OpenTimestamps) → `ERX-REQ-UTXO-0006` (PHASE_2 — Formal data and cryptography)
-- `ERX-REQ-OTS-0002` (PHASE_6 — Documentary evidence and OpenTimestamps) → `ERX-REQ-CRYPTO-0002` (PHASE_2 — Formal data and cryptography)
-- `ERX-REQ-PRIV-0002` (PHASE_6 — Documentary evidence and OpenTimestamps) → `ERX-REQ-VERIFY-0001` (PHASE_7 — ERX Verifier development)
-- `ERX-REQ-INT-0002` (PHASE_8 — Institutional integration) → `ERX-REQ-CORE-0001` (PHASE_4 — ERX Core development)
-- `ERX-REQ-INT-0002` (PHASE_8 — Institutional integration) → `ERX-REQ-TEST-0003` (PHASE_9 — Testing, audit and recovery)
-- `ERX-REQ-PILOT-0001` (PHASE_10 — Shadow pilot) → `ERX-REQ-OPS-0001` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-PILOT-0001` (PHASE_10 — Shadow pilot) → `ERX-REQ-INT-0001` (PHASE_8 — Institutional integration)
-- `ERX-REQ-PILOT-0001` (PHASE_10 — Shadow pilot) → `ERX-REQ-VERIFY-0001` (PHASE_7 — ERX Verifier development)
-- `ERX-REQ-PILOT-0002` (PHASE_10 — Shadow pilot) → `ERX-REQ-TEST-0005` (PHASE_9 — Testing, audit and recovery)
-- `ERX-REQ-HOMO-0001` (PHASE_11 — Homologation and institutional expansion) → `ERX-REQ-INST-0001` (PHASE_5 — Identity, trust and institutional security)
-- `ERX-REQ-HOMO-0001` (PHASE_11 — Homologation and institutional expansion) → `ERX-REQ-VERIFY-0004` (PHASE_7 — ERX Verifier development)
-- `ERX-REQ-HOMO-0001` (PHASE_11 — Homologation and institutional expansion) → `ERX-REQ-OPS-0001` (PHASE_3 — Software architecture and infrastructure)
-- `ERX-REQ-HOMO-0002` (PHASE_11 — Homologation and institutional expansion) → `ERX-REQ-TRANS-0002` (PHASE_8 — Institutional integration)
-- `ERX-REQ-HOMO-0002` (PHASE_11 — Homologation and institutional expansion) → `ERX-REQ-INT-0002` (PHASE_8 — Institutional integration)
-- `ERX-REQ-HOMO-0002` (PHASE_11 — Homologation and institutional expansion) → `ERX-REQ-VERIFY-0004` (PHASE_7 — ERX Verifier development)
-- `ERX-REQ-TEST-0001` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-UTXO-0003` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-TEST-0001` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-UTXO-0010` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-TEST-0001` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-VERIFY-0001` (PHASE_7 — ERX Verifier development)
-- `ERX-REQ-TIME-0001` (PHASE_2 — Formal data and cryptography) → `ERX-REQ-OTS-0003` (PHASE_6 — Documentary evidence and OpenTimestamps)
-- `ERX-REQ-OTS-0003` (PHASE_6 — Documentary evidence and OpenTimestamps) → `ERX-REQ-UTXO-0006` (PHASE_2 — Formal data and cryptography)
-- `ERX-REQ-PRIV-0004` (PHASE_2 — Formal data and cryptography) → `ERX-REQ-PRIV-0003` (PHASE_6 — Documentary evidence and OpenTimestamps)
-- `ERX-REQ-OPS-0005` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-OPS-0002` (PHASE_4 — ERX Core development)
-- `ERX-REQ-OPS-0006` (PHASE_3 — Software architecture and infrastructure) → `ERX-REQ-OPS-0002` (PHASE_4 — ERX Core development)
-- `ERX-REQ-INV-0005` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-INV-0004` (PHASE_1 — Normative closure and state model)
-- `ERX-REQ-INV-0005` (PHASE_9 — Testing, audit and recovery) → `ERX-REQ-UTXO-0011` (PHASE_1 — Normative closure and state model)
+## 3. Semantic disposition
 
-These are source-declared dependency references and preliminary phase allocations, not approved execution order or phase authorization. Cycles, directionality and whether a reference is a hard gate require explicit review.
+Every one of the 146 remaining tokens now has a proposed semantic class, rationale and receiving-gate note in the canonical CSV. The classes distinguish:
+- co-specification/traceability within a phase;
+- implementation realization and prerequisites;
+- normative, architectural, security and privacy constraints;
+- interface, cryptographic, key-management and transfer contracts;
+- verification and recovery-verification dependencies;
+- non-blocking emergency-path constraints;
+- institutional release and homologation gates;
+- documentary references, bounded deferrals and external prerequisites.
 
-## 4. Non-gap prerequisite/external references
+The complete rationale and exact external-reference mapping are recorded in `ERX-WP-0.9-SEMANTIC-DEPENDENCY-DISPOSITION-001.md`.
 
-- WP-0.7 source review
-- DOC-ISS-010
-- Cryptography/serialization ADR required
-- OTS interface specification
-- Adapter specification
-- Key-management decision
-- retention policy
-- UTXO-911-001 p.7 closure distinction
-- verifier specification
-- availability decision
-- ERX-REQ-AGENT-0003
-- Storage architecture
+## 4. Cycle disposition
 
-These entries may refer to a specification, ADR, source review, issue, policy or external interface rather than one of the 79 open-gap IDs. They remain unresolved until their authoritative deliverable and owner are identified.
+The following previously approved joint specification/contract dispositions remain unchanged:
+- UTXO-0003 ↔ UTXO-0004: joint normative/architectural constraint.
+- UTXO-0003 ↔ UTXO-0010: joint concurrency specification.
+- UTXO-0005 ↔ UTXO-0009: joint idempotency/replay specification.
 
-## 5. Acceptance boundary
+These six source tokens remain in the map. They are not strict precedence edges and do not imply sequential implementation order.
 
-This map completes an initial documentary extraction of declared dependency tokens. It does not claim that all technical, institutional or operational dependencies have been discovered. LAEV review is required to confirm edge semantics, criticality, direction, cycles, receiving-phase owner, fallback and release condition. All 79 underlying specification gaps remain OPEN.
+## 5. Approval and execution boundary
+
+The new semantic classifications are **PROPOSED — NOT APPROVED** pending LAEV review and confirmation by the receiving-phase authority. They do not establish a complete topological order, prove implementation, close the 79 underlying requirements, appoint institutional owners or authorize later phases.
+
+A dependency becomes an approved release gate only after its exact meaning, direction, interface/contract, receiving authority, evidence, fallback and release condition are approved. The map is a traceability and planning artifact, not proof that every possible dependency has been discovered.

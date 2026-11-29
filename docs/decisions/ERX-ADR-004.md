@@ -1,66 +1,50 @@
-# ERX-ADR-004 — Institutional endpoint and operator authentication, signatures and key lifecycle
+# ERX-ADR-004 — Institutional endpoint, regional routing and operator authentication
 
 | Field | Value |
 |---|---|
-| Version | 0.2.0 |
-| Status | PENDING — AUTHENTICATION REQUIREMENTS CLARIFIED; CRYPTOGRAPHIC PROFILE NOT APPROVED |
+| Version | 0.3.0 |
+| Status | PENDING — TRUST REQUIREMENTS CLARIFIED; CREDENTIAL PROFILE NOT APPROVED |
 | Authority | LAEV |
 | Date | 2026-11-29 |
 
 ## 1. Context
-UTXO-01 must establish reception through a genuine, institution-authorized 911 receiving/routing endpoint. UTXO-02 must establish that an authorized agent answered and completed the required initial protocol. OTS timestamps evidence commitments but does not authenticate the institution, endpoint, operator, workstation, training or truth of a claim.
+UTXO-01 must route a caller through genuine, institution-authorized 911 receiving infrastructure to an authorized operator/center in the caller's region. UTXO-02 records completion of the required initial protocol by the actual authorized operator. OTS timestamps commitments; it does not authenticate an endpoint, region, operator, workstation, qualification or spoken claim.
 
-## 2. Decision problem
-Define the trust chain and signed evidence that allows an independent verifier to distinguish:
-- an authorized 911 institution and receiving endpoint;
-- a call routed/received through that endpoint;
-- an authorized operator assigned to the call;
-- an authenticated operator workstation/session;
-- an operator qualification/training status valid at the relevant time;
-- an authorized closure event.
+## 2. Required trust chain
+1. **Institution:** institutional trust anchor identifies the legally/operationally responsible 911 authority and its credential issuer.
+2. **Receiving endpoint:** credential binds the receiving/routing endpoint to that institution. Signed receipt/routing evidence binds the unique call request to the endpoint.
+3. **Regional destination:** institution-controlled routing policy identifies an authorized region/center and the permitted operator pool. Location resolution status and provenance are recorded; uncertain location must not be falsely represented as precise.
+4. **Transfer acceptance:** receiving destination authenticates the transfer and returns a unique acceptance/receipt bound to CALL_ID, destination, nonce and transfer attempt. UTXO-01 consumption occurs only on the defined successful authorized transfer/acceptance event.
+5. **Operator:** institutional identity and current authorization bind the agent to the receiving center, role and call.
+6. **Workstation/session:** authenticated workstation/session binds the operator's protocol events to CALL_ID and SESSION_ID.
+7. **Training/protocol authority:** institution-maintained qualification/authorization record establishes which protocol version the operator was required to follow at event time. A spoken name or signature alone does not prove training or correct performance.
+8. **Closure:** terminal event is attributable to the responsible operator or authorized system actor.
 
-## 3. Required authentication layers
-1. **Institution trust:** a configured institutional trust anchor identifies the 911 authority and the credential issuer(s) it recognizes.
-2. **Endpoint trust:** the receiving endpoint presents a credential bound to the institution and endpoint identity. A signed routing/receipt record binds the call/session identifier to that endpoint and the relevant routing event.
-3. **Operator trust:** the operator has a unique institutional identity and a credential/status record establishing authorization for the relevant role at the event time.
-4. **Workstation/session trust:** the acceptance/protocol event is signed or otherwise authenticated by a trusted workstation/service identity and bound to the operator and call/session.
-5. **Training/qualification evidence:** the institution's authorization record must assert the relevant qualification or protocol authorization and its validity interval. A self-declared name or signature alone does not prove training.
-6. **Event integrity:** signatures bind canonical event bytes, call/session ID, event type, stage, issuer identity, event time and relevant predecessor/UTXO reference.
+## 3. Alternatives
+- Institution-managed trust roots and signed endpoint/operator credentials.
+- Existing institutional PKI/certificate infrastructure with defined ERX credential profiles.
+- Versioned, algorithm-agile signed envelopes mapped to institutional identity systems.
 
-## 4. Alternatives
-1. Ed25519 signatures with institution-managed trust roots and signed credentials/status records.
-2. ECDSA P-256 signatures using institution PKI/X.509 and defined certificate profiles.
-3. Algorithm-agile signed envelopes with versioned profiles and institution-selected trust anchors.
+## 4. Mandatory evidence
+Signatures/credentials must bind canonical event bytes, CALL_ID, SESSION_ID, event type, phase, issuer/actor, event time, protocol version where relevant, and predecessor/UTXO reference. Credential validity and revocation must be evaluated at event time and reported distinctly from current status.
 
-## 5. Evaluation criteria
-- Compatible with institutional identity and security infrastructure.
-- Precisely defined signed bytes and canonicalization.
-- Secure key custody, rotation, revocation and compromise response.
-- Historical validation using credential status at event time.
-- Offline/local verification during connectivity loss where trust material is already available.
-- OTS is not used as an identity or qualification authority.
+## 5. Decision status
+**PENDING.** Trust layers are requirements. LAEV has not approved a specific algorithm, credential format, trust-anchor governance, revocation protocol or key custody profile.
 
-## 6. Decision
-**PENDING — cryptographic profile not approved.** The six authentication layers above are requirements for evaluating the alternatives. LAEV must approve the algorithm/profile, trust-anchor governance, credential format and revocation/status mechanism before implementation.
+## 6. Rationale
+The system must prove the receiving endpoint and regional destination are authorized, and separately prove which operator handled the call and which protocol they were expected to perform. Neither caller ID nor OTS alone can establish these facts.
 
-## 7. Rationale
-The three UTXOs need trustworthy evidence of who/what performed each stage. UTXO-01 endpoint authenticity and UTXO-02 operator authenticity are different claims and must not be collapsed into one signature or inferred from OTS. Operator name spoken during the call is a protocol event, not a substitute for machine-verifiable institutional identity and qualification evidence.
+## 7. Dependencies
+ADR-001 defines phase transitions; ADR-003 defines signed manifest/log references; ADR-005 governs inter-center transfer; ADR-007 defines verification results.
 
-## 8. Consequences and dependencies
-- ADR-001 defines which transition events require authenticated signatures.
-- ADR-003 defines canonical manifest bytes and signature/manifest linkage.
-- ADR-005 defines trust and authorization for inter-center transfers.
-- ADR-007 defines independent trust-root configuration and historical verification.
-- Key compromise, credential expiry and revocation must not erase historical evidence; verification reports must distinguish valid-at-event-time, expired-now, revoked-before-event and status-unknown.
+## 8. Sources
+- UTXO-911-001 v1.0, sections 2–4.
+- ERX-ROADMAP-001 v1.0, Phases 1, 2, 5 and 8.
+- LAEV clarification in this project conversation, 2026-11-29.
 
-## 9. Sources
-- ERX-WP-0.8-CLARIFICATION-001.
-- ERX-ROADMAP-001, Phase 2.2.
-- UTXO DE COMUNICACIÓN 911 byLAEV.
-- ERX-DEC-CAND-004.
-
-## 10. History
-- 2026-11-29 — v0.1.0 initial draft.
-- 2026-11-29 — v0.2.0 separated institutional endpoint, operator, workstation, training and event-authenticity claims; crypto profile remains pending.
+## 9. History
+- 2026-11-29 — v0.1.0 initial.
+- 2026-11-29 — v0.2.0 prior trust model.
+- 2026-11-29 — v0.3.0 adds explicit regional routing and transfer-acceptance trust boundary.
 
 ---

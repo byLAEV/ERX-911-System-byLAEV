@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.2.0 |
 | Date | 2026-11-29 |
-| Status | SEMANTIC AND RISK DISPOSITION DRAFT COMPLETE — FORMAL GATES OPEN |
+| Status | 146 SEMANTIC DISPOSITIONS APPROVED BY LAEV — REMAINING FORMAL GATES OPEN |
 | Authority | LAEV |
 | Working branch | `wp-0.9-semantic-disposition` |
 | Base | `main` at the WP-0.9 working baseline |
@@ -13,7 +13,7 @@
 
 The documentary and analytical work for WP-0.9 has been extended to cover all 152 dependency tokens and all 88 risk records. The 146 tokens not covered by the three previously dispositioned cycle pairs now have individual proposed semantic classes, rationale and receiving-gate evidence requirements in the canonical dependency map. The 79 gap risks and nine WP-0.8 residual risks have explicit disposition while remaining OPEN.
 
-This is a complete **working draft for LAEV review**, not final WP-0.9 acceptance. Proposed semantic dispositions are not yet approved; institutional appointments, risk-accepting authorities, institutional control evidence and independent review remain open. Likelihood remains NOT_ASSESSED.
+This is a complete semantic work product with LAEV approval recorded for the 146 dispositions, but it is not final WP-0.9 acceptance. Receiving-phase confirmation and institutional gates remain open; institutional appointments, risk-accepting authorities, institutional control evidence and independent review remain open. Likelihood remains NOT_ASSESSED.
 
 ## 2. Reconciled baseline
 
@@ -48,7 +48,7 @@ The canonical file `registers/wp-0.9-dependency-map.csv` now records an individu
 
 The detailed record is `docs/phase-0/ERX-WP-0.9-SEMANTIC-DEPENDENCY-DISPOSITION-001.md`.
 
-**Approval boundary:** all 146 are marked PROPOSED — NOT APPROVED pending LAEV review and receiving-phase authority confirmation. No strict global topological order or implementation authorization is inferred.
+**Approval boundary:** LAEV has approved the 146 semantic dispositions on 2026-11-29. Receiving-phase authority confirmation and objective evidence remain mandatory; approval does not mean the dependencies are already satisfied. No strict global topological order or implementation authorization is inferred.
 
 ## 4. Risk disposition
 
@@ -78,7 +78,7 @@ A validator passing establishes structural consistency only. It does not approve
 | Gate | Status | Required evidence |
 |---|---|---|
 | LAEV rating baseline for 79 risks | SATISFIED | Existing rating decision, 2026-11-29 |
-| Proposed semantic disposition of 146 tokens | DRAFT COMPLETE — LAEV REVIEW REQUIRED | Explicit LAEV approval/revision and receiving-gate confirmation |
+| Proposed semantic disposition of 146 tokens | APPROVED BY LAEV — RECEIVING-GATE EVIDENCE PENDING | LAEV approval recorded; receiving-phase confirmation and objective evidence still required |
 | Three prior dependency cycles | DISPOSITIONED | Existing LAEV-directed cycle review |
 | 79 gap-risk treatments | DOCUMENTED — OPEN | Receiving-phase specification, control and test evidence |
 | Nine WP-0.8 residual risks | DISPOSITIONED — OPEN | Receiving actions and objective closure evidence |
@@ -95,4 +95,4 @@ This package does not authorize ERX deployment, call routing, dispatch, shadow o
 
 ## 8. Recommendation
 
-Submit this branch as a complete WP-0.9 working package for LAEV semantic review. Do not mark WP-0.9 COMPLETED or ACCEPTED until semantic dispositions are approved, institutional appointments/control evidence and risk authority are addressed or explicitly deferred by competent named authorities, validators pass on the final head, and the formal acceptance record is signed.
+Record the LAEV semantic approval and continue with the remaining formal gates. Do not mark WP-0.9 COMPLETED or ACCEPTED until receiving-phase evidence, institutional appointments/control evidence and risk authority are addressed or explicitly deferred by competent named authorities, validators pass on the final head, and the formal acceptance record is signed.

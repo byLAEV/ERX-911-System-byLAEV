@@ -81,7 +81,7 @@ OTS-02 exists even when the protocol was NOT_REACHED: it timestamps the phase-02
 
 An agent-availability UTXO belongs to the agent lifecycle, not the call lifecycle. It is not a fourth call UTXO and does not consume one of the three call-phase OTS slots.
 
-A fresh AVAILABLE output may be issued only after the agent explicitly selects ONLINE and the institution confirms current eligibility/readiness. Assignment consumes that AVAILABLE output once. BUSY, OFFLINE, PAUSED, signed-out, stale or unknown conditions must not leave a spendable AVAILABLE output. Call closure does not automatically make the operator available.
+A fresh AVAILABLE output may be issued only when the agent remains or becomes eligible and available and the institution confirms current readiness. When a call closes, the call's UTXO-03 terminates that communication. If the assigned operator is still available for another call, the availability lifecycle issues a new AGENT_AVAILABLE output (the next waiting-for-assignment cycle); if the operator is not available, no such output is issued. Assignment of the next call consumes that fresh AVAILABLE output once. BUSY, OFFLINE, PAUSED, signed-out, stale or unknown conditions must not leave a spendable AVAILABLE output. The call closure itself does not prove operator readiness; the availability condition must be confirmed separately.
 
 ## 4. Required UTXO fields and record allocation
 

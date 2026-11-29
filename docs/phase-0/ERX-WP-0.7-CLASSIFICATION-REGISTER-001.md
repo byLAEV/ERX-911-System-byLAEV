@@ -8,7 +8,7 @@
 | Status | WORKING CLASSIFICATION — CLAUSE-LEVEL REVIEW PENDING |
 | Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
-| Snapshot | 85 source candidates; 26 columns; source CSV blob 7e2d0a0d503b912eb29f764f3679797e0d45abb9 |
+| Snapshot | 85 source candidates; 26 columns; source CSV blob 8775f3cdb5490f8f8af1fb210903e6277360a0d1 |
 | Method | ERX-REQUIREMENTS-METHOD-001 v1.0.0 |
 
 ## 1. Control and conflict correction

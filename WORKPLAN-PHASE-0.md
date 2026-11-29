@@ -265,7 +265,7 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 
 ### WP-0.8 — Architecture Decision Register (ADR)
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** NOT_STARTED.
+**Execution status:** IN_PROGRESS — initiated 2026-11-29 on `wp-0.8-architecture-decisions`; initial eight ADR drafts and decision register created. All decisions remain PENDING / NOT APPROVED. See `docs/decisions/ERX-WP-0.8-INITIATION-AND-WORKPLAN-001.md`.
 
 **Activities**
 - [ ] 0.8.1 ADR purpose and format.

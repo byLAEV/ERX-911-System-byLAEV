@@ -63,8 +63,8 @@ A call's three phase UTXO records are a finite operational state machine, not a 
 
 `python -m unittest discover -s tests -v`
 
-The suite must test phase ordering, transfer acceptance, no OTS before acceptance, three phase commitments, no extra UTXOs for dialogue/location, double-spend and replay rejection, concurrent acceptance, cross-call and wrong-phase references, operator readiness/assignment, and persistence across process restart.
+The suite tests phase ordering, transfer acceptance, no OTS before acceptance, three phase commitments, no extra UTXOs for dialogue/location, double-spend and replay rejection, concurrent acceptance through one and two database connections, cross-call and wrong-phase references, operator readiness/assignment, event-ID collision, post-closure immutability and persistence across process restart. The latest recorded CI run executed 22 tests successfully on Python 3.12.
 
 ## 8. Acceptance boundary
 
-This work package may claim a passing reference implementation only when the CI run for the current branch head passes. It may not claim production readiness, institutional authentication, live emergency compatibility or complete WP-0.8 closure while the eight ADRs remain pending or the required approval and external integration gates remain open.
+This code is an exploratory, bounded reference prototype; it does not authorize Phase 1, live 911 integration or operational deployment. It may claim a passing reference implementation only when the CI run for the current branch head passes. The formal WP-0.8 package remains subject to its eight pending ADR decisions and LAEV approval. It may not claim production readiness, institutional authentication, live emergency compatibility or complete WP-0.8 closure while the eight ADRs remain pending or the required approval and external integration gates remain open.

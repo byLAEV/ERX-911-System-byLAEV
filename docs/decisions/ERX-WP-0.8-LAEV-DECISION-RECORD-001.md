@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.1.0 |
-| Status | PREPARED FOR LAEV DECISION — NOT APPROVED |
+| Version | 0.2.0 |
+| Status | EIGHT ADR DIRECTIONS ADOPTED — WP-0.8 CLOSEOUT PENDING |
 | Work package | WP-0.8 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
@@ -27,20 +27,20 @@ Provide one controlled place for LAEV to adopt or reject the eight ADR alternati
 
 ## Cross-cutting unresolved item
 
-The source documents do not fully settle the handling of a call that fails before all three completed phases. LAEV must decide whether such a case is represented as an incomplete/exception dossier without claiming three completed phase seals, or whether a defined closure event completes the third stage. Any resolution must preserve the three-stage call model and must never fabricate a successful transfer, operator protocol or conversation event.
+**Still pending:** The source documents do not fully settle the handling of a call that fails before all three completed phases. This authorization does not decide whether such a case is represented as an incomplete/exception dossier without claiming three completed phase seals, or whether a defined closure event completes the third stage. That decision remains explicitly open. Any resolution must preserve the three-stage call model and must never fabricate a successful transfer, operator protocol or conversation event.
 
 ## Approval record
 
 | ADR | LAEV decision | Exact approved version / blob | Date | Evidence |
 |---|---|---|---|---|
-| ADR-001 | PENDING | — | — | — |
-| ADR-002 | PENDING | — | — | — |
-| ADR-003 | PENDING | — | — | — |
-| ADR-004 | PENDING | — | — | — |
-| ADR-005 | PENDING | — | — | — |
-| ADR-006 | PENDING | — | — | — |
-| ADR-007 | PENDING | — | — | — |
-| ADR-008 | PENDING | — | — | — |
+| ADR-001 | APPROVED — SCOPE-LIMITED | v0.4.0 / bdedca5fc52457a669805feab06f6cdee5af4315 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-002 | APPROVED — SCOPE-LIMITED | v0.4.0 / 847eec274ff1444e860c4d4c50549ea7cb4a6ca1 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-003 | APPROVED — SCOPE-LIMITED | v0.4.0 / 22442d8c668b8d7d24becf7c5a1820eeddb8a481 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-004 | APPROVED — SCOPE-LIMITED | v0.4.0 / dcdf8ad23ee67865cdf66a818cc658e87a1e3d95 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-005 | APPROVED — SCOPE-LIMITED | v0.4.0 / c7a13de58de0aea2a5f7b5894f0dc202f97fcb05 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-006 | APPROVED — SCOPE-LIMITED | v0.4.0 / ebdb5f6e0c00aebdd7f3e684e97686cab6e25f6a | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-007 | APPROVED — SCOPE-LIMITED | v0.4.0 / be42aca4a5dcf6a0513f3fe601b7edca40b4bb43 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-008 | APPROVED — SCOPE-LIMITED | v0.4.0 / c31f3f1ed0eb62f75fe09be445b2c4d035ec5677 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 
 ## Closeout rule
 

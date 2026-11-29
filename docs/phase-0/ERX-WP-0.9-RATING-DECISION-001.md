@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Date | 2026-11-29 |
-| Status | QUALITATIVE FRAMEWORK APPLIED — FINAL WP ACCEPTANCE PENDING |
+| Status | LAEV BASELINE APPROVED — FINAL WP ACCEPTANCE PENDING |
 | Authority | LAEV |
 | Basis | LAEV instruction: “Continua y termina eso” (2026-11-29) |
 
@@ -33,13 +33,13 @@ P1_PROVISIONAL is used for critical consequences and requirements in the early n
 - A domain mapping does not prove the control is absent in every institution; it states what the accepted repository baseline does or does not evidence.
 - The 79 parent requirements remain OPEN until their receiving-phase specification and verification evidence are approved.
 - The receiving-phase role is a proposed accountability role, not a named appointment.
-- Three dependency cycles remain semantically unresolved; source references are preserved and no edge is silently deleted or reversed.
+- Three dependency cycles are dispositioned as joint specification/contract relationships in the dependency map and cycle review; source references are preserved and no edge is silently deleted or reversed.
 - Cross-phase dependency candidates remain source-declared, not an approved execution order.
 - No external legal, telecom, dispatch, privacy or safety authority has supplied acceptance evidence in this repository.
 
 ## 5. Required sign-off
 
-Final WP-0.9 acceptance requires LAEV review of the provisional ratings and dependency dispositions, and confirmation that the institutional appointment and external-authority evidence gaps are either resolved or explicitly accepted as deferred residual conditions with named owners, due gates and fallback. Until then, WP-0.9 is READY FOR FORMAL REVIEW, not COMPLETED.
+LAEV's review and approval of the 79 severity/provisional-priority classifications is recorded in Section 6. Final WP-0.9 acceptance still requires semantic review of the remaining dependency references and confirmation that institutional appointment and external-authority evidence gaps are either resolved or explicitly accepted as deferred residual conditions with named owners, due gates and fallback. Until then, WP-0.9 is READY FOR FORMAL REVIEW, not COMPLETED.
 
 
 ## 6. LAEV approval of the provisional rating baseline

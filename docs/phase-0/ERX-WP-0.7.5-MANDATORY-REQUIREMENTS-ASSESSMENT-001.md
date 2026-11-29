@@ -34,12 +34,12 @@ The method in ERX-REQUIREMENTS-METHOD-001 §§3.2–3.3 and 6.1 controls: preser
 
 | Recorded preliminary screening disposition | Count | Meaning |
 |---|---:|---|
-| MANDATORY_CANDIDATE | 73 | Source expresses an explicit obligation, prohibition or imperative applicable to the candidate |
+| MANDATORY_CANDIDATE | 76 | Source expresses an explicit obligation, prohibition or imperative applicable to the candidate |
 | NOT_MANDATORY | 7 | Definition, diagram-derived process path, proposed architecture, descriptive development scope/event distinction or evidentiary boundary; not an explicit mandatory obligation |
 | MIXED_MODALITY_SPLIT | 2 | One mandatory clause plus recommendation; one mandatory commitment output plus descriptive workflow retained separately |
-| **Total** | **82** | **82 unique source candidates; 85/85 have source locators and evidence summaries** |
+| **Total** | **85** | **85 unique source candidates; 85/85 have source locators and evidence summaries** |
 
-The 73 records remain candidates, not approved requirements. The seven NOT_MANDATORY records remain in the register and are not deleted or misrepresented as requirements. Both mixed parents are split at the individual layer: CRYPTO-0002 separates mandatory definition from recommendation; OTS-0003 separates the per-JSON independent commitment candidate from the descriptive evidence-workflow sequence.
+The 76 records remain candidates, not approved requirements. The seven NOT_MANDATORY records remain in the register and are not deleted or misrepresented as requirements. Both mixed parents are split at the individual layer: CRYPTO-0002 separates mandatory definition from recommendation; OTS-0003 separates the per-JSON independent commitment candidate from the descriptive evidence-workflow sequence.
 
 ## 4. Resolution of the six prior unresolved source records
 
@@ -64,22 +64,22 @@ The parent remains MIXED_MODALITY_SPLIT in the source register. The recommendati
 
 | Recorded inherited screening disposition (provisional) | Count |
 |---|---:|
-| MANDATORY_CANDIDATE | 95 |
+| MANDATORY_CANDIDATE | 98 |
 | NOT_MANDATORY | 11 |
 | RECOMMENDATION_CANDIDATE | 1 |
-| **Total** | **107** |
+| **Total** | **110** |
 
 Validation results:
 - 110/110 individual IDs are unique.
 - 110/110 child records retain a parent candidate reference.
 - 0 orphan parent references.
 - 110/110 have a source ID, source locator and individual statement.
-- All 107 child records have independent semantic-fidelity VERIFIED dispositions; condition/scope checks PASS; actor/trigger/outcome checks PASS or explicitly justified NOT_APPLICABLE for descriptive/definitional records.
-- All 107 child records have final independent modality and source-fidelity dispositions; no child remains in a pending-revalidation state.
+- All 110 child records have independent semantic-fidelity VERIFIED dispositions; condition/scope checks PASS; actor/trigger/outcome checks PASS or explicitly justified NOT_APPLICABLE for descriptive/definitional records.
+- All 110 child records have final independent modality and source-fidelity dispositions; no child remains in a pending-revalidation state.
 - Conditional scope (including “when available”, “where technically possible”, and “when institutionally authorized”) is preserved in the individual statements.
 - The 0002-A / 0002-B split preserves the original parent lineage and separates obligation from recommendation.
 
-The individual-level results and rationale are recorded in `registers/wp-0.7.5-individual-semantic-review.csv`; the canonical `registers/requirement-identification-register.csv` was synchronized with all 107 child reviews. The source-candidate `registers/requirements-traceability.csv` was synchronized with all 82 source dispositions.
+The individual-level results and rationale are recorded in `registers/wp-0.7.5-individual-semantic-review.csv`; the canonical `registers/requirement-identification-register.csv` was synchronized with all 110 child reviews. The source-candidate `registers/requirements-traceability.csv` was synchronized with all 85 source dispositions.
 
 ## 7. Traceability and machine-readable evidence
 

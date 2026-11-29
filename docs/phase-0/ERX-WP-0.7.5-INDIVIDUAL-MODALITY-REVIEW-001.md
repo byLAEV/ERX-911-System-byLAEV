@@ -73,4 +73,4 @@ End of ERX-WP-0.7.5-INDIVIDUAL-MODALITY-REVIEW-001 v1.4.0.
 
 ## Unified reconciliation addendum — 2026-11-28
 
-Three child records were restored from PR #3 and reviewed independently: `ERX-REQ-OPS-0006`, `ERX-REQ-AVAIL-0003`, and `ERX-REQ-INV-0005`. The current review matrix contains 110 unique individual records linked to 85 source candidates. The restored entries remain candidates, not approved baseline requirements. The deterministic acceptance gate passed for 85/110 on GitHub Actions run #40 (commit `eab873eff3ac3e354765fba60aae022a8a2400c1`).
+Three child records were restored from PR #3 and reviewed independently: `ERX-REQ-OPS-0006`, `ERX-REQ-AVAIL-0003`, and `ERX-REQ-INV-0005`. The current review matrix contains 110 unique individual records linked to 85 source candidates. The restored entries remain candidates, not approved baseline requirements. The deterministic acceptance gate passed for 85/110 on GitHub Actions run #65 (commit `c168eac5fcb33adad4c7fe72020c3bd2a7532148`).

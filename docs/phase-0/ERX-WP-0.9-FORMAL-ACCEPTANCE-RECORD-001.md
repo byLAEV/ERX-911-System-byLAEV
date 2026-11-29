@@ -27,7 +27,7 @@ The WP-0.9 documentary package is submitted for formal review. The available rep
 ## 3. Exceptions preventing unconditional acceptance
 
 1. LAEV approved the 79 severity/provisional-priority classifications as the WP-0.9 baseline on 2026-11-29. The rating-approval gate is SATISFIED. Likelihood remains NOT_ASSESSED.
-2. OPEN — 146 remaining dependency tokens require semantic review: 55 cross-phase candidates and 91 same-phase/non-gap references.
+2. OPEN — 146 remaining dependency tokens require semantic review: 59 cross-phase candidates, 71 same-phase relationships and 16 non-gap/external references.
 3. Actual institutional execution owners and risk-accepting authorities have not been appointed in the repository evidence.
 4. Institutional control evidence and independent external assurance are not supplied.
 5. Likelihood remains NOT_ASSESSED due to lack of operational evidence.
@@ -61,3 +61,8 @@ WP-0.9 may be marked COMPLETED only after the exceptions above are resolved or e
 LAEV approval of the qualitative rating baseline is recorded on 2026-11-29. This resolves the rating-baseline approval gate only. It does not constitute final acceptance of WP-0.9 or acceptance of operational residual risks. The remaining institutional, dependency-semantic, control-evidence and named-authority gates remain open.
 
 Implementation configurability is permitted under version control and audit requirements: retain the approved baseline, preserve change history, require a reason and evidence for each change, and prohibit silent closure or deletion of open risks.
+
+
+## 7. Dependency count correction — 2026-11-29
+
+The canonical map contains 152 tokens: 75 same-phase, 61 cross-phase and 16 non-gap/external. Six tokens in three cycle pairs have documented joint-specification/contract dispositions. The remaining 146 are 71 same-phase, 59 cross-phase and 16 non-gap/external. See [ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001](ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001.md). All 146 remain semantically open. This correction does not satisfy the semantic validation gate or change the draft acceptance decision.

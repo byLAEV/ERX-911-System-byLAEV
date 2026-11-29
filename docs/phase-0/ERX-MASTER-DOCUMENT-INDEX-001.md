@@ -220,3 +220,7 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 
 **Phase 0 status: OPEN — NOT READY FOR FORMAL CLOSURE.** No independent audit, institutional residual-risk acceptance or Phase 1 authorization is claimed.
 
+
+## 19. WP-0.9 dependency count reconciliation — 2026-11-29
+
+[ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001 v0.1.0](ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001.md) is catalogued as IDX-111. It records the canonical 152-token population (75 same-phase, 61 cross-phase, 16 non-gap/external), six cycle tokens already dispositioned, and 146 remaining semantically open tokens (71 same-phase, 59 cross-phase, 16 non-gap/external). This is a structural count correction only; WP-0.9 remains IN_PROGRESS and not accepted.

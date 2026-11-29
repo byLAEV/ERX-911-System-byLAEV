@@ -56,3 +56,8 @@ This readiness report remains a review document, not final WP-0.9 acceptance.
 ## 7. Dependency triage and role accountability
 
 All 146 dependency tokens not covered by the three cycle dispositions have been assigned a required accountable receiving-phase role and gate in the dependency map. This is a role requirement, not an appointment of an individual or institution. The map distinguishes same-phase requirement relationships, cross-phase interface/prerequisite candidates and non-gap/external references. It deliberately does not infer strict precedence from source tokens alone. Each receiving-phase owner must validate exact meaning, authority, interface, fallback and release evidence before the edge is approved. All 79 gap-risk records also identify the required role; the execution-owner field explicitly states ROLE_ONLY_NOT_APPOINTED.
+
+
+## 8. Dependency population reconciliation — 2026-11-29
+
+The canonical dependency CSV was re-read in full and reconciled in [ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001 v0.1.0](ERX-WP-0.9-DEPENDENCY-COUNT-RECONCILIATION-001.md). The 152-token population consists of 75 same-phase requirement edges, 61 cross-phase requirement edges and 16 non-gap/external references. Six tokens in the three documented cycle pairs have joint-contract dispositions (four same-phase and two cross-phase). The remaining 146 open tokens therefore comprise 71 same-phase, 59 cross-phase and 16 non-gap/external references. This corrects the earlier full-population versus remaining-population presentation; it does not change the semantic status: all 146 remain OPEN for semantic validation, and the CSV's general semantic_status field remains TRIAGED — SEMANTIC VALIDATION OPEN for all rows. Role triage is not appointment or approval.

@@ -146,7 +146,7 @@ A draft, repository commit or completed checklist alone is not acceptance. Indep
 | Activity | Status | Exit evidence |
 |---|---|---|
 | Phase 1 authorization and initiation | COMPLETED | Initiation record |
-| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.2 — working draft |
+| WP-1.1 UTXO definition | IN_REVIEW | `docs/phase-1/ERX-UTXO-ENGINE-001.md` v0.1.3 — working draft |
 | WP-1.2 State machines | IN_REVIEW | `docs/phase-1/ERX-STATE-MACHINES-001.md` v0.1.2 — working draft |
 | WP-1.3 Transition catalogue | NOT_STARTED | Transition catalogue |
 | WP-1.4 Special scenarios | NOT_STARTED | Exception specification |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate WP-0.9 dependency-map integrity and proposed semantic disposition."""
+"""Validate WP-0.9 dependency-map integrity and LAEV-approved semantic dispositions."""
 import csv, pathlib, sys
 R = pathlib.Path(__file__).resolve().parents[1]
 gaps = list(csv.DictReader((R/"registers/risk-dependency-register.csv").open(encoding="utf-8-sig", newline="")))
@@ -18,8 +18,11 @@ for x in edges:
     if x["dependency_type"] != expected: errors.append(f"Wrong edge type {x['dependency_id']}")
     if x["dependency_id"] in cycles:
         if "JOINT_" not in x["validation_note"] and "joint" not in x["validation_note"].lower(): errors.append(f"Cycle disposition missing {x['dependency_id']}")
-    elif x["semantic_status"] != "PROPOSED — NOT APPROVED; RECEIVING-GATE EVIDENCE PENDING":
-        errors.append(f"Remaining token lacks proposed semantic disposition {x['dependency_id']}")
+    elif x["semantic_status"] not in {
+        "PROPOSED — NOT APPROVED; RECEIVING-GATE EVIDENCE PENDING",
+        "APPROVED BY LAEV — 2026-11-29; RECEIVING-GATE EVIDENCE AND INSTITUTIONAL ACCEPTANCE PENDING",
+    }:
+        errors.append(f"Remaining token lacks a valid proposed/approved semantic disposition {x['dependency_id']}")
     if not x["triage_class"] or not x["validation_note"] or not x["triage_note"]:
         errors.append(f"Incomplete semantic rationale {x['dependency_id']}")
 if errors:
@@ -29,4 +32,6 @@ if errors:
 remaining = [x for x in edges if x["dependency_id"] not in cycles]
 counts = {}
 for x in remaining: counts[x["dependency_type"]] = counts.get(x["dependency_type"], 0) + 1
-print(f"WP-0.9 SEMANTIC DEPENDENCY MAP: PASS — {len(edges)} tokens; 6 prior cycle tokens preserved; {len(remaining)} proposed semantic dispositions; {counts}; no source edge removed or reversed.")
+approved = sum(1 for x in remaining if x["semantic_status"].startswith("APPROVED BY LAEV"))
+proposed = len(remaining) - approved
+print(f"WP-0.9 SEMANTIC DEPENDENCY MAP: PASS — {len(edges)} tokens; 6 prior cycle tokens preserved; {approved} LAEV-approved semantic dispositions; {proposed} proposed dispositions; {counts}; no source edge removed or reversed.")

@@ -6,7 +6,7 @@
 | Date | 2026-11-29 |
 | Status | READY FOR FORMAL REVIEW — ACCEPTANCE GATES OPEN |
 | Authority | LAEV |
-| Repository baseline | main after PR #19 |
+| Repository baseline | main after PR #20 |
 
 ## 1. Executive finding
 

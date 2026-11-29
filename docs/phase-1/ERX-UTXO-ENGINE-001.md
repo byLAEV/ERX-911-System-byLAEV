@@ -4,7 +4,7 @@
 | Control field | Value |
 |---|---|
 | Document ID | ERX-UTXO-ENGINE-001 |
-| Version | 0.1.2 |
+| Version | 0.1.3 |
 | Status | WORKING DRAFT — WP-1.1 — REVIEW REQUIRED |
 | Project | ERX byLAEV — 911 Double-Spend System |
 | Phase / Work Package | Phase 1 — WP-1.1 |
@@ -63,13 +63,13 @@ Each individual 911 communication uses the following three defined call-stage ou
 
 | Stage | Output type | Creation meaning | Consumption / terminal meaning |
 |---|---|---|---|
-| 01 | CALL_INGRESS | A unique incoming request has been admitted by a genuine institution-authorized receiving endpoint, with an authorized destination/routing decision recorded | Consumed once on authenticated successful destination acceptance; if the communication disconnects before acceptance, consumed by the authorized terminal closure/cancellation path |
-| 02 | CALL_PROTOCOL | The real authorized operator has completed the required initial presentation/protocol and has begun intake of the caller's declaration | Created only when that protocol actually occurred; consumed by the terminal communication closure |
-| 03 | CALL_CLOSURE | The device-to-center communication has disconnected and its terminal event and actual event history are recorded | Terminal call-stage output; no transition may reopen the same communication |
+| 01 | CALL_INGRESS | A unique incoming request has been admitted by a genuine institution-authorized receiving endpoint. It remains the active call output while routing/transfer and initial operator protocol are pending | Consumed once by the next actual call-stage transition: creation of CALL_PROTOCOL when the required initial operator protocol is established, or creation of CALL_CLOSURE if the authoritative communication disconnect occurs first |
+| 02 | CALL_PROTOCOL | The real authorized operator has completed the required initial presentation/protocol and has begun intake of the caller's declaration | Created by consuming CALL_INGRESS; remains the active call output during the communication and is consumed once by the terminal disconnect event |
+| 03 | CALL_CLOSURE | The device-to-center communication has disconnected and its terminal event and actual event history are recorded | Created by consuming whichever call-stage output is active at disconnect (CALL_INGRESS if protocol was never reached, otherwise CALL_PROTOCOL); terminal output; no reopening |
 
-UTXO-02 is not created for a protocol that was not reached or completed. UTXO-03 is nevertheless mandatory whenever the device-to-center communication disconnects after the request has been admitted to ERX. The closure manifest records earlier phase outcomes as COMPLETED or NOT_REACHED. No operator, greeting, declaration, dialogue or action may be fabricated.
+UTXO-02 is not created for a protocol that was not reached or completed. If the authoritative disconnect occurs before UTXO-02 exists, UTXO-01 remains the active unspent output and is consumed directly to create UTXO-03. If UTXO-02 exists, that output is consumed to create UTXO-03. The closure manifest records earlier phase outcomes as COMPLETED or NOT_REACHED. No operator, greeting, declaration, dialogue or action may be fabricated.
 
-Transfer acceptance does not create an additional call-stage output. Assignment, location updates, declaration, dialogue, dispatch references, individual screen inputs, retries, OTS updates and complementary events are recorded as authenticated events or references in the call log, not as extra call UTXOs.
+Transfer acceptance does not itself consume CALL_INGRESS and does not create an additional call-stage output. It is an authenticated event within phase 01. CALL_INGRESS remains active until the required operator protocol creates CALL_PROTOCOL, or the authoritative disconnect creates CALL_CLOSURE. Assignment, location updates, declaration, dialogue, dispatch references, individual screen inputs, retries, OTS updates and complementary events are events/references in the call log, not extra call UTXOs.
 
 ### 3.3 Three OTS phase commitments
 
@@ -181,7 +181,7 @@ The observations above are intentionally recorded as gaps. They must not be repr
 | ID | Issue requiring a decision | Significance | Receiving work package / gate | Status |
 |---|---|---|---|---|
 | UTXO-OPEN-01 | Define whether UTXO_ID is an ERX identifier, transaction outpoint, or a pair with an explicit mapping | Output identity and spend references must be unambiguous | WP-1.3, then Phase 2 schema | OPEN |
-| UTXO-OPEN-02 | Define the exact transaction/input relationship for UTXO-03 when UTXO-01 has already been consumed by transfer acceptance and UTXO-02 was never created | A closure output must be issued without inventing a predecessor or a fourth call output; the single-use chain must remain coherent | WP-1.3 — CRITICAL | OPEN |
+| UTXO-OPEN-02 | Formalize and test the conditional predecessor for UTXO-03: consume UTXO-01 if protocol was never reached, otherwise consume UTXO-02 | Closure must consume exactly the last active call output; no fourth call output or spent-output reuse | WP-1.3 — event authority, atomic transition and tests | CLARIFIED BY LAEV — IMPLEMENTATION RULES / TESTS PENDING |
 | UTXO-OPEN-03 | Define the immutable document bytes and the hash/canonicalization profile used by DOCUMENT_HASH | A hash is meaningful only against a reproducible byte representation | Phase 2 | OPEN |
 | UTXO-OPEN-04 | Define the signed authorization envelope, issuer identity resolution and event-time credential validity/revocation check | Prevents an untrusted system/actor from minting or consuming institutional state | WP-1.3 for authority per transition; Phase 2/5 for profiles | OPEN |
 | UTXO-OPEN-05 | Define the event time versus committed creation time fields and trusted clock/source semantics | Preserves chronology without conflating observation, processing and timestamp anchoring | WP-1.3 and Phase 2 | OPEN |
@@ -190,7 +190,7 @@ The observations above are intentionally recorded as gaps. They must not be repr
 | UTXO-OPEN-08 | Define the complete agent-availability output identity, renewal, expiry/revocation and recovery rules | Prevents duplicate assignment and stale availability resurrection | WP-1.2 / WP-1.3, then Phase 2 | OPEN |
 | UTXO-OPEN-09 | Define when the phase-01 manifest is finalized and OTS-01 is queued: at initial ingress or after the authorized transfer result is known | The adopted phase-01 evidence purpose includes the transfer result; the current prototype queues a PENDING manifest at ingress and does not replace it after acceptance | WP-1.3, with Phase 2 implementation alignment | OPEN |
 
-UTXO-OPEN-02 is a critical design gate. The draft does not resolve it by inventing a new call UTXO, reusing a consumed output, or silently assigning a predecessor. WP-1.3 must specify a transaction model consistent with the adopted three-output call model before the transition catalogue can be accepted.
+LAEV has clarified the intended predecessor rule: UTXO-01 remains active through transfer acceptance until UTXO-02 is actually created by the required operator protocol. If protocol is never reached, the authoritative disconnect consumes UTXO-01 directly to create UTXO-03. If protocol was reached, disconnect consumes UTXO-02. WP-1.3 must formalize the authenticated disconnect source, atomic transaction, idempotency and concurrency behavior, and acceptance tests. No fourth call UTXO is introduced.
 
 ## 8. Scope exclusions
 
@@ -216,7 +216,8 @@ Acceptance of this document requires explicit LAEV disposition of the field sema
 |---|---|---|
 | 0.1.0 | 2026-11-29 | Initial Phase 1 WP-1.1 draft prepared from the Roadmap, foundational sources, adopted ADRs and existing reference code |
 | 0.1.1 | 2026-11-29 | Added drafting provenance and explicit OTS-01 phase-manifest finalization issue for WP-1.3 |
-| 0.1.2 | 2026-11-29 | Clarified that the active call output remains unspent through transfer acceptance; automatic disconnect consumes the last active call output to create UTXO-03; next agent-availability cycle is a separate conditional output |
+| 0.1.2 | 2026-11-29 | Clarified the next agent-availability cycle as a separate conditional output |
+| 0.1.3 | 2026-11-29 | Corrected the normative call-stage predecessor rule: transfer acceptance does not spend UTXO-01; automatic disconnect consumes the actual last active call output to create UTXO-03 |
 
 ---
 End of ERX-UTXO-ENGINE-001.

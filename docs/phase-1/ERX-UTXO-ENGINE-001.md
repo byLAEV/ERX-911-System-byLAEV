@@ -20,7 +20,7 @@ This is a normative model draft. It does not authorize production code, live 911
 ## 2. Controlling boundaries
 
 1. Each call follows the adopted three-output model: UTXO-01 records receipt of the request; authenticated acceptance by an identified authorized operator consumes UTXO-01 and creates UTXO-02; UTXO-02 remains the active call output through initial protocol and development; communication closure consumes the active call output and creates UTXO-03. If the call disconnects before acceptance, the early-closure path consumes UTXO-01 and creates UTXO-03 without inventing UTXO-02.
-2. OTS-01, OTS-02 and OTS-03 are phase evidence commitments. OTS-02 must timestamp a COMPLETED or NOT_REACHED phase-02 manifest. OTS submission and confirmation are asynchronous and never gate emergency handling.
+2. OTS-01, OTS-02 and OTS-03 are phase evidence commitments. OTS-02 commits the acceptance and initial-protocol evidence; its manifest status distinguishes COMPLETED, ACCEPTED_PROTOCOL_INCOMPLETE and NOT_REACHED. OTS submission and confirmation are asynchronous and never gate emergency handling.
 3. Agent availability is a separate UTXO lifecycle, not a fourth call UTXO.
 4. Call UTXOs and agent-availability UTXOs are different output types and cannot substitute for one another.
 5. Consumption and successor creation are one atomic logical operation in the authoritative institutional store.
@@ -60,7 +60,7 @@ The event document MUST NOT be treated as a spendable UTXO. A UTXO MUST NOT be t
 
 ### 5.1 UTXO-01 — Incoming request / authorized transfer
 
-A unique incoming request creates the initial call output after the configured institutional ingress and destination authorization checks. It identifies the call and its pending transfer state. Authenticated acceptance by the authorized destination is an event within phase 1 and consumes UTXO-01 exactly once. It does not create a fourth call output.
+A unique incoming request creates the initial call output after the configured institutional ingress and destination authorization checks. It identifies the call and its pending transfer state. Acceptance by an identified, institutionally authorized operator consumes UTXO-01 exactly once and creates UTXO-02 atomically.
 
 OTS-01 commits the phase-01 manifest. The precise manifest update/commitment timing relative to transfer acceptance is an implementation detail requiring Phase 2 specification; the evidence record must not claim acceptance before it occurs.
 
@@ -101,10 +101,10 @@ A compare-and-set/conditional update or equivalent database constraint MUST ensu
 ## 8. Failure and uncertainty
 
 - Unauthorized ingress: do not issue a valid call UTXO; record a controlled rejection/observation through the institution's policy.
-- Failed or unaccepted transfer: do not claim transfer completion.
+- Failed routing or unaccepted call: do not claim operator acceptance or create UTXO-02.
 - Disconnect before transfer acceptance: close the received request using UTXO-03; mark later phases NOT_REACHED.
-- Disconnect after transfer acceptance but before operator protocol: create UTXO-03; do not create UTXO-02; OTS-02 records NOT_REACHED.
-- Disconnect after protocol completion: consume UTXO-02 and create UTXO-03.
+- Disconnect after operator acceptance but before initial protocol completion: consume UTXO-02 and create UTXO-03; OTS-02 records ACCEPTED_PROTOCOL_INCOMPLETE.
+- Disconnect after initial protocol/development: consume UTXO-02 and create UTXO-03.
 - OTS outage: keep the durable commitment pending; do not block call progress or closure.
 - ERX unavailable: institutional emergency handling continues independently; recovery reconciles records without resurrecting consumed outputs.
 - Unknown/stale state: fail closed for new ERX authorization and use institutional fallback; never infer AVAILABLE or unconsumed from missing evidence.

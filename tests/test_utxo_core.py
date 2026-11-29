@@ -268,8 +268,8 @@ class UTXOTests(unittest.TestCase):
     def test_two_database_connections_cannot_double_spend(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "shared.sqlite")
-            first = ERXUTXOEngine(path)
-            second = ERXUTXOEngine(path)
+            first = ERXUTXOEngine(path, allow_unsafe_test_authorizations=True)
+            second = ERXUTXOEngine(path, allow_unsafe_test_authorizations=True)
             try:
                 one = first.receive_call(
                     event_id="shared-receive", call_id="shared-call",
@@ -383,7 +383,7 @@ class UTXOTests(unittest.TestCase):
     def test_persistent_database_reopens_with_spent_state(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "erx.sqlite")
-            first = ERXUTXOEngine(path)
+            first = ERXUTXOEngine(path, allow_unsafe_test_authorizations=True)
             one = first.receive_call(
                 event_id="receive-persist", call_id="persisted",
                 endpoint_id="911-main", destination_id="center-A",
@@ -394,7 +394,7 @@ class UTXOTests(unittest.TestCase):
                 previous=one["utxo"], destination_acceptance_authorized=True,
             )
             first.close()
-            second = ERXUTXOEngine(path)
+            second = ERXUTXOEngine(path, allow_unsafe_test_authorizations=True)
             try:
                 self.assertTrue(second.call_utxos("persisted")[0]["spent_by"])
                 self.assertEqual([1], [x["phase"] for x in second.ots_status("persisted")])

@@ -12,13 +12,13 @@
 
 ## 1. Scope
 
-This record documents independent child-level verification of all 107 individual records against their exact source passages or Atlas plates, parent lineage, scope, actor, trigger, outcome and normative force. Each record has a row-specific evidence summary and rationale. The five previously verified records were rechecked; the 102 pending records were resolved.
+This record documents independent child-level verification of all 110 individual records against their exact source passages or Atlas plates, parent lineage, scope, actor, trigger, outcome and normative force. Each record has a row-specific evidence summary and rationale. The original 107-record review was supplemented with three restored PR #3 records; all 110 currently have independent review evidence.
 
 ## 2. Population and structural checks
 
 - 110/110 individual records independently reviewed and VERIFIED.
 - 110 unique individual IDs.
-- All 82 parent candidates represented.
+- All 85 parent candidates represented.
 - 0 orphan parent references.
 - All 110 records contain a source ID, locator and statement.
 - 110/110 semantic-fidelity dispositions VERIFIED; condition/scope checks PASS; actor/trigger/outcome checks PASS or explicitly justified NOT_APPLICABLE.

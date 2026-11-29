@@ -1,9 +1,9 @@
 decision_id,title,status,decision_authority,source_candidate,version
-ERX-ADR-001,"Three call UTXO stages and single-use transitions",PENDING,LAEV,ERX-DEC-CAND-001,0.3.0
-ERX-ADR-002,"Independent operator availability UTXO lifecycle",PENDING,LAEV,ERX-DEC-CAND-002,0.3.0
-ERX-ADR-003,"Three phase JSON manifests sequential logs and OTS",PENDING,LAEV,ERX-DEC-CAND-003,0.3.0
-ERX-ADR-004,"Institutional endpoint regional routing and operator authentication",PENDING,LAEV,ERX-DEC-CAND-004,0.3.0
-ERX-ADR-005,"Authorized regional and inter-center call transfer",PENDING,LAEV,ERX-DEC-CAND-005,0.3.0
-ERX-ADR-006,"Atomic transitions append-only logs and recovery",PENDING,LAEV,ERX-DEC-CAND-006,0.3.0
-ERX-ADR-007,"Independent verification of three UTXO phases and three OTS proofs",PENDING,LAEV,ERX-DEC-CAND-007,0.3.0
-ERX-ADR-008,"Consensus scope and local UTXO authority for 911",PENDING,LAEV,ERX-DEC-CAND-008,0.3.0
+ERX-ADR-001,"Three call UTXO stages and single-use transitions",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-001,0.4.0
+ERX-ADR-002,"Independent operator availability UTXO lifecycle",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-002,0.4.0
+ERX-ADR-003,"Three phase JSON manifests sequential logs and OTS",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-003,0.4.0
+ERX-ADR-004,"Institutional endpoint regional routing and operator authentication",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-004,0.4.0
+ERX-ADR-005,"Authorized regional and inter-center call transfer",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-005,0.4.0
+ERX-ADR-006,"Atomic transitions append-only logs and recovery",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-006,0.4.0
+ERX-ADR-007,"Independent verification of three UTXO phases and three OTS proofs",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-007,0.4.0
+ERX-ADR-008,"Consensus scope and local UTXO authority for 911",ADOPTED_SCOPE_LIMITED,LAEV,ERX-DEC-CAND-008,0.4.0

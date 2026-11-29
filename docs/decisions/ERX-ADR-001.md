@@ -2,10 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
-| Status | PENDING — LAEV FLOW CLARIFIED; FORMAL TRANSITION DECISION PENDING |
+| Version | 0.4.0 |
+| Status | ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
+
+
+## Formal decision
+LAEV authorized adoption of the recommended direction for this ADR on 2026-11-29. This adoption approves the architectural direction and stated boundaries in this version; it does not approve deferred implementation profiles, production deployment, institutional certification or any detail explicitly left for a later work package.
 
 ## 1. Governing source and requirement
 This ADR implements the three-stage model in UTXO-911-001 v1.0, sections 1–6, refined by LAEV's clarification dated 2026-11-29. Every individual incoming 911 call has exactly three call-lifecycle UTXO outputs and three corresponding OTS evidence commitments. The operator availability output is a separate agent-lifecycle UTXO and is not counted among the three UTXOs of a call.
@@ -45,7 +49,7 @@ After UTXO-03, the operator chooses ONLINE/available or OFFLINE/unavailable. A f
 - One call UTXO only plus logs — rejected because it removes the three explicit phase states required by the source specification.
 
 ## 7. Decision status
-**PENDING.** This version records the controlling LAEV requirement and corrects the previous interpretation. It does not approve a concrete transaction encoding, cryptographic profile or production implementation. Those require the transition specification and explicit approval.
+**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** This version records the controlling LAEV requirement and corrects the previous interpretation. It does not approve a concrete transaction encoding, cryptographic profile or production implementation. Those require the transition specification and explicit approval.
 
 ## 8. Dependencies and consequences
 ADR-002 defines availability separately. ADR-003 defines the three phase manifests and asynchronous OTS queue. ADR-004 defines institutional/operator credentials and signed events. ADR-006 defines atomicity, idempotency and recovery. ADR-007 verifies UTXO, identity and OTS independently. ADR-008 limits consensus claims to the deployment topology.
@@ -60,5 +64,7 @@ ADR-002 defines availability separately. ADR-003 defines the three phase manifes
 - 2026-11-29 — v0.1.0 initial draft.
 - 2026-11-29 — v0.2.0 prior interpretation.
 - 2026-11-29 — v0.3.0 corrected to exactly three call UTXO stages, three OTS commitments, and a separate optional agent-availability UTXO.
+
+- 2026-11-29 — v0.4.0 adopted by LAEV, scope-limited; deferred specifications remain open.
 
 ---

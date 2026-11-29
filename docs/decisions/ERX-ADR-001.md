@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.4.0 |
+| Version | 0.5.0 |
 | Status | ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
@@ -68,6 +68,7 @@ ADR-002 defines availability separately. ADR-003 defines the three phase manifes
 - 2026-11-29 — v0.3.0 corrected to exactly three call UTXO stages, three OTS commitments, and a separate optional agent-availability UTXO.
 
 - 2026-11-29 — v0.4.0 adopted by LAEV, scope-limited; deferred specifications remain open.
+- 2026-11-29 — v0.5.0 clarifies that any device-to-center disconnect triggers UTXO-03/OTS-03, with uncompleted earlier stages marked NOT_REACHED.
 - 2026-11-29 — v0.5.0 clarifies that any communication disconnect triggers UTXO-03/OTS-03; uncompleted earlier stages are NOT_REACHED, not fabricated.
 
 ---

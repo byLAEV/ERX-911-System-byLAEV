@@ -2,10 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
-| Status | PENDING — VERIFICATION CONTRACT CLARIFIED; IMPLEMENTATION NOT APPROVED |
+| Version | 0.4.0 |
+| Status | ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
+
+
+## Formal decision
+LAEV authorized adoption of the recommended direction for this ADR on 2026-11-29. This adoption approves the architectural direction and stated boundaries in this version; it does not approve deferred implementation profiles, production deployment, institutional certification or any detail explicitly left for a later work package.
 
 ## 1. Context
 The verifier independently evaluates each call's three UTXO phase transitions, three phase manifests/OTS commitments, ordered call log, institutional endpoint/region, operator identity/protocol and closure. It separately verifies the operator availability UTXO lifecycle when included. OTS alone does not authenticate source identity or prove the factual correctness of the logs.
@@ -35,7 +39,7 @@ Report every dimension independently with source references, verifier version an
 - Shared conformance specification with standalone verifier and optional service API.
 
 ## 5. Decision status
-**PENDING.** Validation dimensions and result vocabulary are clarified; deployment, trust-root distribution, supported schema/profile and evidence export remain undecided.
+**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** Validation dimensions and result vocabulary are clarified; deployment, trust-root distribution, supported schema/profile and evidence export remain undecided.
 
 ## 6. Dependencies
 ADR-001 transition chain; ADR-003 manifests/log; ADR-004 trust; ADR-006 recovery; ADR-002 availability.
@@ -49,5 +53,7 @@ ADR-001 transition chain; ADR-003 manifests/log; ADR-004 trust; ADR-006 recovery
 - 2026-11-29 — v0.1.0 initial.
 - 2026-11-29 — v0.2.0 prior verifier model.
 - 2026-11-29 — v0.3.0 maps verifier checks to three call UTXO/OTS phases and separate availability.
+
+- 2026-11-29 — v0.4.0 adopted by LAEV, scope-limited; deferred specifications remain open.
 
 ---

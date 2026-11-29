@@ -4,7 +4,7 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-MASTER-DOCUMENT-INDEX-001 |
-| Version | 1.7.0 |
+| Version | 1.7.1 |
 | Status | COMPLETED / ACCEPTED — PHASE 0 CLOSEOUT SNAPSHOT (2026-11-29) |
 | Work Package | WP-0.6 |
 | Project | ERX byLAEV — 911 Double-Spend System |
@@ -306,7 +306,7 @@ This section is the controlling post-closeout snapshot and supersedes older popu
 1. docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md v0.4.0 — final project-level compliance determination.
 2. docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md v1.0.0 — formal Phase 0 completion/acceptance.
 3. docs/reports/ERX-PHASE-0-OPEN-ITEM-DEFERRAL-REGISTER-001.md v1.0.0 — ten controlled deferral categories.
-4. WORKPLAN-PHASE-0.md v1.7.0 — synchronized work-package and exit-criteria state.
+4. WORKPLAN-PHASE-0.md v1.7.1 — synchronized work-package and exit-criteria state.
 5. registers/document-register.csv v1.4.0 — final closeout catalogue entries.
 
 A commit, catalogue entry or file presence is not by itself a substantive approval. The acceptance and authority boundaries remain those in the linked decision records. No independent audit, institutional certification, legal compliance, operational readiness or Phase 1 authorization is claimed.

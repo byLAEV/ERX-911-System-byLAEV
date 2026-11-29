@@ -377,8 +377,8 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 **Dependencies:** WP-0.1, WP-0.3, and WP-0.7 through WP-0.9.
 
 ### WP-0.11 — Version Planning and Control
-**Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_PROGRESS — version/change-control procedure v0.1.0 and initial change log drafted; historical merge evidence reconciled through main commit `a176cd22812f2f3ea80b7b3d9cc158fc5f3c3474`; LAEV approval of the exact WP-0.11 procedure and final log/catalogue validation remain pending.
+**Approval status:** APPROVED — LAEV, 2026-11-24 (work-package scope); procedure v0.1.0 expressly approved 2026-11-29.
+**Execution status:** COMPLETED / CONDITIONALLY ACCEPTED — DOCUMENTARY PROCEDURE AND HISTORICAL RECONCILIATION SCOPE ONLY.
 
 **Activities**
 - [x] 0.11.1 Versioning policy.
@@ -393,9 +393,9 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.11.10 Maintain change log.
 - [x] 0.11.11 Define documentary continuity.
 
-**Deliverables:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` v0.1.0; `registers/change-log.md` updated through ERX-CHG-2026-017; `docs/phase-0/ERX-WP-0.11-HISTORICAL-CHANGE-RECONCILIATION-002.md` v0.2.0; canonical document register IDX-112–IDX-114 and master-index snapshot updated. Historical merge evidence and direct main commits are reconciled; PR #38 is confirmed merged and PR #39 remains open. LAEV approval of the exact WP-0.11 procedure and final consistency validation remain pending.  
-**Acceptance:** IN_PROGRESS — historical reconciliation report v0.2.0 identifies merged PRs, direct commits, the merged PR #38 correction and open PR #39. Ten initial change records and five register-maintenance PRs are reconciled; subsequent direct WP-0.9/WP-0.10 commits are identified for numbered log registration. Procedure approval and final register/catalogue validation remain pending. Git history preserves revisions; backup/restore is not claimed.  
-**Dependencies:** WP-0.4, WP-0.5, WP-0.6, and WP-0.10.
+**Deliverables:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` v0.1.0 — APPROVED; `registers/change-log.md` through ERX-CHG-2026-018; `docs/phase-0/ERX-WP-0.11-HISTORICAL-CHANGE-RECONCILIATION-002.md` v0.3.0; `docs/phase-0/ERX-WP-0.11-LAEV-APPROVAL-AND-ACCEPTANCE-001.md` v1.0.0; document register and master index synchronized.
+**Acceptance:** COMPLETED / CONDITIONALLY ACCEPTED — documentary procedure and history reconciliation only. LAEV approval is recorded against exact procedure version. PR #39 remains OPEN and is excluded from merged history. Independent review, live GitHub branch protection/access verification and backup/restore evidence remain open/not claimed.
+**Dependencies:** WP-0.4, WP-0.5, WP-0.6, and WP-0.10. This acceptance does not close Phase 0 or authorize Phase 1/operations.
 
 ### WP-0.12 — Phase 0 Verification and Closure
 **Approval status:** APPROVED — LAEV, 2026-11-24

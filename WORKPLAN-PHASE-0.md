@@ -4,7 +4,7 @@
 - **Project:** ERX-911-System-byLAEV
 - **Identifier:** ERX-WP-PHASE-0-001
 - **Phase:** 0 — Project Governance and Preparation
-- **Version:** 1.5.7
+- **Version:** 1.5.8
 - **Status:** APPROVED — WORK-PACKAGE SCOPE AUTHORIZATION, 2026-11-24
 - **Design and Approval Authority:** LAEV
 
@@ -265,24 +265,34 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 
 ### WP-0.8 — Architecture Decision Register (ADR)
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** NOT_STARTED.
+**Execution status:** IN_PROGRESS — eight ADR directions formally ADOPTED — SCOPE-LIMITED by LAEV on 2026-11-29; final WP-0.8 acceptance remains pending. ADR-001–008 are v0.4.0. See `docs/decisions/ERX-WP-0.8-LAEV-DECISION-RECORD-001.md` and `registers/decision-register.csv`.
+
+**Controlling requirement baseline**
+- Each incoming call has exactly three call UTXO stages and three corresponding OTS commitments.
+- UTXO-01: unique incoming call request and authorized regional transfer; consumed once on successful authenticated acceptance by the authorized destination.
+- UTXO-02: authorized operator answers, identifies themselves, completes the initial prescribed protocol and begins receiving the caller's declaration.
+- UTXO-03: any disconnection between the caller's device and the 911 center triggers communication closure, even if it occurs at the beginning or before operator protocol completion. The closure state commits to all events that actually occurred and marks uncompleted earlier stages NOT_REACHED; it never fabricates missing protocol/dialogue evidence.
+- OTS-01/02/03 are the fixed phase evidence slots and operate asynchronously outside the emergency critical path. OTS-03 anchors every communication disconnect. OTS-02 always timestamps the phase-02 manifest: COMPLETED if the operator initial protocol occurred, or NOT_REACHED if it did not. UTXO-02 is created only on actual protocol completion; no false protocol UTXO is fabricated.
+- Operator ONLINE/OFFLINE and its separate availability UTXO lifecycle are not a fourth call UTXO.
 
 **Activities**
-- [ ] 0.8.1 ADR purpose and format.
-- [ ] 0.8.2 Identify decisions.
-- [ ] 0.8.3 Record context.
-- [ ] 0.8.4 Describe the problem being solved.
-- [ ] 0.8.5 Record alternatives considered.
-- [ ] 0.8.6 Record adopted or pending decision.
-- [ ] 0.8.7 Document rationale.
-- [ ] 0.8.8 Document consequences.
-- [ ] 0.8.9 Identify approved decisions.
-- [ ] 0.8.10 Identify pending decisions.
-- [ ] 0.8.11 Maintain history and supersessions.
+- [x] 0.8.1 ADR purpose and format documented.
+- [x] 0.8.2 Eight decisions mapped one-to-one to WP-0.7 candidates.
+- [x] 0.8.3 Context recorded in all eight ADR drafts.
+- [x] 0.8.4 Decision problems recorded.
+- [x] 0.8.5 Alternatives recorded.
+- [x] 0.8.6 Formal adoption of the eight ADR directions recorded by LAEV on 2026-11-29; incomplete/aborted-call handling explicitly remains open.
+- [x] 0.8.7 Rationale documented.
+- [x] 0.8.8 Consequences and dependencies documented.
+- [x] 0.8.9 Adopted decisions distinguished from deferred technical specifications and unresolved cross-cutting policy.
+- [x] 0.8.10 Deferred technical specifications identified; early-disconnect closure semantics resolved by LAEV on 2026-11-29.
+- [x] 0.8.11 History and superseded versions retained in ADR histories.
 
-**Deliverable:** `docs/decisions/` and `registers/decision-register.csv`.  
-**Acceptance:** each material decision contains context, alternatives, decision, rationale, consequences, sources, owner, and status; superseded decisions remain accessible.  
-**Dependencies:** WP-0.3, WP-0.6, and WP-0.7.
+**Deliverables:** eight ADRs in `docs/decisions/`, `registers/decision-register.csv`, and the controlling clarification `ERX-WP-0.8-CLARIFICATION-001-UTXO-OTS-BOUNDARY.md`.
+
+**Acceptance:** all eight ADRs map to the eight decision candidates; ADR v0.4.0 and the decision register record LAEV's scope-limited adoption; the three-call-UTXO/three-OTS model and separate availability lifecycle are consistent; deferred technical specifications and the early-disconnect closure rule is explicit: every communication disconnect triggers UTXO-03/OTS-03 and unoccurred earlier stages are NOT_REACHED. WP-0.8 can close after final traceability/consistency and CI checks pass and acceptance/closeout evidence is recorded; deferred technical profiles remain explicitly assigned to later work packages.
+
+**Dependencies:** WP-0.3, WP-0.6, WP-0.7.
 
 ### WP-0.9 — Risk and Dependency Register
 **Approval status:** APPROVED — LAEV, 2026-11-24

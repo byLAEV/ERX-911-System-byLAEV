@@ -526,5 +526,30 @@ class UTXOTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(1, len(self.e.ots_status("call-1")))
 
+
+    def test_ots01_and_transfer_authority_fields_cannot_be_overridden(self):
+        one = self.e.receive_call(
+            event_id="protected-ingress", call_id="protected-call",
+            endpoint_id="official-endpoint", destination_id="official-destination",
+            endpoint_authorized=True, destination_authorized=True,
+            payload={"endpoint_id": "attacker-endpoint",
+                     "destination_id": "attacker-destination"},
+        )
+        self.assertEqual([], self.e.ots_status("protected-call"))
+        accepted = self.e.accept_transfer(
+            event_id="protected-accept", call_id="protected-call",
+            previous=one["utxo"], destination_acceptance_authorized=True,
+            payload={"destination_acceptance": "FORGED"},
+        )
+        import json
+        ingress = json.loads(self.e.call_events("protected-call")[0]["payload"])
+        acceptance = json.loads(self.e.call_events("protected-call")[1]["payload"])
+        self.assertEqual("official-endpoint", ingress["endpoint_id"])
+        self.assertEqual("official-destination", ingress["destination_id"])
+        self.assertEqual("AUTHENTICATED", acceptance["destination_acceptance"])
+        manifest = json.loads(self.e.ots_status("protected-call")[0]["manifest_json"])
+        self.assertEqual("ACCEPTED", manifest["transfer_state"])
+        self.assertEqual(accepted["event"]["event_hash"], manifest["acceptance_event"]["event_hash"])
+
 if __name__ == "__main__":
     unittest.main()

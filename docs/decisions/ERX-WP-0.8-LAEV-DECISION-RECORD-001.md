@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | EIGHT ADR DIRECTIONS ADOPTED — WP-0.8 CLOSEOUT PENDING |
 | Work package | WP-0.8 |
 | Authority | LAEV |
@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Record LAEV's authorization, on 2026-11-29, to adopt the eight recommended ADR directions on a scope-limited basis. The exact adopted ADR versions and blob identifiers are recorded below. Deferred implementation profiles remain open. LAEV's clarification resolves the incomplete-call closure rule: any device-to-center disconnect triggers UTXO-03/OTS-03; earlier phases that did not occur are marked NOT_REACHED.
+Record LAEV's authorization, on 2026-11-29, to adopt the eight recommended ADR directions on a scope-limited basis. The exact adopted ADR versions and content identifiers are recorded below; ADR-001 and ADR-003 were clarified to implement LAEV's subsequent early-disconnect instruction. Deferred implementation profiles remain open. LAEV's clarification resolves the incomplete-call closure rule: any device-to-center disconnect triggers UTXO-03/OTS-03; earlier phases that did not occur are marked NOT_REACHED.
 
 ## Adopted decision package
 
@@ -35,7 +35,7 @@ Record LAEV's authorization, on 2026-11-29, to adopt the eight recommended ADR d
 |---|---|---|---|---|
 | ADR-001 | APPROVED — SCOPE-LIMITED | v0.5.0 / cfd128fa7a6a14af6404f07d20a59bdcf1afb9b5 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 | ADR-002 | APPROVED — SCOPE-LIMITED | v0.4.0 / 821c0301ba8b43a988b1cc25ea5d3e14e706336b | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
-| ADR-003 | APPROVED — SCOPE-LIMITED | v0.5.0 / de234a2878b8ac8c9f0f407d4991cb1887bfbff6 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
+| ADR-003 | APPROVED — SCOPE-LIMITED | v0.5.0 / f16eb2d1121fab4dec24205022c89ddb9cf29ded | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 | ADR-004 | APPROVED — SCOPE-LIMITED | v0.4.0 / 5128785a71b5ad0a520ae369ca2d1d1a8227d4b7 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 | ADR-005 | APPROVED — SCOPE-LIMITED | v0.4.0 / 12b3bade58a8e6562860bf6c76bb48eb6b4795f0 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |
 | ADR-006 | APPROVED — SCOPE-LIMITED | v0.4.0 / 69f952bce3af14f7ac616dd693547e7e37b0ff18 | 2026-11-29 | LAEV authorization in project conversation; ADR v0.4.0 commit |

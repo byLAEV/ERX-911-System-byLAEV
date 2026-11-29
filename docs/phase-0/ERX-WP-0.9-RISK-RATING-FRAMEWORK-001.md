@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.1.0 |
-| Status | APPLIED FOR QUALITATIVE REGISTER REVIEW — FINAL ACCEPTANCE PENDING |
+| Status | APPLIED — LAEV BASELINE APPROVED 2026-11-29; WP-0.9 FINAL ACCEPTANCE PENDING |
 | Date | 2026-11-29 |
 | Work package | WP-0.9 |
 | Authority | LAEV |
@@ -64,3 +64,8 @@ This proposal does not constitute a quantitative risk assessment, external audit
 ## 8. Application record
 
 The 79 open-gap risk records have received provisional source-based severity and priority ratings. Likelihood remains NOT_ASSESSED. See `ERX-WP-0.9-RATING-DECISION-001.md` for the decision basis and limitations.
+
+
+## 9. Baseline approval and implementation configurability
+
+LAEV approved the 79 qualitative severity/provisional-priority classifications as the WP-0.9 baseline on 2026-11-29. The baseline is the controlled initial configuration, not an immutable runtime constant. Implementation may support controlled, versioned configuration of ratings, thresholds, accountable roles and review conditions. Every change must preserve the prior value and record actor, timestamp, rationale, evidence and approval reference. No configuration change may silently mark an open risk or requirement as closed. Likelihood remains NOT_ASSESSED until supported by evidence.

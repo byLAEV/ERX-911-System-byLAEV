@@ -40,3 +40,23 @@ P1_PROVISIONAL is used for critical consequences and requirements in the early n
 ## 5. Required sign-off
 
 Final WP-0.9 acceptance requires LAEV review of the provisional ratings and dependency dispositions, and confirmation that the institutional appointment and external-authority evidence gaps are either resolved or explicitly accepted as deferred residual conditions with named owners, due gates and fallback. Until then, WP-0.9 is READY FOR FORMAL REVIEW, not COMPLETED.
+
+
+## 6. LAEV approval of the provisional rating baseline
+
+**Decision:** APPROVED AS BASELINE — LAEV  
+**Decision date:** 2026-11-29  
+**Recorded at:** 05:40:38 UTC−06:00  
+**Decision scope:** the qualitative severity and provisional priority classifications applied to the 79 WP-0.7 gap-risk records.
+
+LAEV explicitly approved the classification of the 79 risks as the WP-0.9 baseline. The approval authorizes this classification to serve as the initial controlled reference for subsequent implementation and configuration.
+
+This approval does not:
+- assign likelihood values (all remain NOT_ASSESSED);
+- close any of the 79 underlying requirements or risks;
+- appoint institutional owners;
+- approve residual-risk acceptance;
+- establish that controls or mitigations are effective;
+- authorize 911 production deployment, routing or dispatch.
+
+Implementation may expose controlled configuration for severity, priority, thresholds, accountable roles and review conditions. Such configuration must preserve the approved baseline, record every change with actor/time/reason/evidence, validate allowed values, and prevent a configuration change from silently closing an open risk. Changes to the baseline itself require an explicit versioned decision and traceable approval.

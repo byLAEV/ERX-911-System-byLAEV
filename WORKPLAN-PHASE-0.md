@@ -338,7 +338,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md` v0.1.0 WORKING ASSESSMENT.
 - `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` and `registers/wp-0.9-dependency-map.csv`.
 - `docs/phase-0/ERX-WP-0.9-DEPENDENCY-CYCLE-REVIEW-001.md`.
-- `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md` PROPOSAL — LAEV APPROVAL REQUIRED.
+- `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md` applied provisionally; final LAEV review pending.
 - `docs/phase-0/ERX-WP-0.9-RISK-INVENTORY-RECONCILIATION-001.md`.
 - `docs/phase-0/ERX-WP-0.9-RATING-DECISION-001.md`.
 - `docs/phase-0/ERX-WP-0.9-RISK-TREATMENT-COMPLETION-MATRIX-001.md`.

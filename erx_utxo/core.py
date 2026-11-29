@@ -214,9 +214,18 @@ class ERXUTXOEngine:
                 {"endpoint_id": endpoint_id, "destination_id": destination_id, **body},
             )
             utxo = self._create_utxo(call_id, 1, ev["event_hash"])
+            manifest = {
+                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                "call_id": call_id, "phase": 1,
+                "state": "INCOMING_REQUEST_RECEIVED",
+                "transfer_state": "PENDING",
+                "incoming_utxo": {"txid": utxo["txid"], "vout": utxo["vout"]},
+                "event": ev,
+            }
+            ots = self._queue_ots(call_id, 1, manifest)
             result = {
                 "call_id": call_id, "phase": 1, "utxo": utxo,
-                "event": ev, "ots": None, "state": PHASES[1],
+                "event": ev, "ots": ots, "state": PHASES[1],
             }
             self._save_operation(event_id, request, utxo["txid"], result)
             return result
@@ -240,13 +249,15 @@ class ERXUTXOEngine:
                 call_id, event_id, "REGIONAL_TRANSFER_ACCEPTED",
                 {"destination_acceptance": "AUTHENTICATED", **(payload or {})},
             )
-            manifest = {
-                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
-                "call_id": call_id, "phase": 1, "state": PHASES[1],
-                "incoming_utxo": {"txid": previous["txid"], "vout": previous["vout"]},
-                "transfer_acceptance_event": ev,
+            ots_row = self.db.execute(
+                "SELECT commitment_id,manifest_hash,status FROM ots_outbox WHERE call_id=? AND phase=1",
+                (call_id,),
+            ).fetchone()
+            ots = None if ots_row is None else {
+                "commitment_id": ots_row["commitment_id"],
+                "manifest_hash": ots_row["manifest_hash"],
+                "status": ots_row["status"],
             }
-            ots = self._queue_ots(call_id, 1, manifest)
             result = {
                 "call_id": call_id, "phase": 1, "consumed": True,
                 "event": ev, "ots": ots, "state": "TRANSFER_ACCEPTED",
@@ -313,11 +324,12 @@ class ERXUTXOEngine:
     def close_call(self, *, event_id: str, call_id: str, previous: dict | None = None,
                    actor_id: str, actor_authorized: bool,
                    closure_event: str, payload: dict | None = None):
-        """Close a disconnected call; phase 02 may be NOT_REACHED.
+        """Close any received call on disconnect, including before transfer acceptance.
 
-        If UTXO-02 exists it is consumed. If the operator protocol never
-        completed, no UTXO-02 is fabricated: OTS-02 commits a NOT_REACHED
-        phase manifest and UTXO-03 is created as the terminal closure output.
+        UTXO-01 is consumed either by authenticated transfer acceptance or,
+        if the communication disconnects first, by the terminal cancellation/
+        closure event. UTXO-02 is created only after completed operator protocol.
+        OTS-02 still records NOT_REACHED when that protocol never occurred.
         """
         if not actor_authorized:
             raise TransitionError("closing actor is not institutionally authorized")
@@ -331,12 +343,16 @@ class ERXUTXOEngine:
             old = self._existing_operation(event_id, request)
             if old is not None:
                 return old
+            incoming = self.db.execute(
+                "SELECT txid,output_index,spent_by FROM utxos WHERE call_id=? AND phase=1",
+                (call_id,),
+            ).fetchone()
+            if incoming is None:
+                raise TransitionError("unknown call; incoming UTXO-01 is required")
             accepted = self.db.execute(
                 "SELECT 1 FROM call_events WHERE call_id=? AND event_type='REGIONAL_TRANSFER_ACCEPTED'",
                 (call_id,),
             ).fetchone()
-            if not accepted:
-                raise TransitionError("authorized regional transfer must be accepted before communication closure")
             phase_two = self.db.execute(
                 "SELECT txid,output_index FROM utxos WHERE call_id=? AND phase=2",
                 (call_id,),
@@ -347,15 +363,30 @@ class ERXUTXOEngine:
                     raise TransitionError("UTXO-02 outpoint is required after protocol completion")
                 self._spend(call_id, 2, previous, event_id)
                 predecessor = {"txid": previous["txid"], "vout": previous["vout"]}
-            else:
+            elif accepted:
                 if previous is not None:
                     raise TransitionError("UTXO-02 does not exist; early closure must not invent its outpoint")
+            else:
+                if previous is not None:
+                    raise TransitionError("UTXO-02 does not exist before transfer acceptance")
+                if incoming["spent_by"] is not None:
+                    raise TransitionError("incoming UTXO-01 already consumed without an accepted transfer")
+                incoming_outpoint = {
+                    "txid": incoming["txid"], "vout": incoming["output_index"]
+                }
+                self._spend(call_id, 1, incoming_outpoint, event_id)
+                predecessor = incoming_outpoint
+
+            phase_two_state = "COMPLETED" if phase_two is not None else "NOT_REACHED"
+            phase_one_state = "TRANSFER_ACCEPTED" if accepted else "RECEIVED_NOT_TRANSFERRED"
+            if phase_two is None:
                 phase_two_manifest = {
                     "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
                     "call_id": call_id, "phase": 2,
                     "state": "NOT_REACHED",
                     "reason": "COMMUNICATION_DISCONNECTED_BEFORE_OPERATOR_PROTOCOL",
                     "operator_id": None,
+                    "phase_01": phase_one_state,
                     "events_before_closure": [
                         {"sequence": row["sequence"], "event_hash": row["event_hash"]}
                         for row in self.db.execute(
@@ -368,7 +399,7 @@ class ERXUTXOEngine:
             ev = self._event(
                 call_id, event_id, "CONVERSATION_CLOSED",
                 {"actor_id": actor_id, "closure_event": closure_event,
-                 "phase_02": "COMPLETED" if phase_two is not None else "NOT_REACHED",
+                 "phase_01": phase_one_state, "phase_02": phase_two_state,
                  **(payload or {})},
             )
             log_rows = self.db.execute(
@@ -384,7 +415,7 @@ class ERXUTXOEngine:
                 "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
                 "call_id": call_id, "phase": 3, "state": PHASES[3],
                 "operator_id": actor_id, "closure_event": closure_event,
-                "phase_02": "COMPLETED" if phase_two is not None else "NOT_REACHED",
+                "phase_01": phase_one_state, "phase_02": phase_two_state,
                 "event": ev, "ordered_call_log_hash": log_commitment,
                 "event_count": len(log_rows),
             }
@@ -392,8 +423,8 @@ class ERXUTXOEngine:
             result = {
                 "call_id": call_id, "phase": 3, "utxo": utxo,
                 "event": ev, "ots": ots, "state": PHASES[3],
+                "phase_01": phase_one_state, "phase_02": phase_two_state,
                 "ordered_call_log_hash": log_commitment,
-                "phase_02": "COMPLETED" if phase_two is not None else "NOT_REACHED",
             }
             self._save_operation(event_id, request, utxo["txid"], result)
             return result

@@ -66,9 +66,11 @@ class UTXOTests(unittest.TestCase):
         self.assertEqual(3, three["phase"])
         self.assertEqual("COMPLETED", __import__("json").loads(self.e.ots_status("call-1")[1]["manifest_json"])["state"])
 
-    def test_ots01_is_not_queued_until_transfer_acceptance(self):
+    def test_ots01_is_queued_at_incoming_request(self):
         self.incoming()
-        self.assertEqual([], self.e.ots_status("call-1"))
+        ots = self.e.ots_status("call-1")
+        self.assertEqual([1], [x["phase"] for x in ots])
+        self.assertEqual("INCOMING_REQUEST_RECEIVED", __import__("json").loads(ots[0]["manifest_json"])["state"])
         self.accepted()
         self.assertEqual([1], [x["phase"] for x in self.e.ots_status("call-1")])
 
@@ -81,7 +83,7 @@ class UTXOTests(unittest.TestCase):
                 destination_acceptance_authorized=False,
             )
         self.assertIsNone(self.e.call_utxos("call-1")[0]["spent_by"])
-        self.assertEqual([], self.e.ots_status("call-1"))
+        self.assertEqual([1], [x["phase"] for x in self.e.ots_status("call-1")])
 
     def test_operator_protocol_requires_transfer_and_required_steps(self):
         self.incoming()
@@ -104,6 +106,28 @@ class UTXOTests(unittest.TestCase):
                 actor_authorized=False, operator_name="Fake",
                 protocol_id="911-INITIAL-01", greeting_completed=True,
                 intake_started=True,
+            )
+
+    def test_disconnect_before_transfer_acceptance_consumes_pending_request(self):
+        one = self.incoming()
+        result = self.e.close_call(
+            event_id="disconnect-before-transfer", call_id="call-1",
+            previous=None, actor_id="911-ingress", actor_authorized=True,
+            closure_event="DEVICE_DISCONNECTED_BEFORE_REGIONAL_ACCEPTANCE",
+        )
+        self.assertEqual("RECEIVED_NOT_TRANSFERRED", result["phase_01"])
+        self.assertEqual("NOT_REACHED", result["phase_02"])
+        self.assertEqual([1, 3], [x["phase"] for x in self.e.call_utxos("call-1")])
+        self.assertTrue(self.e.call_utxos("call-1")[0]["spent_by"])
+        ots = self.e.ots_status("call-1")
+        self.assertEqual([1, 2, 3], [x["phase"] for x in ots])
+        self.assertEqual("INCOMING_REQUEST_RECEIVED", __import__("json").loads(ots[0]["manifest_json"])["state"])
+        self.assertEqual("NOT_REACHED", __import__("json").loads(ots[1]["manifest_json"])["state"])
+        self.assertEqual("RECEIVED_NOT_TRANSFERRED", __import__("json").loads(ots[2]["manifest_json"])["phase_01"])
+        with self.assertRaises(TransitionError):
+            self.e.accept_transfer(
+                event_id="replay-after-disconnect", call_id="call-1",
+                previous=one["utxo"], destination_acceptance_authorized=True,
             )
 
     def test_early_disconnect_closes_without_fabricating_phase_two_utxo(self):
@@ -274,7 +298,7 @@ class UTXOTests(unittest.TestCase):
             event_type="LOCATION_UPDATE", payload={"ref": "private-location"},
         )
         self.assertEqual(1, len(self.e.call_utxos("call-1")))
-        self.assertEqual(0, len(self.e.ots_status("call-1")))
+        self.assertEqual(1, len(self.e.ots_status("call-1")))
 
     def test_call_log_is_immutable_after_closure(self):
         self.accepted()

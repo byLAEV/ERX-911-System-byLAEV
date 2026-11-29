@@ -299,7 +299,10 @@ class UTXOTests(unittest.TestCase):
             event_type="LOCATION_UPDATE", payload={"ref": "private-location"},
         )
         self.assertEqual(1, len(self.e.call_utxos("call-1")))
+        self.assertEqual(0, len(self.e.ots_status("call-1")))
+        self.accepted()
         self.assertEqual(1, len(self.e.ots_status("call-1")))
+        self.assertEqual(1, len(self.e.call_utxos("call-1")))
 
     def test_call_log_is_immutable_after_closure(self):
         self.accepted()

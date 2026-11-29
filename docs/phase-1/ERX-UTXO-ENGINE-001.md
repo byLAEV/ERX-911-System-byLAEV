@@ -60,9 +60,9 @@ The event document MUST NOT be treated as a spendable UTXO. A UTXO MUST NOT be t
 
 ### 5.1 UTXO-01 — Incoming request / authorized transfer
 
-A unique incoming request creates the initial call output after the configured institutional ingress and destination authorization checks. It identifies the call and its pending transfer state. Acceptance by an identified, institutionally authorized operator consumes UTXO-01 exactly once and creates UTXO-02 atomically.
+A unique incoming request creates UTXO-01 after the configured institutional ingress checks. It identifies the call as received and awaiting operator acceptance. Acceptance by an identified, institutionally authorized operator consumes UTXO-01 and creates UTXO-02 atomically.
 
-OTS-01 commits the phase-01 manifest. The precise manifest update/commitment timing relative to transfer acceptance is an implementation detail requiring Phase 2 specification; the evidence record must not claim acceptance before it occurs.
+OTS-01 commits the receipt manifest only. Operator acceptance and initial protocol are committed in OTS-02; development and closure are committed in OTS-03.
 
 ### 5.2 UTXO-02 — Call acceptance and operator contact
 
@@ -109,9 +109,9 @@ A compare-and-set/conditional update or equivalent database constraint MUST ensu
 - ERX unavailable: institutional emergency handling continues independently; recovery reconciles records without resurrecting consumed outputs.
 - Unknown/stale state: fail closed for new ERX authorization and use institutional fallback; never infer AVAILABLE or unconsumed from missing evidence.
 
-## 9. Open normative issue — transfer acceptance to operator protocol
+## 9. Implementation alignment requirement
 
-The source model defines UTXO-02 as the output created by acceptance of the call by an identified operator; the initial protocol and development are recorded against that active output. Therefore there is no fourth call UTXO and no unrepresented accepted-call interval. The implementation must create UTXO-02 atomically with the authenticated acceptance transition, then consume it at communication closure to create UTXO-03.
+The current prototype must be brought into alignment with the source model: authenticated operator acceptance consumes UTXO-01 and creates UTXO-02 in the same atomic transition. Initial protocol and development are appended to the UTXO-02 call record. Closure consumes UTXO-02 and creates UTXO-03. The exceptional pre-acceptance closure path consumes UTXO-01 and creates UTXO-03. No fourth call UTXO is introduced.
 
 ## 10. Traceability
 

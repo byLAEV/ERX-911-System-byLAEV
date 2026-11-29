@@ -4,12 +4,12 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-VERIFICATION-CRITERIA-PROPOSAL-001 |
-| Version | 0.3.1 |
+| Version | 0.3.2 |
 | Status | DERIVED PROPOSAL — NOT APPROVED / NOT EXECUTED |
-| Date | 2026-11-25 |
+| Date | 2026-11-28 |
 | Canonical source | registers/requirements-traceability.csv |
-| Scope | 82 source candidates; 26 canonical columns |
-| Source CSV blob SHA | 1b1bd462b916ea1fbca9ba9449a8114e13011761 |
+| Scope | 85 source candidates; 26 canonical columns |
+| Source CSV blob SHA | 8775f3cdb5490f8f8af1fb210903e6277360a0d1 |
 | Authority | Supports WP-0.7 activities 0.7.5, 0.7.6, 0.7.9 and 0.7.11 |
 
 ## 1. Purpose and limits
@@ -101,6 +101,10 @@ This proposal provides a candidate-specific verification approach for each sourc
 | ERX-REQ-OPS-0005 | During ERX unavailability, where technically possible, events are retained in a durable protected local queue; recovery preserves original event time, recovery time and commitment-generation time separately. | ERX-PROT-001 PDF p.24, §16.8 | During ERX unavailability, official telephony continues; where local durable storage is available, queued events survive process restart and preserve original-event, recovery and commitment-generation times as distinct fields. | Failure/restart/recovery test with local queue fixture; validate distinct timestamp fields and no claim where durable queue is technically unavailable; NOT EXECUTED. | NOT_APPROVED / NOT_EXECUTED |
 | ERX-REQ-BOUND-0001 | ERX does not replace the emergency number, telephone network, dispatch system, professional judgment of agents or public-authority competencies; each installation retains institutional independence and legal responsibilities. | ERX-PROT-001 PDF p.28, §20 | Architecture and institutional responsibility documents explicitly state that ERX does not replace the emergency number, telephone network, dispatch system, agent judgment or public authority, and preserve each installation's institutional/legal responsibility. | Architecture-boundary and governance-document inspection; verify no interface or operating procedure assigns ERX those reserved functions; NOT EXECUTED. | NOT_APPROVED / NOT_EXECUTED |
 
+| ERX-REQ-OPS-0006 | Storage failure handling must include persistence, backup and recovery mechanisms; an event must not be represented as permanently recorded before storage confirmation. | ERX-PROT-001 PDF p.25, §16.9 | After a storage failure or restart, an event is not exposed as permanently recorded until durable storage confirmation is received; backup and recovery preserve acknowledged event records and their audit linkage. | Failure-injection tests for write/flush failure, process crash, backup restore, recovery and confirmation-state handling; NOT EXECUTED. | NOT_APPROVED / NOT_EXECUTED |
+| ERX-REQ-AVAIL-0003 | Agent availability is an independent state cycle, related to call states by identity, assignment and session references; the call's UTXO 03 must not substitute for the agent-availability UTXO. | ERX-ROADMAP-001 PDF pp.4–5, §3.1 | Agent availability and communication are distinct state cycles with distinct state identities; communication UTXO 03 cannot satisfy or replace the agent-availability state; one availability state cannot authorize two concurrent call acceptances. | Schema and state-machine tests; explicit UTXO 03 substitution rejection; concurrent double-consumption test on one availability state; NOT EXECUTED. | NOT_APPROVED / NOT_EXECUTED |
+| ERX-REQ-INV-0005 | Recovery must not restore a consumed communication state as spendable or active; continuity is reconstructed through new states linked to prior events, not by reusing consumed UTXOs. | UTXO-911-001 PDF pp.9–10, §§5–6 | After backup restoration or event replay, every previously consumed communication state remains consumed and cannot be accepted as a current input; continuity is represented only by newly created successor states linked to prior events. | Backup-restore, rollback, replay and attempted double-consumption tests; verify consumed-state history and successor linkage; NOT EXECUTED. | NOT_APPROVED / NOT_EXECUTED |
+
 ## 3. Controls
 - Criteria must be observable and tied to the exact candidate statement.
 - Numeric targets are not invented; Roadmap metric targets require a separately approved decision.
@@ -110,11 +114,16 @@ This proposal provides a candidate-specific verification approach for each sourc
 - A criterion proposal does not mean a test was executed or passed.
 
 ## 4. Remaining gates
-1. Exact source-fidelity review for all 82 candidates.
-2. Child-specific criteria for the 107 individual records.
+1. Exact source-fidelity review for all 85 candidates is VERIFIED under WP-0.7.5; formal acceptance of this criteria proposal remains pending.
+2. Child-specific criteria and acceptance mapping for the 110 individual records.
 3. Resolve specification gaps and eight open decisions.
 4. Approve quantitative thresholds and test oracles where applicable.
 5. Independent review and LAEV approval of the criteria baseline.
 
 ---
 End of derived verification criteria proposal.
+
+
+## Unified reconciliation addendum — 2026-11-28
+
+The proposal now covers 85 source candidates, including the three restored PR #3 records. Their criteria are candidate-specific and their execution state remains NOT_EXECUTED. The proposal remains NOT_APPROVED; no test result, quantitative target or implementation approval is inferred.

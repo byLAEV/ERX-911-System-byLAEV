@@ -30,8 +30,8 @@ WP-0.8 formal acceptance is recorded in `docs/acceptance/WP-0.8-FORMAL-ACCEPTANC
 - Review the 79 individual gap-risk assessments; approve severity/priority criteria and assign receiving-phase execution owners.
 - Validate cross-gap, documentary, technical, institutional and inter-phase dependency edges.
 - Confirm priority and accountable owners with LAEV.
-- Define mitigation, contingency and closure evidence.
-- Build and verify documentary and technical dependency links.
+- Review existing controls, mitigation proposals, contingencies and closure evidence; verify effectiveness only with evidence.
+- Validate institutional and inter-phase dependencies, appoint receiving-phase execution owners and define release conditions.
 - Reconcile the CSV register with the narrative method and Workplan.
 - Produce the WP-0.9 completion matrix, readiness review and formal acceptance record.
 
@@ -41,3 +41,15 @@ This initiation does not authorize production implementation, institutional oper
 
 ---
 LAEV / byLAEV
+
+
+## 5. Evidence update — 2026-11-29
+
+The initial WP-0.9 baseline has been expanded and merged to `main`:
+- 88 risk records: nine WP-0.8 residual risks plus 79 individually traceable WP-0.7 gap risks.
+- 110 child requirement links.
+- 152 source-declared dependency tokens; 136 direct requirement edges and 16 non-gap prerequisite/external references.
+- Three directed dependency cycles and 61 cross-phase edge candidates recorded for LAEV review.
+- Proposed risk rating framework and inventory reconciliation published.
+
+GitHub Actions validators passed for the 79 gap-risk/110-child population and the dependency-map structure. These are structural integrity checks, not substantive approval of risk ratings or dependency semantics. WP-0.9 remains IN_PROGRESS.

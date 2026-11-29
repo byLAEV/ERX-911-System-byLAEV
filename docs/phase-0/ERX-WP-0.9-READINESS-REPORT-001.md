@@ -26,8 +26,8 @@ This is a complete **working draft for LAEV review**, not final WP-0.9 acceptanc
 | Dependency tokens | 152 |
 | Previously dispositioned cycle tokens | 6 |
 | Remaining proposed semantic dispositions | 146 |
-| Remaining cross-phase candidates | 57 |
-| Remaining same-phase relationships | 67 |
+| Remaining cross-phase candidates | 59 |
+| Remaining same-phase relationships | 71 |
 | Remaining external/non-gap references | 16 |
 | Risk records OPEN | 88 |
 | Gap-risk likelihood | NOT_ASSESSED |

@@ -66,13 +66,13 @@ class UTXOTests(unittest.TestCase):
         self.assertEqual(3, three["phase"])
         self.assertEqual("COMPLETED", __import__("json").loads(self.e.ots_status("call-1")[1]["manifest_json"])["state"])
 
-    def test_ots01_is_queued_at_incoming_request(self):
+    def test_ots01_is_queued_only_after_final_transfer_outcome(self):
         self.incoming()
+        self.assertEqual([], self.e.ots_status("call-1"))
+        self.accepted()
         ots = self.e.ots_status("call-1")
         self.assertEqual([1], [x["phase"] for x in ots])
-        self.assertEqual("INCOMING_REQUEST_RECEIVED", __import__("json").loads(ots[0]["manifest_json"])["state"])
-        self.accepted()
-        self.assertEqual([1], [x["phase"] for x in self.e.ots_status("call-1")])
+        self.assertEqual("TRANSFER_ACCEPTED", __import__("json").loads(ots[0]["manifest_json"])["state"])
 
     def test_transfer_requires_authorized_destination_acceptance(self):
         one = self.incoming()
@@ -83,7 +83,7 @@ class UTXOTests(unittest.TestCase):
                 destination_acceptance_authorized=False,
             )
         self.assertIsNone(self.e.call_utxos("call-1")[0]["spent_by"])
-        self.assertEqual([1], [x["phase"] for x in self.e.ots_status("call-1")])
+        self.assertEqual([], self.e.ots_status("call-1"))
 
     def test_operator_protocol_requires_transfer_and_required_steps(self):
         self.incoming()
@@ -121,7 +121,8 @@ class UTXOTests(unittest.TestCase):
         self.assertTrue(self.e.call_utxos("call-1")[0]["spent_by"])
         ots = self.e.ots_status("call-1")
         self.assertEqual([1, 2, 3], [x["phase"] for x in ots])
-        self.assertEqual("INCOMING_REQUEST_RECEIVED", __import__("json").loads(ots[0]["manifest_json"])["state"])
+        self.assertEqual("TRANSFER_FAILED_FINAL", __import__("json").loads(ots[0]["manifest_json"])["state"])
+        self.assertEqual("FAILED", __import__("json").loads(ots[0]["manifest_json"])["transfer_state"])
         self.assertEqual("NOT_REACHED", __import__("json").loads(ots[1]["manifest_json"])["state"])
         self.assertEqual("RECEIVED_NOT_TRANSFERRED", __import__("json").loads(ots[2]["manifest_json"])["phase_01"])
         with self.assertRaises(TransitionError):
@@ -172,7 +173,7 @@ class UTXOTests(unittest.TestCase):
         self.assertEqual(one, self.incoming())
         a = self.accepted(incoming=one)
         self.assertEqual(a, self.accepted(incoming=one))
-        self.assertEqual(1, len(self.e.ots_status("call-1")))
+        self.assertEqual(0, len(self.e.ots_status("call-1")))
 
     def test_event_id_collision_with_different_payload_rejected(self):
         self.incoming()

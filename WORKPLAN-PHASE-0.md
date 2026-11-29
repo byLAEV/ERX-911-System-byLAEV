@@ -398,7 +398,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 ### WP-0.12 — Phase 0 Verification and Closure
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** NOT_STARTED.
+**Execution status:** IN_PROGRESS — preliminary compliance assessment and closure-record template drafted; verification and formal decisions remain open.
 
 **Activities**
 - [ ] 0.12.1 Consolidate deliverables.
@@ -416,8 +416,8 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [ ] 0.12.13 Formally record closure.
 - [ ] 0.12.14 Authorize the start of the next phase.
 
-**Deliverables:** `docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md` and `docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md`.  
-**Acceptance:** work packages are COMPLETED or DEFERRED with approved justification; pending matters are recorded with impact and mitigation; the report links verifiable evidence; LAEV expressly approves; a closure record and authorization for the next phase exist.  
+**Deliverables:** `docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md` v0.1.0 PRELIMINARY and `docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md` v0.1.0 TEMPLATE — NOT APPROVED.  
+**Acceptance:** NOT SATISFIED. WP-0.9, WP-0.10 and WP-0.11 remain IN_PROGRESS; WP-0.1/0.2 status consolidation and master-index revalidation remain open. No LAEV closure approval or Phase 1 authorization exists.  
 **Dependencies:** WP-0.1 through WP-0.11.
 
 ## 6. Dependency Matrix
@@ -452,7 +452,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 | WP-0.9 | Risks and Dependencies | APPROVED — execution IN_PROGRESS (2026-11-29) | LAEV | [Initiation](docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md) · [Risk method](docs/phase-0/ERX-RISK-METHOD-001.md) · [Risk register](registers/risk-dependency-register.csv) · [Dependency map](registers/wp-0.9-dependency-map.csv) · [Readiness report](docs/phase-0/ERX-WP-0.9-READINESS-REPORT-001.md) · [Acceptance draft](docs/phase-0/ERX-WP-0.9-FORMAL-ACCEPTANCE-RECORD-001.md) | 88 risks / 79 individually assessed gap risks; LAEV rating baseline approved; three cycles dispositioned; 146 dependency tokens role-triaged, semantic validation open; institutional appointments/control evidence and final acceptance remain open. |
 | WP-0.10 | Governance | APPROVED — execution IN_PROGRESS | LAEV / functional roles not appointed | [Governance model](docs/governance/ERX-GOVERNANCE-MODEL-001.md) · [RACI](registers/governance-raci.csv) | Governance model and role-based RACI drafted; LAEV approval, independent reviewer and institutional appointments remain open. |
 | WP-0.11 | Versions and Changes | APPROVED — execution IN_PROGRESS | LAEV / functional roles not appointed | [Version/change control](docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md) · [Change log](registers/change-log.md) | Procedure and initial log drafted; LAEV approval, complete historical reconciliation and independent review remain open. |
-| WP-0.12 | Verification and Closure | APPROVED — execution NOT_STARTED | LAEV | — | — |
+| WP-0.12 | Verification and Closure | APPROVED — execution IN_PROGRESS | LAEV | [Preliminary compliance report](docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md) · [Closure record template](docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md) | Preliminary audit only; Phase 0 remains OPEN and no next-phase authorization exists. |
 
 ## 8. Phase 0 Exit Conditions
 

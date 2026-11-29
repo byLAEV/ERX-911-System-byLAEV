@@ -4,8 +4,8 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-OPEN-DECISION-CANDIDATE-REGISTER-001 |
-| Version | 0.1.0 |
-| Status | WORKING REGISTER — LAEV DECISION REQUIRED WHERE INDICATED |
+| Version | 0.2.0 |
+| Status | WP-0.7 COMPLETE — EIGHT DECISIONS INVENTORIED AND ROUTED TO WP-0.8 |
 | Work Package | WP-0.7 / Activities 0.7.7–0.7.9 |
 | Date | 2026-11-25 |
 | Basis | ERX-ROADMAP-001 v1.0; ERX-PROT-001 v1.1; ERX-ATLAS-001 v1.1; UTXO-911-001 v1.0; approved WP-0.3 dispositions |
@@ -44,3 +44,8 @@ This register identifies decisions that must not be silently settled during requ
 
 ---
 End of ERX-WP-0.7-OPEN-DECISION-CANDIDATE-REGISTER-001
+
+
+## 5. WP-0.7 decision ownership and due points — 2026-11-29
+
+For each of the eight decision candidates ERX-DEC-CAND-001 through ERX-DEC-CAND-008, LAEV is the accountable decision authority. Due point: the WP-0.8 ADR gate, before approval of affected design or dependent implementation. All eight remain OPEN and undecided. This completes WP-0.7's inventory and routing responsibility; it does not adopt an architecture option or execute WP-0.8.

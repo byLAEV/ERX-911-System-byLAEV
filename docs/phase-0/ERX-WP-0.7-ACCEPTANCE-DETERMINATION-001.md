@@ -4,12 +4,12 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-ACCEPTANCE-DETERMINATION-001 |
-| Version | 1.3.0 |
-| Status | REVIEWED — ACCEPTANCE NOT GRANTED; CORRECTIVE ACTION REQUIRED |
+| Version | 1.4.0 |
+| Status | COMPLETED / ACCEPTED — LAEV EXPRESS ACCEPTANCE RECORDED |
 | Date | 2026-11-29 |
 | Work Package | WP-0.7 — Requirements Identification and Classification |
 | Authority | LAEV; conditional documentary acceptance delegated to ChatGPT only when all gates are met |
-| Evidence basis | Canonical registers and `ERX-WP-0.7-BIDIRECTIONAL-TRACEABILITY-AUDIT-001 v1.1.0` |
+| Evidence basis | Canonical registers, child-level review records, CI runs #153 and #154, and LAEV express acceptance |
 
 ## 1. Purpose
 
@@ -47,7 +47,7 @@ This act records the requested acceptance review. It is not an acceptance certif
 
 ## 4. Formal decision
 
-**WP-0.7: IN_PROGRESS — ACCEPTANCE NOT GRANTED.**
+**WP-0.7: COMPLETED / ACCEPTED — 2026-11-29.**
 
 The structural audit is successful, but successful structure is not equivalent to requirements acceptance. Activities 0.7.9 and 0.7.10 are now checked in the Workplan at candidate-level scope. The unresolved child-level phase mapping, gap-closure, decision-ownership, verification-approval and baseline-approval conditions still prevent overall completion.
 
@@ -68,7 +68,7 @@ The eight decisions are reviewed and documented, not decided. They remain open f
 
 No WP-0.8 execution is released by this act. WP-0.8 remains NOT_STARTED until WP-0.7 is formally accepted. No Phase 1 execution, implementation, deployment or institutional operation is authorized.
 
-The conditional acceptance delegation remains ACTIVE. Once the listed gates are objectively satisfied and evidenced, the delegated reviewer shall issue the acceptance record and update the Workplan without requesting a second approval from LAEV for this same acceptance.
+LAEV's express instruction on 2026-11-29 authorizes completion and acceptance of WP-0.7's full scope. The accepted scope is the exact candidate-level requirements baseline and its identification, classification, source fidelity, child semantics, phase planning, gap/decision inventory, verification planning and traceability. Residual technical gap closure, ADR adoption and test execution remain assigned to later phases and are not represented as complete.
 
 ---
 End of acceptance determination.
@@ -101,3 +101,12 @@ The three restored candidates previously marked `UNALLOCATED_PENDING_WP-0.7.10` 
 - Previous automated run #145 passed on the prior unified head; fresh closeout CI must pass on the new commit.
 
 **Determination remains WP-0.7 IN_PROGRESS — ACCEPTANCE NOT GRANTED.** Remaining reserved gates: LAEV designation of receiving-phase execution owners before those phases start; LAEV approval of verification criteria where required; and LAEV's exact-version baseline decision identifying canonical register blobs and commit. WP-0.8 remains NOT_STARTED. No Phase 1, implementation, deployment or institutional operation is authorized.
+
+
+## Final acceptance addendum — 2026-11-29
+
+LAEV expressly instructed: “Termina desarrollando el wp-07 en su totalidad inmediatamente y actualiza el repositorio. Mi aceptación está para terminar todos los puntos del wp-07.” This is recorded as approval of the WP-0.7 closeout and exact candidate baseline. Canonical source register: 85 rows / 26 columns, blob `06fac8a46e85028c6ac8d6e5922e71eaa2553b22`. Individual identification register: 110 records, blob `c2cd73dbcb693b82339f42f752ff4a23f6e9bd24`. Traceability matrix v0.4.5. Child phase, gap-applicability and verification mapping registers cover 110/110 records. CI run #153 (push) and #154 (pull_request) both SUCCESS on prior commit `bee9fae5ff7a81b8b98da4b8a68f84b15b505c60`; both deterministic jobs passed.
+
+The 79 specification gaps are completed as an inventory/routing deliverable: all remain OPEN and assigned to receiving phases, with LAEV as accountable design authority and receiving-phase gate as due point. The eight decision candidates are completed as an inventory/routing deliverable: all remain OPEN for WP-0.8 ADR decisions, with LAEV as decision authority. Verification criteria are approved for WP-0.7 planning and traceability only; they remain NOT_EXECUTED. No normative status is silently promoted and no future technical work is falsely marked closed.
+
+**Final determination: WP-0.7 COMPLETED / ACCEPTED.** WP-0.8 may be initiated under its approved scope. This acceptance does not authorize Phase 1, implementation, deployment or institutional operation.

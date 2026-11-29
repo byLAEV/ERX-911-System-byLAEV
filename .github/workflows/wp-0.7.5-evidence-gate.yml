@@ -9,16 +9,26 @@ on:
       - "registers/wp-0.7.5-*.csv"
       - "registers/requirements-traceability.csv"
       - "registers/requirement-identification-register.csv"
+      - "registers/wp-0.7-individual-phase-allocation.csv"
+      - "registers/wp-0.7-individual-verification-mapping.csv"
       - "WORKPLAN-PHASE-0.md"
       - "docs/phase-0/**"
       - "scripts/validate_wp_0_7_5.py"
+      - "scripts/validate_wp_0_7_reconciliation.py"
       - ".github/workflows/wp-0.7.5-evidence-gate.yml"
   pull_request:
     branches:
       - main
     paths:
       - "registers/wp-0.7.5-*.csv"
+      - "registers/requirements-traceability.csv"
+      - "registers/requirement-identification-register.csv"
+      - "registers/wp-0.7-individual-phase-allocation.csv"
+      - "registers/wp-0.7-individual-verification-mapping.csv"
+      - "WORKPLAN-PHASE-0.md"
+      - "docs/phase-0/**"
       - "scripts/validate_wp_0_7_5.py"
+      - "scripts/validate_wp_0_7_reconciliation.py"
       - ".github/workflows/wp-0.7.5-evidence-gate.yml"
 
 permissions:
@@ -35,5 +45,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run deterministic acceptance gate
+      - name: Run deterministic WP-0.7.5 evidence gate
         run: python scripts/validate_wp_0_7_5.py
+      - name: Run WP-0.7 cross-register reconciliation gate
+        run: python scripts/validate_wp_0_7_reconciliation.py

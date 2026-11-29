@@ -4,88 +4,71 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-SOURCE-CONFLICTS-001 |
-| Version | 0.1.0 |
-| Status | OPEN — LAEV DECISION REQUIRED |
+| Version | 0.2.0 |
+| Status | SC-01 SEMANTICALLY RESOLVED BY LAEV CLARIFICATION; SOURCE TRACEABILITY RETAINED |
 | Phase | 1 — Normative Closure and State Model |
 | Authority | LAEV / byLAEV |
 | Date | 2026-11-29 |
 
 ## 1. Purpose
 
-Record source conflicts that affect the meaning of the institutional UTXO sequence. No source is silently overridden and no implementation choice is presented as an approved LAEV decision.
+Preserve the historical source discrepancy and record its controlling semantic resolution. This register does not erase or rewrite the original source documents.
 
-## 2. SC-01 — Meaning and issuance condition of UTXO-02 when no operator answers
+## 2. SC-01 — UTXO-02 versus contact-attempt evidence
 
-### Source A — acceptance-triggered UTXO-02
+The earlier source texts could be read as assigning the no-answer/contact-attempt record to UTXO-02. LAEV's clarification **ERX-UTXO-OTS-CLARIFICATION-002 v1.0.0** establishes the controlling separation:
 
-**ERX-ROADMAP-001 v1.0, Phase 1, section 4.3 (first functional demonstration):**
-- An agent accepts the call.
-- UTXO-01 is consumed and UTXO-02 is created.
-- Development is recorded.
-- UTXO-02 is consumed and UTXO-03 is created.
+- UTXOs are single-use authorization/state outputs; they do not serve as the event narrative or timestamp record.
+- OTS manifests record and cryptographically timestamp what actually happened.
+- UTXO-02 is an authorization for the operator-attention stage. It is not a no-answer record, a contact-attempt record, or a transcript.
+- A no-answer or early-disconnect event is preserved in evidence and proceeds to terminal closure without fabricating an operator identity or creating a false operator-attention stage.
 
-**UTXO-911-001 v1.0, sections 2.5 and 3.1:**
-- UTXO-01 is consumed when an operator receives and accepts the request.
-- A new call-acceptance UTXO is created.
-- Stage 2 begins when the operator receives and accepts the call and records the initial protocol.
+Accordingly, the earlier apparent conflict is resolved at the semantic level. The historical source passages remain in the record for traceability; they must be interpreted through the later LAEV clarification for Phase 1 implementation.
 
-**Interpretation A:** UTXO-02 represents an accepted call/contact by an identified operator. If no operator accepts, UTXO-02 is not created. A no-answer attempt is an exception/observation and does not constitute acceptance.
+## 3. Controlling three-UTXO / three-OTS sequence
 
-### Source B — contact-attempt-outcome UTXO-02
+1. **UTXO-01 — ingress gate:** authorizes entry of the incoming call into the ERX call lifecycle.
+2. **OTS-01 — ingress evidence:** records the call's entry, available origin/location, receipt time and authorized metadata; this evidence exists regardless of whether an operator later answers.
+3. **UTXO-02 — operator-attention authorization:** enables the operator-attention stage when an operator answers, presents/identifies herself and performs the initial institutional protocol.
+4. **OTS-02 — operator/protocol evidence:** records only the operator response, presentation and protocol events that actually occurred. If the call disconnects before this stage, OTS-02 is NOT_REACHED / absent as an operator-attention event.
+5. **UTXO-03 — terminal closure output:** records the terminal state of the call lifecycle. Early disconnect must be closable without UTXO-02 having been activated.
+6. **OTS-03 — closure evidence:** timestamps the final communication outcome and links the evidence that exists, including OTS-01 and OTS-02 when applicable.
 
-**ERX-ATLAS-001 v1.0, LÁMINA 03, "Establecimiento del contacto y autenticación del agente":**
-- The flow branches on whether an agent answered.
-- If no agent answers, the system records NO RESPUESTA and does not invent a professional identity or conversation.
-- The flow then continues to create JSON 02, sign it, consume UTXO-01, create UTXO-02, hash JSON 02 and request OTS-02.
-- The result is described as UTXO-02 — institutional contact and the result of authentication and initial protocol.
+## 4. Required early-disconnect path
 
-**ERX byLAEV v1.0, section 7, steps 14–16:**
-- JSON 02 may contain agent identity when applicable, professional authentication result, protocol version, response time, start of substantive attention if it existed, incidents and contact status.
-- It explicitly says the state may represent verified human contact, unverified contact, or an attempt without response.
-- UTXO-01 is consumed and UTXO-02 is created atomically.
-- OTS-02 commits JSON 02.
+When the caller disconnects or the communication is cut before operator answer/presentation/initial protocol:
 
-**Interpretation B:** UTXO-02 represents the outcome of the institutional contact attempt, not exclusively a successful human acceptance. It may be created with a NO_RESPONSE or UNVERIFIED outcome, without inventing an operator or conversation.
+- Preserve OTS-01.
+- Do not issue or claim operator-attention authorization UTXO-02.
+- Do not fabricate OTS-02 operator/protocol evidence.
+- Execute the terminal closure transition and produce UTXO-03 exactly once.
+- Create OTS-03, linked to the same CALL_ID/SESSION_ID and to OTS-01.
+- Mark the operator stage NOT_REACHED.
+- Do not make emergency handling wait for OTS submission or confirmation.
 
-### 3. Why the conflict is material
+The transition must consume the currently active call output and create one terminal UTXO-03. A duplicate close request must be idempotent and must not create another terminal output.
 
-The two interpretations produce different valid transaction histories for the same no-answer scenario:
+## 5. Remaining implementation decisions
 
-| Event | Interpretation A | Interpretation B |
-|---|---|---|
-| No operator answers | UTXO-01 remains active while routing/queue continues; no UTXO-02 until an operator accepts | JSON 02 records NO_RESPONSE; consume UTXO-01 and create UTXO-02 representing the failed contact attempt |
-| Later retry to another operator | Requires an explicit retry/routing rule while UTXO-01 remains current | Requires a rule for whether the same UTXO-02 can be superseded, whether a new attempt is an event under it, or whether a new call cycle is needed |
-| OTS-02 | Not reached until an operator accepts and initial protocol is recorded | Can timestamp a no-response outcome as a completed contact-attempt record |
-| UTXO-03 | Closure before acceptance may consume UTXO-01 directly | Closure after a no-response UTXO-02 would consume UTXO-02 |
+The semantic conflict SC-01 is resolved. The following implementation details remain open and must not be confused with SC-01:
 
-This affects UTXO creation conditions, transition ordering, retry/rerouting, OTS-02 semantics, failure paths and acceptance tests. It cannot be settled by code convenience.
+- Exact atomic transaction boundary between consumption of the active call output and creation of UTXO-03.
+- Retry/rerouting policy before operator acceptance, including whether multiple routing attempts are append-only events under the same call lifecycle.
+- Canonical OTS manifest schemas, privacy/retention policy and timestamp retry/outbox behavior.
+- Institutional credentials and authorization profile for operator presentation.
+- Cross-centre authority and reconciliation rules.
 
-## 4. Related clarification — UTXO-02 timing when an operator answers
+## 6. Safety boundary
 
-Both source families require the acceptance/contact result to be documented and linked to UTXO-01. The implementation should not create UTXO-02 only after the entire initial protocol if the accepted-call transition is already defined to consume UTXO-01 and create UTXO-02. The precise boundary between "agent accepted", "initial protocol began", and "initial protocol completed" must be stated in the approved event schema and OTS-02 manifest.
-
-## 5. Required LAEV decision
-
-Select the normative meaning of UTXO-02:
-
-- **Option A — Acceptance output:** UTXO-02 is created only when an identified, authorized human operator accepts the call. No-answer attempts remain observations while UTXO-01 remains the active call output until acceptance or terminal closure.
-- **Option B — Contact-attempt outcome output:** UTXO-02 is created when the institutional contact attempt reaches a recorded outcome, including VERIFIED_CONTACT, UNVERIFIED_CONTACT or NO_RESPONSE. A retry/reroute policy must then specify how subsequent attempts are represented without double-spending or inventing additional call-stage UTXOs.
-
-LAEV must also determine the permitted retry/rerouting behavior after NO_RESPONSE. No default is selected in this register.
-
-## 6. Interim safety boundary
-
-Until LAEV records the decision:
-- Do not claim the no-answer path is normatively settled.
-- Do not create a second acceptance or second active call output from the same UTXO-01.
-- Do not invent an operator identity or conversation.
-- Preserve every no-answer attempt as an append-only event with source/time provenance.
-- Keep the institution's approved call queue, overflow and emergency fallback independent of ERX.
-- Do not treat OTS confirmation as a prerequisite for emergency handling.
+- No duplicate spend, replay, or second terminal UTXO-03 for the same CALL_ID.
+- No false operator identity, answer, or protocol.
+- OTS availability/confirmation is not a precondition for live emergency handling.
+- Existing institutional call queues, dispatch and fallback remain independent of ERX.
+- If the current call output or authority cannot be verified, quarantine the ERX transition and preserve the institution's approved fallback.
 
 ## 7. Acceptance status
 
-SC-01 is OPEN. WP-1.2, WP-1.3, WP-1.4 and WP-1.5 cannot be accepted as normatively complete until this conflict and its retry consequences are dispositioned by LAEV.
+SC-01 is semantically resolved by ERX-UTXO-OTS-CLARIFICATION-002. This does not by itself close WP-1.1 through WP-1.5, prove implementation correctness, pass tests, establish production security, or authorize Phase 2/live 911 integration.
 
 ---
 End of ERX-SOURCE-CONFLICTS-001.

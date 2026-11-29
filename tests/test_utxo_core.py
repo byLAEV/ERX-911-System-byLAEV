@@ -199,6 +199,46 @@ class UTXOTests(unittest.TestCase):
         self.assertCountEqual(["accepted", "rejected"], outcomes)
         self.assertEqual(1, len(self.e.ots_status("call-1")))
 
+    def test_two_database_connections_cannot_double_spend(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "shared.sqlite")
+            first = ERXUTXOEngine(path)
+            second = ERXUTXOEngine(path)
+            try:
+                one = first.receive_call(
+                    event_id="shared-receive", call_id="shared-call",
+                    endpoint_id="911-main", destination_id="center-A",
+                    endpoint_authorized=True, destination_authorized=True,
+                )
+                barrier = threading.Barrier(2)
+                outcomes = []
+
+                def attempt(engine, event_id):
+                    barrier.wait()
+                    try:
+                        engine.accept_transfer(
+                            event_id=event_id, call_id="shared-call",
+                            previous=one["utxo"],
+                            destination_acceptance_authorized=True,
+                        )
+                        outcomes.append("accepted")
+                    except TransitionError:
+                        outcomes.append("rejected")
+
+                workers = [
+                    threading.Thread(target=attempt, args=(first, "shared-accept-A")),
+                    threading.Thread(target=attempt, args=(second, "shared-accept-B")),
+                ]
+                for worker in workers:
+                    worker.start()
+                for worker in workers:
+                    worker.join()
+                self.assertCountEqual(["accepted", "rejected"], outcomes)
+                self.assertEqual(1, len(first.ots_status("shared-call")))
+            finally:
+                first.close()
+                second.close()
+
     def test_dialogue_location_events_do_not_create_extra_utxos_or_ots(self):
         self.incoming()
         self.e.append_call_event(

@@ -314,29 +314,39 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 ### WP-0.9 — Risk and Dependency Register
 **Approval status:** APPROVED — LAEV, 2026-11-24.
-**Execution status:** IN_PROGRESS — initiated 2026-11-29; initial evidence-linked risk baseline published as working draft.
+**Execution status:** IN_PROGRESS — initiated 2026-11-29; individual gap-risk and dependency extraction baselines published; LAEV review and final acceptance remain pending.
 
 **Activities**
 - [x] 0.9.1 Risk identification method prepared as WORKING DRAFT v0.1.0.
-- [ ] 0.9.2 Complete documentary risk inventory.
-- [ ] 0.9.3 Complete architectural risk inventory.
-- [ ] 0.9.4 Complete technical risk inventory.
-- [ ] 0.9.5 Complete institutional risk inventory.
-- [ ] 0.9.6 Classify impact and priority for all entries.
-- [ ] 0.9.7 Define mitigation measures and contingencies.
-- [ ] 0.9.8 Record documentary dependencies.
-- [ ] 0.9.9 Record technical dependencies.
-- [ ] 0.9.10 Record institutional dependencies.
-- [ ] 0.9.11 Record inter-phase dependencies.
-- [ ] 0.9.12 Define objective resolution and closure conditions.
+- [x] 0.9.2 Initial documentary risk inventory seeded; completeness review remains open.
+- [x] 0.9.3 Initial architectural risk inventory seeded; completeness review remains open.
+- [x] 0.9.4 Initial technical risk inventory seeded; completeness review remains open.
+- [x] 0.9.5 Initial institutional risk inventory seeded; completeness review remains open.
+- [ ] 0.9.6 LAEV severity/priority review pending; proposed rating framework v0.1.0 published for decision. All 79 gap-risk ratings remain UNASSESSED.
+- [x] 0.9.7 Mitigation proposals and objective closure evidence drafted for all 79 gap-risk records; effectiveness is not verified.
+- [x] 0.9.8 Documentary source/requirement references recorded; semantic dependency review remains open.
+- [x] 0.9.9 Extracted and structurally validated 152 source-declared dependency tokens across 79 gaps; three directed cycles and 61 cross-phase candidates identified. Semantic direction, criticality and failure-propagation review remain open.
+- [ ] 0.9.10 Institutional dependency review and receiving-phase execution-owner designation remain open.
+- [x] 0.9.11 Primary receiving-phase routes imported for all 79 gaps; source-declared cross-phase edge candidates mapped, not approved as execution order.
+- [x] 0.9.12 Draft closure conditions recorded for all 79 gap-risk records; LAEV approval remains pending.
 
-**Initial deliverables:** `docs/phase-0/ERX-RISK-METHOD-001.md` v0.1.0 WORKING DRAFT; `docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md`; `registers/risk-dependency-register.csv` initial evidence-linked baseline.
+**Controlled deliverables**
+- `docs/phase-0/ERX-RISK-METHOD-001.md` v0.1.0 WORKING DRAFT.
+- `docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md`.
+- `docs/phase-0/ERX-WP-0.9-GAP-RISK-ASSESSMENT-001.md` v0.1.0 WORKING ASSESSMENT.
+- `docs/phase-0/ERX-WP-0.9-DEPENDENCY-MAP-001.md` and `registers/wp-0.9-dependency-map.csv`.
+- `docs/phase-0/ERX-WP-0.9-DEPENDENCY-CYCLE-REVIEW-001.md`.
+- `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md` PROPOSAL — LAEV APPROVAL REQUIRED.
+- `docs/phase-0/ERX-WP-0.9-RISK-INVENTORY-RECONCILIATION-001.md`.
+- `registers/risk-dependency-register.csv`: nine WP-0.8 residual risks plus 79 parent-gap risks.
+- `registers/wp-0.9-child-risk-linkage.csv`: 110 individual requirement links.
+- `scripts/validate_wp_0_9_risk_register.py` and `scripts/validate_wp_0_9_dependency_map.py`, with passing GitHub Actions workflows.
 
-**Initial baseline:** nine open risk/dependency records seeded from WP-0.8's explicit acceptance limitations, ADR boundaries and the WP-0.7 closeout record. The 79 WP-0.7 specification gaps remain an unassessed population; they are not represented as 79 completed risk assessments. Likelihood remains NOT_ASSESSED where operational evidence is absent.
+**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles recorded for LAEV disposition. The 79 underlying WP-0.7 gaps remain OPEN. Severity, likelihood and priority remain UNASSESSED pending LAEV approval of the rating framework and individual review. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
 
-**Acceptance:** pending. WP-0.9 requires complete category inventories, individual assessment of all 79 WP-0.7 gaps, accountable owners, mitigations, dependency mapping, objective closure conditions, register/method synchronization and a formal acceptance record.
+**Acceptance:** pending. Remaining gates: approve/amend the rating framework; review severity/priority and consequence chains; validate dependency semantics/cycles and institutional dependencies; designate execution owners at receiving gates; review existing controls and residual exposure; reconcile risk treatment and produce the completion matrix, readiness report and formal acceptance record.
 
-**Dependencies:** WP-0.6, WP-0.7 and WP-0.8 — all COMPLETED / ACCEPTED within their recorded boundaries.
+**Dependencies:** WP-0.6, WP-0.7 and WP-0.8 — COMPLETED / ACCEPTED within their recorded boundaries.
 
 ### WP-0.10 — Governance and Responsibilities
 **Approval status:** APPROVED — LAEV, 2026-11-24

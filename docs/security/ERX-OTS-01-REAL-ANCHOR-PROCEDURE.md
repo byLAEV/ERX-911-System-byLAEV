@@ -29,7 +29,7 @@ After the proof has had time to upgrade through public calendars, verify the pro
 
 ```bash
 erx-ots verify call-<id>-phase-01.json.ots
-otes info call-<id>-phase-01.json.ots
+ots info call-<id>-phase-01.json.ots
 sha256sum call-<id>-phase-01.json call-<id>-phase-01.json.ots
 ```
 

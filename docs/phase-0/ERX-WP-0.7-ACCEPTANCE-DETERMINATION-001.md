@@ -86,3 +86,8 @@ This determination supersedes the earlier 82/107 snapshot. The unified branch no
 - Child allocation artifact: `registers/wp-0.7-individual-phase-allocation.csv`; 110/110 provisionally mapped by parent inheritance; zero unallocated. Child-level validation remains OPEN.
 - Pending-specification register corrected to v0.7.0 and 79 OPEN gaps; no gap is represented as technically closed.
 - Formal WP-0.7 acceptance remains NOT GRANTED until every gate in Sections 4–5 is satisfied. This update does not change the acceptance decision or release WP-0.8.
+
+
+## Reconciliation update — restored phase allocations — 2026-11-28
+
+The three restored candidates previously marked `UNALLOCATED_PENDING_WP-0.7.10` are now assigned in the canonical source register: `ERX-REQ-OPS-0006` → PHASE_3, `ERX-REQ-AVAIL-0003` → PHASE_1, and `ERX-REQ-INV-0005` → PHASE_9. The traceability matrix is synchronized as v0.4.5. A deterministic cross-register validator now checks all 85 source-candidate allocations and all 110 child phase/verification mappings against their canonical parent and individual-identification records. Child phase allocations remain `PRELIMINARY — NOT_APPROVED`, and child-specific scope/dependency review remains open. The 79 specification gaps remain OPEN; eight decisions remain unresolved; verification criteria remain unapproved/unexecuted; exact-version LAEV baseline acceptance remains outstanding. WP-0.7 remains IN_PROGRESS and WP-0.8 remains NOT_STARTED.

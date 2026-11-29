@@ -272,7 +272,7 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 - UTXO-01: unique incoming call request and authorized regional transfer; consumed once on successful authenticated acceptance by the authorized destination.
 - UTXO-02: authorized operator answers, identifies themselves, completes the initial prescribed protocol and begins receiving the caller's declaration.
 - UTXO-03: any disconnection between the caller's device and the 911 center triggers communication closure, even if it occurs at the beginning or before operator protocol completion. The closure state commits to all events that actually occurred and marks uncompleted earlier stages NOT_REACHED; it never fabricates missing protocol/dialogue evidence.
-- OTS-01/02/03 are the fixed phase evidence slots and operate asynchronously outside the emergency critical path. OTS-03 anchors every communication disconnect. OTS-02 is produced only when the operator initial-protocol stage actually occurs; otherwise the closure record marks that stage NOT_REACHED and does not fabricate an OTS proof.
+- OTS-01/02/03 are the fixed phase evidence slots and operate asynchronously outside the emergency critical path. OTS-03 anchors every communication disconnect. OTS-02 always timestamps the phase-02 manifest: COMPLETED if the operator initial protocol occurred, or NOT_REACHED if it did not. UTXO-02 is created only on actual protocol completion; no false protocol UTXO is fabricated.
 - Operator ONLINE/OFFLINE and its separate availability UTXO lifecycle are not a fourth call UTXO.
 
 **Activities**

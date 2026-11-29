@@ -4,7 +4,7 @@
 | Control field | Value |
 |---|---|
 | Document ID | ERX-STATE-MACHINES-001 |
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Status | WORKING DRAFT — WP-1.2 — REVIEW REQUIRED |
 | Project | ERX byLAEV — 911 Double-Spend System |
 | Phase / Work Package | Phase 1 — WP-1.2 |
@@ -196,6 +196,7 @@ This document becomes an accepted normative baseline only after explicit LAEV ap
 |---|---|---|
 | 0.1.0 | 2026-11-29 | Initial Phase 1 WP-1.2 draft based on the Roadmap, foundational protocol/atlas, adopted ADRs and existing prototype boundaries |
 | 0.1.1 | 2026-11-29 | Added drafting provenance and clarified that agent-state vocabulary remains subject to LAEV disposition |
+| 0.1.2 | 2026-11-29 | Incorporated automatic disconnect-triggered closure and conditional issuance of a fresh agent-availability output for the next waiting-for-call cycle |
 
 ---
 End of ERX-STATE-MACHINES-001.

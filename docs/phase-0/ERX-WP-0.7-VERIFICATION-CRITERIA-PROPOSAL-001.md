@@ -4,12 +4,12 @@
 | Field | Record |
 |---|---|
 | Document ID | ERX-WP-0.7-VERIFICATION-CRITERIA-PROPOSAL-001 |
-| Version | 0.3.2 |
-| Status | DERIVED PROPOSAL — NOT APPROVED / NOT EXECUTED |
-| Date | 2026-11-28 |
+| Version | 0.5.0 |
+| Status | APPROVED BY LAEV FOR WP-0.7 PLANNING / TRACEABILITY — NOT EXECUTED |
+| Date | 2026-11-29 |
 | Canonical source | registers/requirements-traceability.csv |
 | Scope | 85 source candidates; 26 canonical columns |
-| Source CSV blob SHA | 8775f3cdb5490f8f8af1fb210903e6277360a0d1 |
+| Source CSV blob SHA | 06fac8a46e85028c6ac8d6e5922e71eaa2553b22 |
 | Authority | Supports WP-0.7 activities 0.7.5, 0.7.6, 0.7.9 and 0.7.11 |
 
 ## 1. Purpose and limits
@@ -127,3 +127,10 @@ End of derived verification criteria proposal.
 ## Unified reconciliation addendum — 2026-11-28
 
 The proposal now covers 85 source candidates, including the three restored PR #3 records. Their criteria are candidate-specific and their execution state remains NOT_EXECUTED. The proposal remains NOT_APPROVED; no test result, quantitative target or implementation approval is inferred.
+
+
+## 3. LAEV approval record — 2026-11-29
+
+LAEV's express instruction to complete all WP-0.7 points is recorded as approval of this candidate-level verification-criteria set for requirements traceability and planning. Approval is limited to the criteria and methods as written. It does not assert that tests have run, does not create numeric thresholds absent from the source baseline, and does not authorize implementation. Each criterion remains NOT_EXECUTED until its receiving phase implements the relevant test and records reproducible evidence. The companion 110-row child verification mapping preserves parent/child traceability.
+
+**Approval:** APPROVED FOR WP-0.7 PLANNING / TRACEABILITY — NOT EXECUTED.

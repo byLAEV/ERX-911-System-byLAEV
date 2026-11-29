@@ -322,7 +322,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.9.3 Initial architectural risk inventory seeded; completeness review remains open.
 - [x] 0.9.4 Initial technical risk inventory seeded; completeness review remains open.
 - [x] 0.9.5 Initial institutional risk inventory seeded; completeness review remains open.
-- [x] 0.9.6 Applied the qualitative severity/priority framework to all 79 gap risks under LAEV's 2026-11-29 direction; ratings remain provisional, likelihood NOT_ASSESSED, final review pending.
+- [x] 0.9.6 Applied the qualitative severity/priority framework to all 79 gap risks under LAEV's 2026-11-29 direction; severity/priority baseline approved by LAEV 2026-11-29; likelihood NOT_ASSESSED; institutional and final acceptance gates remain open.
 - [x] 0.9.7 Mitigation proposals and objective closure evidence drafted for all 79 gap-risk records; effectiveness is not verified.
 - [x] 0.9.8 Documentary source/requirement references recorded; semantic dependency review remains open.
 - [x] 0.9.9 Extracted and structurally validated 152 source-declared dependency tokens; three cycles dispositioned as joint specification/contract relationships without deleting source edges. Remaining cross-phase and external-reference semantics remain open.
@@ -340,7 +340,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - `docs/phase-0/ERX-WP-0.9-DEPENDENCY-CYCLE-REVIEW-001.md`.
 - `docs/phase-0/ERX-WP-0.9-RISK-RATING-FRAMEWORK-001.md` applied provisionally; final LAEV review pending.
 - `docs/phase-0/ERX-WP-0.9-RISK-INVENTORY-RECONCILIATION-001.md`.
-- `docs/phase-0/ERX-WP-0.9-RATING-DECISION-001.md`.
+- `docs/phase-0/ERX-WP-0.9-RATING-DECISION-001.md` — LAEV baseline approval recorded 2026-11-29.
 - `docs/phase-0/ERX-WP-0.9-RISK-TREATMENT-COMPLETION-MATRIX-001.md`.
 - `docs/phase-0/ERX-WP-0.9-READINESS-REPORT-001.md`.
 - `docs/phase-0/ERX-WP-0.9-FORMAL-ACCEPTANCE-RECORD-001.md` DRAFT — NOT SIGNED.
@@ -348,7 +348,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - `registers/wp-0.9-child-risk-linkage.csv`: 110 individual requirement links.
 - `scripts/validate_wp_0_9_risk_register.py` and `scripts/validate_wp_0_9_dependency_map.py`, with passing GitHub Actions workflows.
 
-**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles dispositioned as joint specification/contract relationships; remaining cross-phase edge semantics and institutional references remain open. The 79 underlying WP-0.7 gaps remain OPEN. 79 gap risks now have provisional qualitative severity and priority; likelihood remains NOT_ASSESSED. Actual receiving-phase appointments and semantic dependency dispositions remain pending. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
+**Current baseline:** 88 total risk records (nine WP-0.8 residuals + 79 WP-0.7 gap risks); 110 child links; 152 source-declared dependency tokens (136 direct requirement edges, including 61 cross-phase candidates, plus 16 non-gap prerequisite/external references); three directed cycles dispositioned as joint specification/contract relationships; remaining cross-phase edge semantics and institutional references remain open. The 79 underlying WP-0.7 gaps remain OPEN. 79 gap risks have LAEV-approved qualitative severity and provisional priority baseline; likelihood remains NOT_ASSESSED. Actual receiving-phase appointments and semantic dependency dispositions remain pending. No probability, receiving-phase execution owner or mitigation effectiveness is invented.
 
 **Acceptance:** READY FOR FORMAL REVIEW — NOT YET COMPLETED. Three cycles have a documented semantic disposition. Remaining gates: LAEV final review of provisional ratings; semantic review of remaining cross-phase and external references; appoint actual institutional execution owners; obtain institutional control evidence where required; complete and sign the formal acceptance record.
 

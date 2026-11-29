@@ -297,7 +297,7 @@ class ERXUTXOEngine:
             utxo = self._create_utxo(call_id, 2, ev["event_hash"])
             manifest = {
                 "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
-                "call_id": call_id, "phase": 2, "state": PHASES[2],
+                "call_id": call_id, "phase": 2, "state": "COMPLETED",
                 "operator_id": actor_id, "operator_name": operator_name,
                 "protocol_id": protocol_id, "greeting_completed": True,
                 "intake_started": True, "event": ev,

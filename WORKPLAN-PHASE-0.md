@@ -293,6 +293,9 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 - [x] 0.8.15 Traceability and scope-limited acceptance evidence recorded.
 
 **Deliverables and evidence**
+- Final ingress addendum: `docs/acceptance/WP-0.8-INGRESS-DISCONNECT-ADDENDUM-001.md`.
+- PR #11 merged to `main`: `91473189670c337e7de1636e1f04d81ff57734d0`; OTS-01 is queued at ingress and disconnect before regional acceptance consumes pending UTXO-01.
+- Conformance workflow run #16: `46246884193`, conclusion `success`; 25 regression test methods.
 - Eight ADRs: `docs/decisions/ERX-ADR-001.md` through `ERX-ADR-008.md`.
 - Decision register: `registers/decision-register.csv`, eight entries `ADOPTED_SCOPE_LIMITED`.
 - Controlling clarification: `docs/decisions/ERX-WP-0.8-CLARIFICATION-001-UTXO-OTS-BOUNDARY.md`.

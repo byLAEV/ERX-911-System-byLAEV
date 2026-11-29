@@ -133,6 +133,19 @@ The WP-0.8 acceptance record reports a regression suite of **25 test methods** a
 
 The recorded tests cover the normal call lifecycle, early disconnects, single-spend and replay rejection, idempotency, concurrent spend attempts, persistence, event-log closure behavior, pending OTS behavior and the separate availability lifecycle. Passing prototype tests demonstrate the tested behavior in this reference environment; they do not establish production readiness or institutional interoperability.
 
+## 4A. Installable product module: UTXO-01 + OTS-01
+
+The laboratory branch packages the first commercial module as `erx-utxo-ots` (version 0.1.0):
+
+- UTXO-01 single-use incoming-call transfer authorization.
+- OTS-01 phase-1 JSON commitment, created only after a final accepted or failed transfer outcome.
+- Optional `erx-ots stamp` and `erx-ots verify` commands backed by the OpenTimestamps client.
+- Python package metadata in `pyproject.toml`; core runtime uses the standard library.
+
+Install from the repository root with `python -m pip install .`. Install the optional timestamp client with `python -m pip install '.[ots]'`. See [the product specification](docs/product/ERX-UTXO-01-OTS-01-PRODUCT-001.md).
+
+**Commercial boundary:** this is an installable reference module, not yet a production-ready emergency-services product. Institutional authorization booleans remain test seams and must be replaced by a formally approved credential/signature adapter before deployment. OpenTimestamps is asynchronous and never blocks emergency handling. OTS proves temporal commitment, not the truth or authority of a call record.
+
 ## 5. Repository guide
 
 | Path | Contents |

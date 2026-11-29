@@ -40,7 +40,7 @@ The acceptance below applies this phase-specific criterion. It does not import l
 | Document hierarchy and subject-matter authority approved | SATISFIED | WP-0.3 accepted; DP-01–DP-09 and DOC-ISS-001–011 dispositions recorded; deferred source/authority issues remain visible. |
 | Document identification, versioning and statuses defined | SATISFIED | WP-0.4 accepted; ERX-VERSION-AND-CHANGE-CONTROL-001 v0.1.0 expressly approved under WP-0.11. |
 | Repository, access and change control approved | SATISFIED WITH LIMITATIONS | WP-0.5 repository governance and access model accepted; WP-0.11 procedure approved. Live branch protection, complete access-roster reconciliation, license and independent backup/restore are not verified and are deferred under DEF-009. |
-| Master index consistent with actual documents | SATISFIED — STRUCTURAL SNAPSHOT | Recursive main tree is non-truncated (208 entries); catalogue contains 112 records / 112 unique IDs / 109 unique active paths; all 109 active paths exist; no duplicate active paths or IDs. |
+| Master index consistent with actual documents | SATISFIED — STRUCTURAL SNAPSHOT | Recursive main tree is non-truncated (209 entries); catalogue contains 113 records / 113 unique IDs / 110 unique active paths; all 110 active paths exist; no duplicate active paths or IDs. |
 | Requirements identified, classified and traced to sources | SATISFIED — PHASE 0 SCOPE | 85 unique source candidates; source-fidelity review 85/85 VERIFIED; 110 individual records across all 85 parents; child semantic review 110/110 VERIFIED; zero orphan parent references. These are accepted identification/classification records, not an assertion that every candidate is a normative requirement already approved for implementation. |
 | Architecture decisions recorded, including pending decisions | SATISFIED WITH SCOPE LIMITS | ADR-001 through ADR-008 recorded as ADOPTED_SCOPE_LIMITED. Their exclusions and receiving-phase conditions remain binding. |
 | Risks and dependencies have mitigations, accountable routing and receiving phases | SATISFIED — DOCUMENTARY CONTROL ONLY | 88 risks inventoried, all OPEN; 79 gap risks have provisional qualitative severity/priority, mitigations, closure conditions, role-only execution ownership and explicit receiving phases. Nine WP-0.8 residual risks now have explicit role, impact domain, assessment boundary and receiving-phase routing; likelihood remains NOT_ASSESSED. Dependency map contains 152 tokens: 146 semantic dispositions approved by LAEV and six prior cycle dispositions retained; receiving-gate evidence remains pending. |
@@ -62,8 +62,8 @@ The closure review re-read the canonical repository registers and current main t
 - Architecture decisions: eight records, ADR-001–ADR-008, ADOPTED_SCOPE_LIMITED.
 - Dependencies: 152 tokens; 146 LAEV-approved semantic dispositions; six earlier cycle dispositions retained.
 - Risks: 88 records; all 88 OPEN; likelihood NOT_ASSESSED for all 88.
-- Repository: non-truncated recursive main tree, 208 entries.
-- Document catalogue: 112 unique catalogue IDs; 109 unique active paths; all active paths present; no duplicate active IDs or paths.
+- Repository: non-truncated recursive main tree, 209 entries.
+- Document catalogue: 113 unique catalogue IDs; 109 unique active paths; all active paths present; no duplicate active IDs or paths.
 
 These checks establish inventory, linkage and structural consistency. They do not establish execution of future technical verification criteria, mitigation effectiveness, external source completeness, production security, or institutional readiness.
 

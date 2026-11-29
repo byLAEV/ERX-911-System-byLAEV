@@ -399,13 +399,13 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 ### WP-0.12 — Phase 0 Verification and Closure
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** IN_PROGRESS — preliminary compliance report updated to v0.2.0; closure template remains unapproved; full cross-register verification and formal decision remain open.
+**Execution status:** IN_PROGRESS — preliminary compliance report updated to v0.2.0; closure template remains unapproved; full source, requirements, ADR, risk/dependency, responsibility and formal decision checks remain open.
 
 **Activities**
 - [x] 0.12.1 Consolidate deliverables — current WP-0.1 through WP-0.11 acceptance/approval evidence gathered; conditional limitations preserved.
-- [x] 0.12.2 Verify repository — prior non-truncated tree snapshot recorded; revalidation after latest WP-0.11/WP-0.12 updates remains required.
+- [x] 0.12.2 Verify repository — current recursive main tree non-truncated; 208 entries at the verification snapshot.
 - [ ] 0.12.3 Verify sources — confirm all five original PDF objects, source register, provenance and unresolved referenced sources against current main.
-- [ ] 0.12.4 Verify master index/catalogue — previous 107-ID/104-active-path snapshot is stale after IDX-115; rerun against current non-truncated tree.
+- [x] 0.12.4 Verify master index/catalogue — 112 catalogue records, 112 unique IDs, 109 unique active paths; all 109 active paths present in current non-truncated tree; zero duplicate IDs/active paths. Three historical rows are explicitly non-path references.
 - [ ] 0.12.5 Verify requirements — audit current 85 source candidates/110 individual records, 79 open gaps, eight open decisions and all linked evidence/owners.
 - [ ] 0.12.6 Verify decisions — reconcile ADR-001–ADR-008, decision register, scope limitations and receiving work packages.
 - [ ] 0.12.7 Verify risks and dependencies — revalidate authoritative row counts, status, owners, impact/likelihood, mitigations and closure criteria; do not infer closure from conditional acceptance.

@@ -80,7 +80,7 @@ count(UTXO-03 for c) <= 1.
 No agent-availability output may be counted as a call-stage output.
 Acceptance test: run full lifecycle and every early-close branch; enumerate outputs by type.
 
-### INV-10 — UTXO-02 requires actual operator protocol
+### INV-10 — UTXO-02 follows approved contact-outcome rule
 UTXO-02 is created atomically when the contact outcome satisfies the LAEV-approved SC-01 issuance rule. Option A requires an identified operator acceptance; Option B permits a completed contact-attempt result including NO_RESPONSE. The output must encode the actual outcome and never imply a human response that did not occur.
 Acceptance test: execute both no-answer and authenticated-acceptance scenarios under the LAEV-selected SC-01 option; verify exactly one UTXO-02 at the approved point, no fabricated operator identity, and correct OTS-02 outcome. Wrong/unverified actors cannot create a VERIFIED_CONTACT result.
 
@@ -180,7 +180,7 @@ This is not full verification of INV-01 through INV-30. In particular, the inspe
 
 ## 9. Acceptance status
 
-WP-1.5 is DRAFT / REVIEW REQUIRED. The invariant set is enumerated and testable, but each invariant requires traceability to Roadmap/source clauses, an implementation-level test, evidence output and disposition of open decisions ERX-D-01 through ERX-D-07. No Phase 1 acceptance or Phase 2 authorization is claimed.
+WP-1.5 is DRAFT / REVIEW REQUIRED. The invariant set is enumerated and testable, but each invariant requires traceability to Roadmap/source clauses, an implementation-level test, evidence output and disposition of open decisions ERX-D-01 through ERX-D-08, including SC-01. No Phase 1 acceptance or Phase 2 authorization is claimed.
 
 ---
 End of ERX-INVARIANTS-001.

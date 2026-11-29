@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - wp-0.7-requirements-review
+      - wp-0.7-unified-reconciliation
     paths:
       - "registers/wp-0.7.5-*.csv"
       - "scripts/validate_wp_0_7_5.py"
@@ -21,7 +22,7 @@ permissions:
 
 jobs:
   wp-0-7-5-evidence:
-    name: Verify WP-0.7.5 evidence (82 + 107 records)
+    name: Verify WP-0.7.5 evidence (85 + 110 records)
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository

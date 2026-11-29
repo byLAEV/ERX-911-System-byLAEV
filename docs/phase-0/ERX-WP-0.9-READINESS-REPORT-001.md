@@ -2,57 +2,97 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Date | 2026-11-29 |
-| Status | READY FOR FORMAL REVIEW — ACCEPTANCE GATES OPEN |
+| Status | SEMANTIC AND RISK DISPOSITION DRAFT COMPLETE — FORMAL GATES OPEN |
 | Authority | LAEV |
-| Repository baseline | main after PR #22 |
+| Working branch | `wp-0.9-semantic-disposition` |
+| Base | `main` at the WP-0.9 working baseline |
 
 ## 1. Executive finding
 
-WP-0.9 has a traceable documentary risk inventory, LAEV-approved qualitative severity/provisional-priority baseline for all 79 WP-0.7 gap risks, existing-control/residual-exposure fields, a 152-token dependency map, a recorded disposition for the three identified cycles, and deterministic structural validators. It is ready for formal review, but it is not yet objectively complete or accepted.
+The documentary and analytical work for WP-0.9 has been extended to cover all 152 dependency tokens and all 88 risk records. The 146 tokens not covered by the three previously dispositioned cycle pairs now have individual proposed semantic classes, rationale and receiving-gate evidence requirements in the canonical dependency map. The 79 gap risks and nine WP-0.8 residual risks have explicit disposition while remaining OPEN.
 
-## 2. Evidence established
+This is a complete **working draft for LAEV review**, not final WP-0.9 acceptance. Proposed semantic dispositions are not yet approved; institutional appointments, risk-accepting authorities, institutional control evidence and independent review remain open. Likelihood remains NOT_ASSESSED.
 
-- 88 total risk records: nine WP-0.8 residual risks plus 79 WP-0.7 gap risks.
-- 110 child requirement links.
-- 79 gap risks with source-linked consequence narratives, provisional severity and priority, likelihood NOT_ASSESSED, receiving-phase role and closure condition.
-- 152 source-declared dependency tokens: 136 direct requirement edges and 16 non-gap prerequisite/external references.
-- Three dependency cycles classified as joint specification/contract relationships, preserving original references.
-- Risk-register GitHub Actions validation passed on PR #19.
-- Existing controls are distinguished from mitigation proposals and from controls not evidenced in the accepted baseline.
+## 2. Reconciled baseline
 
-## 3. Open acceptance gates
+| Item | Result |
+|---|---:|
+| Total risk records | 88 |
+| WP-0.8 residual risks | 9 |
+| WP-0.7 gap risks | 79 |
+| Child requirement links | 110 |
+| Dependency tokens | 152 |
+| Previously dispositioned cycle tokens | 6 |
+| Remaining proposed semantic dispositions | 146 |
+| Remaining cross-phase candidates | 57 |
+| Remaining same-phase relationships | 67 |
+| Remaining external/non-gap references | 16 |
+| Risk records OPEN | 88 |
+| Gap-risk likelihood | NOT_ASSESSED |
 
-| Gate | Status | Evidence needed |
+The 152-token dependency map retains all source IDs and source dependency text. No edge has been removed or reversed. The three cycles remain joint specification/contract relationships and are not strict topological ordering constraints.
+
+## 3. Dependency semantic disposition
+
+The canonical file `registers/wp-0.9-dependency-map.csv` now records an individual proposed semantic class and rationale for each of the 146 remaining tokens. The classifications distinguish:
+- same-phase co-specification and traceability;
+- implementation realization and preconditions;
+- normative, architectural, security and privacy constraints;
+- interface, key, cryptographic and institutional transfer contracts;
+- verification and recovery-verification dependencies;
+- non-blocking emergency-path constraints;
+- institutional release and homologation gates;
+- satisfied documentary references, bounded deferrals and external prerequisites.
+
+The detailed record is `docs/phase-0/ERX-WP-0.9-SEMANTIC-DEPENDENCY-DISPOSITION-001.md`.
+
+**Approval boundary:** all 146 are marked PROPOSED — NOT APPROVED pending LAEV review and receiving-phase authority confirmation. No strict global topological order or implementation authorization is inferred.
+
+## 4. Risk disposition
+
+- The 79 WP-0.7 gap risks retain LAEV-approved qualitative severity/provisional-priority classifications: CRITICAL 22, HIGH 53, MEDIUM 4; P1 64 and P2 15.
+- All 79 remain OPEN; likelihood remains NOT_ASSESSED.
+- The nine WP-0.8 residual risks remain OPEN with their existing prototype/documentary limitations and receiving actions.
+- Proposed mitigations are not treated as existing controls or evidence of effectiveness.
+- Role-based accountability is not a named appointment.
+
+The 79-row treatment matrix remains `docs/phase-0/ERX-WP-0.9-RISK-TREATMENT-COMPLETION-MATRIX-001.md`. The consolidated 88-risk disposition and nine residual-risk treatments are recorded in `docs/phase-0/ERX-WP-0.9-RISK-DISPOSITION-REPORT-001.md`.
+
+## 5. Structural validation
+
+The dependency validator has been extended to require:
+- exactly 152 unique source tokens;
+- valid source and target requirement IDs within the accepted 79-gap population;
+- consistency between the source phase fields and extracted dependency type;
+- preservation and explicit identification of the six cycle tokens;
+- a proposed semantic status, class and rationale for each of the remaining 146 tokens.
+
+The risk-register validator continues to check 88 risk records, 79 unique gap risks, 110 child links, required assessment fields, approved qualitative value sets, NOT_ASSESSED likelihood and OPEN status.
+
+A validator passing establishes structural consistency only. It does not approve semantic decisions, prove institutional controls or close risks. GitHub Actions evidence must be captured on the final branch head before merging.
+
+## 6. Remaining formal acceptance gates
+
+| Gate | Status | Required evidence |
 |---|---|---|
-| LAEV approval of 79 severity/priority classifications | SATISFIED | Rating decision recorded 2026-11-29; likelihood remains NOT_ASSESSED |
-| Likelihood | NOT_ASSESSED | Operational exposure, incident or reliability data; no estimate is invented |
-| Remaining cross-phase dependency semantics | OPEN | Edge-by-edge relationship type, direction, receiving gate and rationale |
-| Non-gap prerequisites/external references | OPEN | Authoritative source, deliverable, version and accountable owner |
-| Institutional execution-owner appointments | OPEN | Named authority/person, scope, appointment evidence and acceptance authority |
-| Existing institutional controls | NOT EVIDENCED IN REPOSITORY | Institutional policies/configurations/tests and independent review |
-| Residual-risk acceptance | OPEN | Named risk-accepting authority, rationale, expiry/review date and fallback |
-| Final acceptance | NOT ISSUED | Completion matrix review and signed acceptance record |
+| LAEV rating baseline for 79 risks | SATISFIED | Existing rating decision, 2026-11-29 |
+| Proposed semantic disposition of 146 tokens | DRAFT COMPLETE — LAEV REVIEW REQUIRED | Explicit LAEV approval/revision and receiving-gate confirmation |
+| Three prior dependency cycles | DISPOSITIONED | Existing LAEV-directed cycle review |
+| 79 gap-risk treatments | DOCUMENTED — OPEN | Receiving-phase specification, control and test evidence |
+| Nine WP-0.8 residual risks | DISPOSITIONED — OPEN | Receiving actions and objective closure evidence |
+| Likelihood assessment | NOT_ASSESSED | Operational exposure/incident/reliability data; no invented probability |
+| Named institutional execution owners | OPEN | Appointment evidence, scope and authority |
+| Risk-accepting authorities | OPEN | Competent named authority and explicit residual-risk decision |
+| Institutional control evidence | NOT EVIDENCED IN REPOSITORY | Policy/configuration/test evidence from relevant institution |
+| Independent review | NOT ASSIGNED | Reviewer appointment, scope, report and finding disposition |
+| Final WP-0.9 acceptance | NOT ISSUED | Signed acceptance record after all gates are resolved or properly deferred |
 
-## 4. Safety and scope boundary
+## 7. Safety and scope boundary
 
-This report does not authorize ERX deployment, call routing, dispatch, shadow operation, production use or institutional integration. The official emergency telephony infrastructure must remain authoritative and independent. No external regulator, telecom provider, dispatch institution, privacy authority or independent auditor is represented as having approved the design.
+This package does not authorize ERX deployment, call routing, dispatch, shadow operation, production use or institutional integration. Official emergency telephone infrastructure remains authoritative and independent. OTS remains asynchronous and must not delay emergency attention. Agent availability remains an independent state lifecycle. No regulator, telecom provider, dispatch institution, privacy authority or independent auditor is represented as having approved ERX.
 
-## 5. Recommendation
+## 8. Recommendation
 
-Keep WP-0.9 in IN_REVIEW / READY FOR FORMAL REVIEW. Do not mark COMPLETED until the open gates are resolved or explicitly accepted by a competent, named authority with due dates and fallback. Do not start dependent implementation gates on the assumption that a documentary risk register proves technical readiness.
-
-
-## 6. Baseline approval synchronization — 2026-11-29
-
-LAEV approved the qualitative severity/provisional-priority baseline for all 79 gap risks. The rating-approval gate is SATISFIED and the canonical risk register reflects the decision. Likelihood remains NOT_ASSESSED; all 79 risks and parent requirements remain OPEN.
-
-The three detected cycles have documented joint-specification/contract dispositions. Six dependency tokens are covered by those three cycle pairs. The remaining 146 source dependency tokens have role/phase triage: 59 cross-phase candidates, 71 same-phase relationships and 16 non-gap/external references. Semantic validation remains open. No topological implementation order is claimed.
-
-This readiness report remains a review document, not final WP-0.9 acceptance.
-
-
-## 7. Dependency triage and role accountability
-
-All 146 dependency tokens not covered by the three cycle dispositions have been assigned a required accountable receiving-phase role and gate in the dependency map. This is a role requirement, not an appointment of an individual or institution. The map distinguishes same-phase requirement relationships, cross-phase interface/prerequisite candidates and non-gap/external references. It deliberately does not infer strict precedence from source tokens alone. Each receiving-phase owner must validate exact meaning, authority, interface, fallback and release evidence before the edge is approved. All 79 gap-risk records also identify the required role; the execution-owner field explicitly states ROLE_ONLY_NOT_APPOINTED.
+Submit this branch as a complete WP-0.9 working package for LAEV semantic review. Do not mark WP-0.9 COMPLETED or ACCEPTED until semantic dispositions are approved, institutional appointments/control evidence and risk authority are addressed or explicitly deferred by competent named authorities, validators pass on the final head, and the formal acceptance record is signed.

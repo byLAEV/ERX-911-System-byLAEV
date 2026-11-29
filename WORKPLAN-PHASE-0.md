@@ -377,23 +377,23 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 
 ### WP-0.11 — Version Planning and Control
 **Approval status:** APPROVED — LAEV, 2026-11-24
-**Execution status:** NOT_STARTED.
+**Execution status:** IN_PROGRESS — version/change-control procedure and initial change log drafted; LAEV approval and full historical reconciliation remain pending.
 
 **Activities**
-- [ ] 0.11.1 Versioning policy.
-- [ ] 0.11.2 Document versioning.
-- [ ] 0.11.3 Repository versioning.
-- [ ] 0.11.4 Identify draft versions.
-- [ ] 0.11.5 Identify approved versions.
-- [ ] 0.11.6 Change procedure.
-- [ ] 0.11.7 Change review.
-- [ ] 0.11.8 Change approval.
-- [ ] 0.11.9 Retain previous versions.
-- [ ] 0.11.10 Maintain change log.
-- [ ] 0.11.11 Define documentary continuity.
+- [x] 0.11.1 Versioning policy.
+- [x] 0.11.2 Document versioning.
+- [x] 0.11.3 Repository versioning.
+- [x] 0.11.4 Identify draft versions.
+- [x] 0.11.5 Identify approved versions.
+- [x] 0.11.6 Change procedure.
+- [x] 0.11.7 Change review.
+- [x] 0.11.8 Change approval.
+- [x] 0.11.9 Retain previous versions.
+- [x] 0.11.10 Maintain change log.
+- [x] 0.11.11 Define documentary continuity.
 
-**Deliverable:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` and `registers/change-log.md`.  
-**Acceptance:** every change can be traced from request, review, and approval through the commit and resulting version; previous versions are recoverable.  
+**Deliverables:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` v0.1.0 and `registers/change-log.md` initial baseline; both require LAEV approval and historical reconciliation.  
+**Acceptance:** DRAFTED, NOT YET ACCEPTED. Procedure and initial log exist; full historical reconstruction, LAEV approval and independent review remain pending. Git history preserves prior revisions; backup/restore is not claimed.  
 **Dependencies:** WP-0.4, WP-0.5, WP-0.6, and WP-0.10.
 
 ### WP-0.12 — Phase 0 Verification and Closure
@@ -451,7 +451,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 | WP-0.8 | ADR Decisions | APPROVED — execution COMPLETED / ACCEPTED (SCOPE-LIMITED, 2026-11-29) | LAEV | [Formal acceptance record](docs/acceptance/WP-0.8-FORMAL-ACCEPTANCE-RECORD-001.md) · [Eight ADRs](docs/decisions/) · [Conformance workflow run #10](https://github.com/byLAEV/ERX-911-System-byLAEV/actions/runs/46246723136) | Architecture and SQLite reference prototype accepted within stated limits; production cryptography, institutional credentials, live OTS, distributed consensus and telecom/CAD integration remain deferred. WP-0.9 dependency gate satisfied. |
 | WP-0.9 | Risks and Dependencies | APPROVED — execution IN_PROGRESS (2026-11-29) | LAEV | [Initiation](docs/phase-0/ERX-WP-0.9-INITIATION-RECORD-001.md) · [Risk method](docs/phase-0/ERX-RISK-METHOD-001.md) · [Risk register](registers/risk-dependency-register.csv) · [Dependency map](registers/wp-0.9-dependency-map.csv) · [Readiness report](docs/phase-0/ERX-WP-0.9-READINESS-REPORT-001.md) · [Acceptance draft](docs/phase-0/ERX-WP-0.9-FORMAL-ACCEPTANCE-RECORD-001.md) | 88 risks / 79 individually assessed gap risks; LAEV rating baseline approved; three cycles dispositioned; 146 dependency tokens role-triaged, semantic validation open; institutional appointments/control evidence and final acceptance remain open. |
 | WP-0.10 | Governance | APPROVED — execution IN_PROGRESS | LAEV / functional roles not appointed | [Governance model](docs/governance/ERX-GOVERNANCE-MODEL-001.md) · [RACI](registers/governance-raci.csv) | Governance model and role-based RACI drafted; LAEV approval, independent reviewer and institutional appointments remain open. |
-| WP-0.11 | Versions and Changes | APPROVED — execution NOT_STARTED | To be assigned | — | — |
+| WP-0.11 | Versions and Changes | APPROVED — execution IN_PROGRESS | LAEV / functional roles not appointed | [Version/change control](docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md) · [Change log](registers/change-log.md) | Procedure and initial log drafted; LAEV approval, complete historical reconciliation and independent review remain open. |
 | WP-0.12 | Verification and Closure | APPROVED — execution NOT_STARTED | LAEV | — | — |
 
 ## 8. Phase 0 Exit Conditions

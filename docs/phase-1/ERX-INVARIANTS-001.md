@@ -82,7 +82,7 @@ Acceptance test: run full lifecycle and every early-close branch; enumerate outp
 
 ### INV-10 — UTXO-02 requires actual operator protocol
 UTXO-02 is created atomically when an identified, institutionally authorized operator accepts the call and consumes UTXO-01. The initial protocol and development events are recorded against the active UTXO-02.
-Acceptance test: no-answer, wrong operator, incomplete greeting or no intake cannot create UTXO-02.
+Acceptance test: no-answer and wrong operator cannot create UTXO-02; incomplete greeting/intake must be recorded as incomplete protocol evidence against an already accepted UTXO-02, not treated as a second acceptance.
 
 ### INV-11 — UTXO-03 is terminal and unique
 Once communication closure is committed, the call cannot transition back to an active communication state and no second UTXO-03 may be created.
@@ -90,7 +90,7 @@ Acceptance test: duplicate close with new event ID, post-close protocol completi
 
 ### INV-12 — Early closure does not fabricate protocol
 If communication closes before operator acceptance, UTXO-02 does not exist and OTS-02 is NOT_REACHED. If the operator accepted but initial protocol was interrupted, UTXO-02 exists and is consumed by closure; OTS-02 is ACCEPTED_PROTOCOL_INCOMPLETE.
-Acceptance test: close from RECEIVED and TRANSFER_ACCEPTED; verify no phase-02 output and explicit NOT_REACHED evidence.
+Acceptance test: close from RECEIVED and verify no UTXO-02 plus OTS-02 NOT_REACHED; close from CONTACT_ACCEPTED before protocol completion and verify UTXO-02 is consumed, OTS-02 ACCEPTED_PROTOCOL_INCOMPLETE, and UTXO-03 created.
 
 ### INV-13 — Communication closure is not incident closure
 UTXO-03 proves only the communication lifecycle closure. It does not assert CAD case closure, dispatch completion, responder arrival or emergency resolution.

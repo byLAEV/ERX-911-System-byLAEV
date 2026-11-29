@@ -1,102 +1,475 @@
-"""Minimal ERX UTXO engine, inspired by Bitcoin Core's outpoint/coin model.
-Controlled prototype only; SQLite is the single-institution atomicity boundary.
+"""ERX-911 three-phase UTXO reference prototype.
+
+UTXO authorizes single-use operational transitions. OTS commitments are queued
+only after their phase event is durable; no OTS network operation is on the
+emergency path. Institutional credential verification is injected separately
+and is represented by explicit booleans only in this non-production prototype.
 """
 from __future__ import annotations
-import hashlib, json, sqlite3, time, uuid, threading
-from pathlib import Path
+
+import hashlib
+import json
+import sqlite3
+import threading
+import time
+import uuid
+from contextlib import contextmanager
 from typing import Any
-PHASES={1:"INCOMING_TRANSFER",2:"OPERATOR_PROTOCOL",3:"CONVERSATION_CLOSED"}
-class TransitionError(Exception): pass
-def canonical_json(value:Any)->bytes:
-    return json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()
-def digest(value:Any)->str: return hashlib.sha256(canonical_json(value)).hexdigest()
+
+PHASES = {
+    1: "INCOMING_911_TRANSFER",
+    2: "OPERATOR_INITIAL_PROTOCOL_COMPLETED",
+    3: "CONVERSATION_CLOSED",
+}
+
+
+class TransitionError(Exception):
+    """A transition failed authorization, ordering, replay or UTXO validation."""
+
+
+def canonical_json(value: Any) -> bytes:
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+
+
+def digest(value: Any) -> str:
+    return hashlib.sha256(canonical_json(value)).hexdigest()
+
+
 class ERXUTXOEngine:
-    def __init__(self,database=":memory:"):
-        self.db=sqlite3.connect(str(database),isolation_level=None,check_same_thread=False); self.db.row_factory=sqlite3.Row; self._lock=threading.RLock()
+    """Single-authority SQLite prototype of ERX's UTXO state transitions."""
+
+    def __init__(self, database: str = ":memory:"):
+        self.db = sqlite3.connect(
+            str(database), isolation_level=None, check_same_thread=False, timeout=30
+        )
+        self.db.row_factory = sqlite3.Row
+        self._lock = threading.RLock()
         self.db.execute("PRAGMA foreign_keys=ON")
-        self.db.executescript("""
-        CREATE TABLE IF NOT EXISTS utxos(txid TEXT NOT NULL,output_index INTEGER NOT NULL,call_id TEXT NOT NULL,phase INTEGER NOT NULL,payload TEXT NOT NULL,created_at INTEGER NOT NULL,spent_by TEXT,PRIMARY KEY(txid,output_index));
-        CREATE TABLE IF NOT EXISTS operations(event_id TEXT PRIMARY KEY,request_hash TEXT NOT NULL,txid TEXT NOT NULL,result_json TEXT NOT NULL,created_at INTEGER NOT NULL);
-        CREATE TABLE IF NOT EXISTS call_events(call_id TEXT NOT NULL,sequence INTEGER NOT NULL,event_id TEXT NOT NULL UNIQUE,event_type TEXT NOT NULL,payload TEXT NOT NULL,previous_hash TEXT,event_hash TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(call_id,sequence));
-        CREATE TABLE IF NOT EXISTS ots_outbox(commitment_id TEXT PRIMARY KEY,call_id TEXT NOT NULL,phase INTEGER NOT NULL,manifest_hash TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'PENDING',created_at INTEGER NOT NULL);
-        CREATE TABLE IF NOT EXISTS agents(agent_id TEXT PRIMARY KEY,status TEXT NOT NULL,utxo_txid TEXT,utxo_index INTEGER,updated_at INTEGER NOT NULL);
-        """)
-    def close(self): self.db.close()
-    def _event(self,call_id,event_id,event_type,payload):
-        row=self.db.execute("SELECT sequence,event_hash FROM call_events WHERE call_id=? ORDER BY sequence DESC LIMIT 1",(call_id,)).fetchone()
-        seq=1 if row is None else row["sequence"]+1; prev=None if row is None else row["event_hash"]
-        h=digest({"call_id":call_id,"sequence":seq,"event_id":event_id,"event_type":event_type,"payload":payload,"previous_hash":prev})
-        self.db.execute("INSERT INTO call_events VALUES(?,?,?,?,?,?,?,?)",(call_id,seq,event_id,event_type,canonical_json(payload).decode(),prev,h,int(time.time())))
-        return {"sequence":seq,"event_hash":h}
-    def _commitment(self,call_id,phase,manifest):
-        mh=digest(manifest); cid=digest({"call_id":call_id,"phase":phase,"manifest_hash":mh})
-        self.db.execute("INSERT INTO ots_outbox(commitment_id,call_id,phase,manifest_hash,created_at) VALUES(?,?,?,?,?)",(cid,call_id,phase,mh,int(time.time())))
-        return {"commitment_id":cid,"manifest_hash":mh,"status":"PENDING"}
-    def _apply(self,event_id,request,call_id,phase,event_type,payload,predecessor):
-        rh=digest(request); self._lock.acquire(); self.db.execute("BEGIN IMMEDIATE")
-        try:
-            old=self.db.execute("SELECT request_hash,result_json FROM operations WHERE event_id=?",(event_id,)).fetchone()
+        self.db.execute("PRAGMA busy_timeout=30000")
+        self.db.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS utxos(
+                txid TEXT NOT NULL, output_index INTEGER NOT NULL,
+                call_id TEXT NOT NULL, phase INTEGER NOT NULL, payload TEXT NOT NULL,
+                created_at INTEGER NOT NULL, spent_by TEXT,
+                PRIMARY KEY(txid, output_index)
+            );
+            CREATE INDEX IF NOT EXISTS idx_utxos_call_phase
+                ON utxos(call_id, phase);
+            CREATE TABLE IF NOT EXISTS operations(
+                event_id TEXT PRIMARY KEY, request_hash TEXT NOT NULL,
+                txid TEXT NOT NULL, result_json TEXT NOT NULL,
+                created_at INTEGER NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS call_events(
+                call_id TEXT NOT NULL, sequence INTEGER NOT NULL,
+                event_id TEXT NOT NULL UNIQUE, event_type TEXT NOT NULL,
+                payload TEXT NOT NULL, previous_hash TEXT,
+                event_hash TEXT NOT NULL, created_at INTEGER NOT NULL,
+                PRIMARY KEY(call_id, sequence)
+            );
+            CREATE TABLE IF NOT EXISTS ots_outbox(
+                commitment_id TEXT PRIMARY KEY, call_id TEXT NOT NULL,
+                phase INTEGER NOT NULL, manifest_hash TEXT NOT NULL,
+                manifest_json TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'PENDING',
+                created_at INTEGER NOT NULL, UNIQUE(call_id, phase)
+            );
+            CREATE TABLE IF NOT EXISTS agents(
+                agent_id TEXT PRIMARY KEY, status TEXT NOT NULL,
+                utxo_txid TEXT, utxo_index INTEGER, updated_at INTEGER NOT NULL
+            );
+            """
+        )
+        # Forward-compatible migration for an earlier prototype database.
+        cols = {r["name"] for r in self.db.execute("PRAGMA table_info(ots_outbox)")}
+        if "manifest_json" not in cols:
+            self.db.execute(
+                "ALTER TABLE ots_outbox ADD COLUMN manifest_json TEXT NOT NULL DEFAULT '{}'"
+            )
+
+    def close(self) -> None:
+        with self._lock:
+            self.db.close()
+
+    @contextmanager
+    def _transaction(self):
+        with self._lock:
+            self.db.execute("BEGIN IMMEDIATE")
+            try:
+                yield
+                self.db.execute("COMMIT")
+            except Exception:
+                self.db.execute("ROLLBACK")
+                raise
+
+    def _event(self, call_id: str, event_id: str, event_type: str, payload: dict):
+        row = self.db.execute(
+            "SELECT sequence,event_hash FROM call_events WHERE call_id=? "
+            "ORDER BY sequence DESC LIMIT 1",
+            (call_id,),
+        ).fetchone()
+        seq = 1 if row is None else row["sequence"] + 1
+        previous = None if row is None else row["event_hash"]
+        body = {
+            "call_id": call_id, "sequence": seq, "event_id": event_id,
+            "event_type": event_type, "payload": payload,
+            "previous_hash": previous,
+        }
+        event_hash = digest(body)
+        self.db.execute(
+            "INSERT INTO call_events VALUES(?,?,?,?,?,?,?,?)",
+            (call_id, seq, event_id, event_type, canonical_json(payload).decode(),
+             previous, event_hash, int(time.time())),
+        )
+        return {"sequence": seq, "event_hash": event_hash}
+
+    def _existing_operation(self, event_id: str, request: dict):
+        old = self.db.execute(
+            "SELECT request_hash,result_json FROM operations WHERE event_id=?",
+            (event_id,),
+        ).fetchone()
+        if old is None:
+            return None
+        if old["request_hash"] != digest(request):
+            raise TransitionError("event_id reused with a different request")
+        return json.loads(old["result_json"])
+
+    def _save_operation(self, event_id: str, request: dict, txid: str, result: dict):
+        self.db.execute(
+            "INSERT INTO operations VALUES(?,?,?,?,?)",
+            (event_id, digest(request), txid, canonical_json(result).decode(),
+             int(time.time())),
+        )
+
+    def _create_utxo(self, call_id: str, phase: int, event_hash: str,
+                     predecessor: dict | None = None):
+        payload = {
+            "call_id": call_id, "phase": phase, "state": PHASES[phase],
+            "event_hash": event_hash,
+        }
+        txid = digest({
+            "call_id": call_id, "phase": phase, "event_hash": event_hash,
+            "predecessor": predecessor, "output": payload,
+        })
+        self.db.execute(
+            "INSERT INTO utxos VALUES(?,?,?,?,?,?,NULL)",
+            (txid, 0, call_id, phase, canonical_json(payload).decode(), int(time.time())),
+        )
+        return {"txid": txid, "vout": 0, "call_id": call_id, "phase": phase}
+
+    def _spend(self, call_id: str, phase: int, outpoint: dict, event_id: str):
+        cur = self.db.execute(
+            "UPDATE utxos SET spent_by=? WHERE txid=? AND output_index=? "
+            "AND call_id=? AND phase=? AND spent_by IS NULL",
+            (event_id, outpoint["txid"], int(outpoint["vout"]), call_id, phase),
+        )
+        if cur.rowcount != 1:
+            raise TransitionError("UTXO absent, wrong call/phase, or already consumed")
+
+    def _queue_ots(self, call_id: str, phase: int, manifest: dict):
+        manifest_hash = digest(manifest)
+        commitment_id = digest({
+            "call_id": call_id, "phase": phase, "manifest_hash": manifest_hash,
+        })
+        self.db.execute(
+            "INSERT INTO ots_outbox(commitment_id,call_id,phase,manifest_hash,"
+            "manifest_json,created_at) VALUES(?,?,?,?,?,?)",
+            (commitment_id, call_id, phase, manifest_hash,
+             canonical_json(manifest).decode(), int(time.time())),
+        )
+        return {
+            "commitment_id": commitment_id, "manifest_hash": manifest_hash,
+            "status": "PENDING",
+        }
+
+    def receive_call(self, *, event_id: str, call_id: str, endpoint_id: str,
+                     destination_id: str, endpoint_authorized: bool,
+                     destination_authorized: bool, payload: dict | None = None):
+        """Create UTXO-01 for a verified institutional 911 ingress request.
+
+        OTS-01 is deliberately not queued here: it is queued only after the
+        regional destination has authenticated and accepted the transfer.
+        """
+        if not endpoint_authorized or not destination_authorized:
+            raise TransitionError("911 endpoint or regional destination not authorized")
+        body = payload or {}
+        request = {
+            "call_id": call_id, "endpoint_id": endpoint_id,
+            "destination_id": destination_id, "payload": body,
+        }
+        with self._transaction():
+            old = self._existing_operation(event_id, request)
+            if old is not None:
+                return old
+            if self.db.execute(
+                "SELECT 1 FROM utxos WHERE call_id=? AND phase=1", (call_id,)
+            ).fetchone():
+                raise TransitionError("call_id already has an incoming-call UTXO")
+            ev = self._event(
+                call_id, event_id, "INCOMING_911_REQUEST",
+                {"endpoint_id": endpoint_id, "destination_id": destination_id, **body},
+            )
+            utxo = self._create_utxo(call_id, 1, ev["event_hash"])
+            result = {
+                "call_id": call_id, "phase": 1, "utxo": utxo,
+                "event": ev, "ots": None, "state": PHASES[1],
+            }
+            self._save_operation(event_id, request, utxo["txid"], result)
+            return result
+
+    def accept_transfer(self, *, event_id: str, call_id: str, previous: dict,
+                        destination_acceptance_authorized: bool,
+                        payload: dict | None = None):
+        """Consume UTXO-01 only after the authorized regional destination accepts."""
+        if not destination_acceptance_authorized:
+            raise TransitionError("regional destination has not authenticated acceptance")
+        request = {
+            "call_id": call_id, "previous": previous,
+            "payload": payload or {},
+        }
+        with self._transaction():
+            old = self._existing_operation(event_id, request)
+            if old is not None:
+                return old
+            self._spend(call_id, 1, previous, event_id)
+            ev = self._event(
+                call_id, event_id, "REGIONAL_TRANSFER_ACCEPTED",
+                {"destination_acceptance": "AUTHENTICATED", **(payload or {})},
+            )
+            manifest = {
+                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                "call_id": call_id, "phase": 1, "state": PHASES[1],
+                "incoming_utxo": {"txid": previous["txid"], "vout": previous["vout"]},
+                "transfer_acceptance_event": ev,
+            }
+            ots = self._queue_ots(call_id, 1, manifest)
+            result = {
+                "call_id": call_id, "phase": 1, "consumed": True,
+                "event": ev, "ots": ots, "state": "TRANSFER_ACCEPTED",
+            }
+            self._save_operation(event_id, request, previous["txid"], result)
+            return result
+
+    def complete_operator_protocol(self, *, event_id: str, call_id: str,
+                                    actor_id: str, actor_authorized: bool,
+                                    operator_name: str, protocol_id: str,
+                                    greeting_completed: bool, intake_started: bool,
+                                    payload: dict | None = None):
+        """Issue UTXO-02 only after transfer acceptance and initial protocol."""
+        if not actor_authorized:
+            raise TransitionError("operator is not institutionally authorized")
+        if not operator_name.strip() or not protocol_id.strip():
+            raise TransitionError("operator name and approved protocol_id are required")
+        if not greeting_completed or not intake_started:
+            raise TransitionError("initial greeting and caller intake must be completed")
+        request = {
+            "call_id": call_id, "actor_id": actor_id, "operator_name": operator_name,
+            "protocol_id": protocol_id, "greeting_completed": greeting_completed,
+            "intake_started": intake_started, "payload": payload or {},
+        }
+        with self._transaction():
+            old = self._existing_operation(event_id, request)
+            if old is not None:
+                return old
+            accepted = self.db.execute(
+                "SELECT 1 FROM call_events WHERE call_id=? "
+                "AND event_type='REGIONAL_TRANSFER_ACCEPTED'",
+                (call_id,),
+            ).fetchone()
+            if not accepted:
+                raise TransitionError("UTXO-01 transfer must be accepted before protocol completion")
+            if self.db.execute(
+                "SELECT 1 FROM utxos WHERE call_id=? AND phase=2", (call_id,)
+            ).fetchone():
+                raise TransitionError("UTXO-02 already exists for this call")
+            ev = self._event(
+                call_id, event_id, "OPERATOR_INITIAL_PROTOCOL_COMPLETED",
+                {
+                    "actor_id": actor_id, "operator_name": operator_name,
+                    "protocol_id": protocol_id, "greeting_completed": True,
+                    "intake_started": True, **(payload or {}),
+                },
+            )
+            utxo = self._create_utxo(call_id, 2, ev["event_hash"])
+            manifest = {
+                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                "call_id": call_id, "phase": 2, "state": PHASES[2],
+                "operator_id": actor_id, "operator_name": operator_name,
+                "protocol_id": protocol_id, "greeting_completed": True,
+                "intake_started": True, "event": ev,
+            }
+            ots = self._queue_ots(call_id, 2, manifest)
+            result = {
+                "call_id": call_id, "phase": 2, "utxo": utxo,
+                "event": ev, "ots": ots, "state": PHASES[2],
+            }
+            self._save_operation(event_id, request, utxo["txid"], result)
+            return result
+
+    def close_call(self, *, event_id: str, call_id: str, previous: dict,
+                   actor_id: str, actor_authorized: bool,
+                   closure_event: str, payload: dict | None = None):
+        """Consume UTXO-02 and issue terminal UTXO-03 with full log commitment."""
+        if not actor_authorized:
+            raise TransitionError("closing actor is not institutionally authorized")
+        if not closure_event.strip():
+            raise TransitionError("a terminal communication event is required")
+        request = {
+            "call_id": call_id, "previous": previous, "actor_id": actor_id,
+            "closure_event": closure_event, "payload": payload or {},
+        }
+        with self._transaction():
+            old = self._existing_operation(event_id, request)
+            if old is not None:
+                return old
+            self._spend(call_id, 2, previous, event_id)
+            ev = self._event(
+                call_id, event_id, "CONVERSATION_CLOSED",
+                {"actor_id": actor_id, "closure_event": closure_event, **(payload or {})},
+            )
+            log_rows = self.db.execute(
+                "SELECT sequence,event_hash FROM call_events WHERE call_id=? ORDER BY sequence",
+                (call_id,),
+            ).fetchall()
+            log_commitment = digest([
+                {"sequence": row["sequence"], "event_hash": row["event_hash"]}
+                for row in log_rows
+            ])
+            utxo = self._create_utxo(
+                call_id, 3, ev["event_hash"],
+                {"txid": previous["txid"], "vout": previous["vout"]},
+            )
+            manifest = {
+                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                "call_id": call_id, "phase": 3, "state": PHASES[3],
+                "operator_id": actor_id, "closure_event": closure_event,
+                "event": ev, "ordered_call_log_hash": log_commitment,
+                "event_count": len(log_rows),
+            }
+            ots = self._queue_ots(call_id, 3, manifest)
+            result = {
+                "call_id": call_id, "phase": 3, "utxo": utxo,
+                "event": ev, "ots": ots, "state": PHASES[3],
+                "ordered_call_log_hash": log_commitment,
+            }
+            self._save_operation(event_id, request, utxo["txid"], result)
+            return result
+
+    def append_call_event(self, *, call_id: str, event_id: str,
+                          event_type: str, payload: dict):
+        """Append location/dialogue/dispatch references without minting UTXOs."""
+        with self._transaction():
+            old = self.db.execute(
+                "SELECT call_id,event_type,payload,event_hash FROM call_events WHERE event_id=?",
+                (event_id,),
+            ).fetchone()
+            encoded = canonical_json(payload).decode()
             if old:
-                if old["request_hash"]!=rh: raise TransitionError("event_id reused with different request payload")
-                self.db.execute("COMMIT"); return json.loads(old["result_json"])
-            if predecessor is not None:
-                cur=self.db.execute("UPDATE utxos SET spent_by=? WHERE txid=? AND output_index=? AND call_id=? AND phase=? AND spent_by IS NULL",(event_id,predecessor[0],predecessor[1],call_id,phase-1))
-                if cur.rowcount!=1: raise TransitionError("UTXO missing, already spent, or concurrently consumed")
-            ev=self._event(call_id,event_id,event_type,payload)
-            out={"call_id":call_id,"phase":phase,"state":PHASES[phase],"event_hash":ev["event_hash"]}
-            txid=digest({"event_id":event_id,"call_id":call_id,"phase":phase,"predecessor":predecessor,"output":out})
-            self.db.execute("INSERT INTO utxos VALUES(?,?,?,?,?,?,NULL)",(txid,0,call_id,phase,canonical_json(out).decode(),int(time.time())))
-            manifest={"schema":"ERX-CALL-PHASE-MANIFEST-0.1","call_id":call_id,"phase":phase,"state":PHASES[phase],"event_sequence":ev["sequence"],"event_hash":ev["event_hash"],"input":None if predecessor is None else {"txid":predecessor[0],"vout":predecessor[1]},"utxo":{"txid":txid,"vout":0}}
-            ots=self._commitment(call_id,phase,manifest)
-            result={"call_id":call_id,"phase":phase,"utxo":{"txid":txid,"vout":0,"call_id":call_id,"phase":phase},"event":ev,"ots":ots,"state":PHASES[phase]}
-            self.db.execute("INSERT INTO operations VALUES(?,?,?,?,?)",(event_id,rh,txid,canonical_json(result).decode(),int(time.time())))
-            self.db.execute("COMMIT"); return result
-        except Exception: self.db.execute("ROLLBACK"); raise
-        finally: self._lock.release()
-    def receive_call(self,*,event_id,call_id,endpoint_id,destination_id,endpoint_authorized,destination_authorized,payload=None):
-        if not endpoint_authorized or not destination_authorized: raise TransitionError("institutional endpoint or regional destination not authorized")
-        request={"call_id":call_id,"endpoint_id":endpoint_id,"destination_id":destination_id,"payload":payload or {}}
-        return self._apply(event_id,request,call_id,1,"CALL_RECEIVED_AND_ROUTED",{"endpoint_id":endpoint_id,"destination_id":destination_id,**(payload or {})},None)
-    def advance_call(self,*,event_id,call_id,previous,next_phase,actor_id,actor_authorized,payload=None):
-        if not actor_authorized: raise TransitionError("actor is not institutionally authorized")
-        if next_phase not in (2,3): raise TransitionError("only phase 2 or 3 may follow UTXO-01")
-        if previous.get("call_id")!=call_id or previous.get("phase")!=next_phase-1: raise TransitionError("predecessor does not match call and required prior phase")
-        request={"call_id":call_id,"previous":previous,"next_phase":next_phase,"actor_id":actor_id,"payload":payload or {}}
-        et="OPERATOR_INITIAL_PROTOCOL_COMPLETED" if next_phase==2 else "CONVERSATION_CLOSED"
-        return self._apply(event_id,request,call_id,next_phase,et,{"actor_id":actor_id,**(payload or {})},(previous["txid"],int(previous["vout"])))
-    def append_call_event(self,*,call_id,event_id,event_type,payload):
-        self.db.execute("BEGIN IMMEDIATE")
-        try:
-            old=self.db.execute("SELECT event_hash FROM call_events WHERE event_id=?",(event_id,)).fetchone()
-            if old: self.db.execute("COMMIT"); return {"event_hash":old["event_hash"],"duplicate":True}
-            ref=self._event(call_id,event_id,event_type,payload); self.db.execute("COMMIT"); return {**ref,"duplicate":False}
-        except Exception: self.db.execute("ROLLBACK"); raise
-    def set_agent_availability(self,*,agent_id,online,institution_confirmed_ready):
-        self.db.execute("BEGIN IMMEDIATE")
-        try:
-            old=self.db.execute("SELECT * FROM agents WHERE agent_id=?",(agent_id,)).fetchone()
-            if old and old["utxo_txid"]: self.db.execute("UPDATE utxos SET spent_by=? WHERE txid=? AND output_index=? AND spent_by IS NULL",("availability-refresh:"+uuid.uuid4().hex,old["utxo_txid"],old["utxo_index"]))
-            status="AVAILABLE" if online and institution_confirmed_ready else "UNAVAILABLE"; txid=None; idx=None
-            if status=="AVAILABLE":
-                txid=digest({"agent_id":agent_id,"nonce":uuid.uuid4().hex,"state":status}); idx=0
-                self.db.execute("INSERT INTO utxos VALUES(?,?,?,?,?,?,NULL)",(txid,idx,"AGENT:"+agent_id,1,canonical_json({"agent_id":agent_id,"state":status}).decode(),int(time.time())))
-            self.db.execute("INSERT INTO agents VALUES(?,?,?,?,?) ON CONFLICT(agent_id) DO UPDATE SET status=excluded.status,utxo_txid=excluded.utxo_txid,utxo_index=excluded.utxo_index,updated_at=excluded.updated_at",(agent_id,status,txid,idx,int(time.time())))
-            self.db.execute("COMMIT"); return {"agent_id":agent_id,"status":status,"utxo":None if txid is None else {"txid":txid,"vout":idx}}
-        except Exception: self.db.execute("ROLLBACK"); raise
-    def assign_agent(self,*,agent_id,assignment_id):
-        self.db.execute("BEGIN IMMEDIATE")
-        try:
-            old=self.db.execute("SELECT result_json FROM operations WHERE event_id=?",(assignment_id,)).fetchone()
-            if old: self.db.execute("COMMIT"); return json.loads(old["result_json"])
-            agent=self.db.execute("SELECT * FROM agents WHERE agent_id=?",(agent_id,)).fetchone()
-            if not agent or agent["status"]!="AVAILABLE" or not agent["utxo_txid"]: raise TransitionError("agent has no AVAILABLE UTXO")
-            cur=self.db.execute("UPDATE utxos SET spent_by=? WHERE txid=? AND output_index=? AND spent_by IS NULL",(assignment_id,agent["utxo_txid"],agent["utxo_index"]))
-            if cur.rowcount!=1: raise TransitionError("availability UTXO already consumed")
-            self.db.execute("UPDATE agents SET status='ASSIGNED',utxo_txid=NULL,utxo_index=NULL,updated_at=? WHERE agent_id=?",(int(time.time()),agent_id))
-            result={"agent_id":agent_id,"status":"ASSIGNED","assignment_id":assignment_id}
-            self.db.execute("INSERT INTO operations VALUES(?,?,?,?,?)",(assignment_id,digest({"agent_id":agent_id}),"AGENT-ASSIGNMENT",canonical_json(result).decode(),int(time.time())))
-            self.db.execute("COMMIT"); return result
-        except Exception: self.db.execute("ROLLBACK"); raise
-    def call_utxos(self,call_id): return [dict(r) for r in self.db.execute("SELECT txid,output_index,phase,payload,spent_by FROM utxos WHERE call_id=? ORDER BY phase",(call_id,))]
-    def call_events(self,call_id): return [dict(r) for r in self.db.execute("SELECT sequence,event_id,event_type,payload,previous_hash,event_hash FROM call_events WHERE call_id=? ORDER BY sequence",(call_id,))]
-    def ots_status(self,call_id): return [dict(r) for r in self.db.execute("SELECT phase,manifest_hash,status FROM ots_outbox WHERE call_id=? ORDER BY phase",(call_id,))]
+                if (old["call_id"] != call_id or old["event_type"] != event_type
+                        or old["payload"] != encoded):
+                    raise TransitionError("event_id reused with a different event")
+                return {"event_hash": old["event_hash"], "duplicate": True}
+            if not self.db.execute(
+                "SELECT 1 FROM utxos WHERE call_id=? AND phase=1", (call_id,)
+            ).fetchone():
+                raise TransitionError("unknown call_id")
+            ref = self._event(call_id, event_id, event_type, payload)
+            return {**ref, "duplicate": False}
+
+    def set_agent_availability(self, *, agent_id: str, online: bool,
+                               institution_confirmed_ready: bool):
+        """Issue/revoke a separate agent-availability UTXO; never a call UTXO."""
+        with self._transaction():
+            old = self.db.execute(
+                "SELECT * FROM agents WHERE agent_id=?", (agent_id,)
+            ).fetchone()
+            status = "AVAILABLE" if online and institution_confirmed_ready else "OFFLINE"
+            if old and old["utxo_txid"]:
+                self.db.execute(
+                    "UPDATE utxos SET spent_by=? WHERE txid=? AND output_index=? "
+                    "AND spent_by IS NULL",
+                    ("availability-revoke:" + uuid.uuid4().hex,
+                     old["utxo_txid"], old["utxo_index"]),
+                )
+            txid = None
+            index = None
+            if status == "AVAILABLE":
+                txid = digest({
+                    "agent_id": agent_id, "nonce": uuid.uuid4().hex,
+                    "state": status,
+                })
+                index = 0
+                self.db.execute(
+                    "INSERT INTO utxos VALUES(?,?,?,?,?,?,NULL)",
+                    (txid, index, "AGENT:" + agent_id, 1,
+                     canonical_json({"agent_id": agent_id, "state": status}).decode(),
+                     int(time.time())),
+                )
+            self.db.execute(
+                "INSERT INTO agents VALUES(?,?,?,?,?) "
+                "ON CONFLICT(agent_id) DO UPDATE SET status=excluded.status,"
+                "utxo_txid=excluded.utxo_txid,utxo_index=excluded.utxo_index,"
+                "updated_at=excluded.updated_at",
+                (agent_id, status, txid, index, int(time.time())),
+            )
+            return {
+                "agent_id": agent_id, "status": status,
+                "utxo": None if txid is None else {"txid": txid, "vout": index},
+            }
+
+    def assign_agent(self, *, agent_id: str, assignment_id: str):
+        """Consume AVAILABLE once; assigned operator becomes BUSY."""
+        request = {"agent_id": agent_id}
+        with self._transaction():
+            old = self._existing_operation(assignment_id, request)
+            if old is not None:
+                return old
+            agent = self.db.execute(
+                "SELECT * FROM agents WHERE agent_id=?", (agent_id,)
+            ).fetchone()
+            if not agent or agent["status"] != "AVAILABLE" or not agent["utxo_txid"]:
+                raise TransitionError("agent has no AVAILABLE UTXO")
+            cur = self.db.execute(
+                "UPDATE utxos SET spent_by=? WHERE txid=? AND output_index=? "
+                "AND call_id=? AND spent_by IS NULL",
+                (assignment_id, agent["utxo_txid"], agent["utxo_index"],
+                 "AGENT:" + agent_id),
+            )
+            if cur.rowcount != 1:
+                raise TransitionError("availability UTXO already consumed")
+            self.db.execute(
+                "UPDATE agents SET status='BUSY',utxo_txid=NULL,utxo_index=NULL,"
+                "updated_at=? WHERE agent_id=?",
+                (int(time.time()), agent_id),
+            )
+            result = {
+                "agent_id": agent_id, "status": "BUSY",
+                "assignment_id": assignment_id,
+            }
+            self._save_operation(
+                assignment_id, request, "AGENT-ASSIGNMENT", result
+            )
+            return result
+
+    def call_utxos(self, call_id: str):
+        with self._lock:
+            return [dict(row) for row in self.db.execute(
+                "SELECT txid,output_index,phase,payload,spent_by FROM utxos "
+                "WHERE call_id=? ORDER BY phase", (call_id,)
+            )]
+
+    def call_events(self, call_id: str):
+        with self._lock:
+            return [dict(row) for row in self.db.execute(
+                "SELECT sequence,event_id,event_type,payload,previous_hash,event_hash "
+                "FROM call_events WHERE call_id=? ORDER BY sequence", (call_id,)
+            )]
+
+    def ots_status(self, call_id: str):
+        with self._lock:
+            return [dict(row) for row in self.db.execute(
+                "SELECT phase,manifest_hash,manifest_json,status FROM ots_outbox "
+                "WHERE call_id=? ORDER BY phase", (call_id,)
+            )]

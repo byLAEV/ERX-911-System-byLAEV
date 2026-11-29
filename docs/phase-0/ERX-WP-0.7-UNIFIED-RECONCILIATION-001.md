@@ -51,7 +51,7 @@ PR #4 contains:
 - the deterministic WP-0.7.5 evidence workflow and validator;
 - the WP-0.7.5 completion and review records.
 
-The three omitted PR #3 records were restored with row-level source-fidelity and independent child-semantic reviews. The unified matrices now contain 85 source-fidelity records and 110 individual semantic records; the deterministic 85/110 gate passed on run #65 (commit `c168eac5fcb33adad4c7fe72020c3bd2a7532148`). Their review status does not approve them as baseline requirements. Their phase allocations remain pending WP-0.7.10.
+The three omitted PR #3 records were restored with row-level source-fidelity and independent child-semantic reviews. The unified matrices now contain 85 source-fidelity records and 110 individual semantic records; the deterministic 85/110 gate passed on run #65 (commit `c168eac5fcb33adad4c7fe72020c3bd2a7532148`). Their review status does not approve them as baseline requirements. Their preliminary phase allocations are now recorded: OPS-0006 to Phase 3, AVAIL-0003 to Phase 1 and INV-0005 to Phase 9. Child-level allocation remains open.
 
 The PR descriptions also state that WP-0.7.9 bidirectional source linkage remains open, 76 detailed specification gaps remain open, eight design decisions remain open for WP-0.8, and overall WP-0.7 acceptance remains outstanding. These boundaries remain in force.
 
@@ -82,4 +82,9 @@ End of ERX-WP-0.7-UNIFIED-RECONCILIATION-001
 
 ## Reconciliation execution update — 2026-11-28
 
-Completed: restored all three omitted requirement IDs in traceability and identification registers; added corresponding source-fidelity and child-semantic evidence; extended validator to enforce traceability/source-review population parity; updated expected populations to 85/110; added unified branch to the workflow push trigger. Run #40 passed before the workflow trigger correction. Run #44 is the fresh post-correction verification. Remaining: synchronize phase allocation and gap registers for the three restored candidates where applicable; reconcile the branch with current `main`; verify all changed documents and PR checks before merge. No merge into `main` is authorized by this update.
+Completed: restored all three omitted requirement IDs in traceability and identification registers; added corresponding source-fidelity and child-semantic evidence; extended validator to enforce traceability/source-review population parity; updated expected populations to 85/110; added unified branch to the workflow push trigger. Run #40 passed before the workflow trigger correction. Run #44 is the fresh post-correction verification. Remaining: verify child-level phase allocation and gap-register applicability for the three restored candidates; reconcile the branch with current `main`; verify all changed documents and PR checks before merge. No merge into `main` is authorized by this update.
+
+
+## Phase-allocation completion — 2026-11-28
+
+Activity 0.7.10 now records preliminary allocations for all 85 source candidates. The three restored candidates are allocated as follows: `ERX-REQ-OPS-0006` → Phase 3; `ERX-REQ-AVAIL-0003` → Phase 1; `ERX-REQ-INV-0005` → Phase 9. The 79 open specification gaps are all routed to their primary phases. This is planning-only and does not close gaps, approve child-level phase inheritance or authorize execution of later phases.

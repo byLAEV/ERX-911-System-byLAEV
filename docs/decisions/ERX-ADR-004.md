@@ -2,10 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.3.0 |
-| Status | PENDING — TRUST REQUIREMENTS CLARIFIED; CREDENTIAL PROFILE NOT APPROVED |
+| Version | 0.4.0 |
+| Status | ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29 |
 | Authority | LAEV |
 | Date | 2026-11-29 |
+
+
+## Formal decision
+LAEV authorized adoption of the recommended direction for this ADR on 2026-11-29. This adoption approves the architectural direction and stated boundaries in this version; it does not approve deferred implementation profiles, production deployment, institutional certification or any detail explicitly left for a later work package.
 
 ## 1. Context
 UTXO-01 must route a caller through genuine, institution-authorized 911 receiving infrastructure to an authorized operator/center in the caller's region. UTXO-02 records completion of the required initial protocol by the actual authorized operator. OTS timestamps commitments; it does not authenticate an endpoint, region, operator, workstation, qualification or spoken claim.
@@ -29,7 +33,7 @@ UTXO-01 must route a caller through genuine, institution-authorized 911 receivin
 Signatures/credentials must bind canonical event bytes, CALL_ID, SESSION_ID, event type, phase, issuer/actor, event time, protocol version where relevant, and predecessor/UTXO reference. Credential validity and revocation must be evaluated at event time and reported distinctly from current status.
 
 ## 5. Decision status
-**PENDING.** Trust layers are requirements. LAEV has not approved a specific algorithm, credential format, trust-anchor governance, revocation protocol or key custody profile.
+**ADOPTED BY LAEV — SCOPE-LIMITED — 2026-11-29.** Trust layers are requirements. LAEV has not approved a specific algorithm, credential format, trust-anchor governance, revocation protocol or key custody profile.
 
 ## 6. Rationale
 The system must prove the receiving endpoint and regional destination are authorized, and separately prove which operator handled the call and which protocol they were expected to perform. Neither caller ID nor OTS alone can establish these facts.
@@ -46,5 +50,7 @@ ADR-001 defines phase transitions; ADR-003 defines signed manifest/log reference
 - 2026-11-29 — v0.1.0 initial.
 - 2026-11-29 — v0.2.0 prior trust model.
 - 2026-11-29 — v0.3.0 adds explicit regional routing and transfer-acceptance trust boundary.
+
+- 2026-11-29 — v0.4.0 adopted by LAEV, scope-limited; deferred specifications remain open.
 
 ---

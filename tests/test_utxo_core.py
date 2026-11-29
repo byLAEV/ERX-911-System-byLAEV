@@ -173,7 +173,7 @@ class UTXOTests(unittest.TestCase):
         self.assertEqual(one, self.incoming())
         a = self.accepted(incoming=one)
         self.assertEqual(a, self.accepted(incoming=one))
-        self.assertEqual(0, len(self.e.ots_status("call-1")))
+        self.assertEqual(1, len(self.e.ots_status("call-1")))
 
     def test_event_id_collision_with_different_payload_rejected(self):
         self.incoming()

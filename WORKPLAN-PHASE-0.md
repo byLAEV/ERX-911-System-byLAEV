@@ -271,8 +271,8 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 - Each incoming call has exactly three call UTXO stages and three corresponding OTS commitments.
 - UTXO-01: unique incoming call request and authorized regional transfer; consumed once on successful authenticated acceptance by the authorized destination.
 - UTXO-02: authorized operator answers, identifies themselves, completes the initial prescribed protocol and begins receiving the caller's declaration.
-- UTXO-03: operator ends the conversation; closure state commits to the ordered call log containing declaration, dialogue, agent responses/actions and final event.
-- OTS-01/02/03 anchor the three phase manifests asynchronously. OTS is not on the emergency critical path.
+- UTXO-03: any disconnection between the caller's device and the 911 center triggers communication closure, even if it occurs at the beginning or before operator protocol completion. The closure state commits to all events that actually occurred and marks uncompleted earlier stages NOT_REACHED; it never fabricates missing protocol/dialogue evidence.
+- OTS-01/02/03 are the fixed phase evidence slots and operate asynchronously outside the emergency critical path. OTS-03 anchors every communication disconnect. OTS-02 is produced only when the operator initial-protocol stage actually occurs; otherwise the closure record marks that stage NOT_REACHED and does not fabricate an OTS proof.
 - Operator ONLINE/OFFLINE and its separate availability UTXO lifecycle are not a fourth call UTXO.
 
 **Activities**
@@ -285,12 +285,12 @@ The sequence represents logical dependencies. Iteration and controlled concurren
 - [x] 0.8.7 Rationale documented.
 - [x] 0.8.8 Consequences and dependencies documented.
 - [x] 0.8.9 Adopted decisions distinguished from deferred technical specifications and unresolved cross-cutting policy.
-- [x] 0.8.10 Pending decisions identified.
+- [x] 0.8.10 Deferred technical specifications identified; early-disconnect closure semantics resolved by LAEV on 2026-11-29.
 - [x] 0.8.11 History and superseded versions retained in ADR histories.
 
 **Deliverables:** eight ADRs in `docs/decisions/`, `registers/decision-register.csv`, and the controlling clarification `ERX-WP-0.8-CLARIFICATION-001-UTXO-OTS-BOUNDARY.md`.
 
-**Acceptance:** all eight ADRs map to the eight decision candidates; ADR v0.4.0 and the decision register record LAEV's scope-limited adoption; the three-call-UTXO/three-OTS model and separate availability lifecycle are consistent; deferred technical specifications and the unresolved incomplete/aborted-call policy remain explicit. WP-0.8 cannot close until the incomplete/aborted-call policy is resolved, final traceability/consistency and CI checks pass, and acceptance/closeout evidence is recorded.
+**Acceptance:** all eight ADRs map to the eight decision candidates; ADR v0.4.0 and the decision register record LAEV's scope-limited adoption; the three-call-UTXO/three-OTS model and separate availability lifecycle are consistent; deferred technical specifications and the early-disconnect closure rule is explicit: every communication disconnect triggers UTXO-03/OTS-03 and unoccurred earlier stages are NOT_REACHED. WP-0.8 can close after final traceability/consistency and CI checks pass and acceptance/closeout evidence is recorded; deferred technical profiles remain explicitly assigned to later work packages.
 
 **Dependencies:** WP-0.3, WP-0.6, WP-0.7.
 

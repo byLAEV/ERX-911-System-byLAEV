@@ -4,8 +4,8 @@
 | Field | Value |
 |---|---|
 | Document ID | ERX-MASTER-DOCUMENT-INDEX-001 |
-| Version | 1.6.1 |
-| Status | IN_PROGRESS — CONTROLLED RECONCILIATION DRAFT |
+| Version | 1.7.0 |
+| Status | COMPLETED / ACCEPTED — PHASE 0 CLOSEOUT SNAPSHOT (2026-11-29) |
 | Work Package | WP-0.6 |
 | Project | ERX byLAEV — 911 Double-Spend System |
 | Repository | https://github.com/byLAEV/ERX-911-System-byLAEV |
@@ -268,3 +268,48 @@ New catalogue entries IDX-105 through IDX-110 identify the WP-0.10 governance mo
 - PR #39 remains OPEN and unmerged; no comments are recorded. No live branch protection/access/backup assurance is claimed.
 
 **Phase 0 remains OPEN — NOT READY FOR FORMAL CLOSURE.**
+
+
+## 10. Controlling Phase 0 closeout snapshot — 2026-11-29
+
+This section is the controlling post-closeout snapshot and supersedes older population counts, work-package statuses and closure statements retained in Sections 1–9 as historical reconciliation evidence.
+
+### 10.1 Current repository and catalogue
+
+- Main recursive tree: 208 entries; truncated=false.
+- Document register: 113 catalogue records; 113 unique IDX identifiers.
+- Active repository paths: 110 unique paths after adding the Phase 0 open-item deferral register; all active paths are required to be present in the current tree.
+- Canonical archive baseline: five supplied foundational PDFs; all five paths present and SHA-256 verified.
+- The catalogue includes the final compliance report v0.4.0 (IDX-108), formal Phase 0 closure record v1.0.0 (IDX-109), and open-item deferral register v1.0.0 (IDX-116).
+
+### 10.2 Controlling Phase 0 acceptance state
+
+- WP-0.1 through WP-0.8: accepted within their individual recorded scope and limitations.
+- WP-0.9: conditionally accepted for documentary risk/dependency scope; 88 risks remain OPEN; likelihood NOT_ASSESSED; 146 semantic dependency dispositions approved and receiving gates pending.
+- WP-0.10: conditionally accepted for governance documentation; role appointments and independent reviewer remain pending.
+- WP-0.11: conditionally accepted for approved version/change-control procedure and documentary history reconciliation; PR #39 remains open/unmerged and excluded.
+- WP-0.12: completed/accepted; final compliance report, open-item deferral register and formal closure record published.
+- Phase 0: COMPLETED / ACCEPTED — 2026-11-29, WITH CONTROLLED DEFERRALS.
+- Phase 1: NOT AUTHORIZED; separate LAEV decision required.
+
+### 10.3 Canonical requirement, dependency and risk populations
+
+- 85 unique source requirement candidates; 85/85 source-fidelity dispositions VERIFIED.
+- 110 unique individual requirement records; all 85 parent IDs represented; zero orphan references; 110/110 child semantic reviews VERIFIED.
+- Eight ADR records, ADR-001–ADR-008, ADOPTED_SCOPE_LIMITED.
+- 152 dependency tokens: 146 LAEV-approved semantic dispositions and six prior cycle dispositions; receiving-gate evidence remains pending.
+- 88 risk records, all OPEN; likelihood NOT_ASSESSED for all 88.
+- The nine residual WP-0.8 risks now have explicit required roles, impact domains, assessment boundaries, receiving phases and review requirements. This metadata does not appoint individuals or accept risks.
+
+### 10.4 Controlling closeout documents
+
+1. docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md v0.4.0 — final project-level compliance determination.
+2. docs/reports/ERX-PHASE-0-CLOSURE-RECORD-001.md v1.0.0 — formal Phase 0 completion/acceptance.
+3. docs/reports/ERX-PHASE-0-OPEN-ITEM-DEFERRAL-REGISTER-001.md v1.0.0 — ten controlled deferral categories.
+4. WORKPLAN-PHASE-0.md v1.7.0 — synchronized work-package and exit-criteria state.
+5. registers/document-register.csv v1.4.0 — final closeout catalogue entries.
+
+A commit, catalogue entry or file presence is not by itself a substantive approval. The acceptance and authority boundaries remain those in the linked decision records. No independent audit, institutional certification, legal compliance, operational readiness or Phase 1 authorization is claimed.
+
+---
+End of controlling Phase 0 closeout snapshot.

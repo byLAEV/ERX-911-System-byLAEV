@@ -393,7 +393,7 @@ WP-0.8 is accepted as an architectural decision package and a passing SQLite sin
 - [x] 0.11.10 Maintain change log.
 - [x] 0.11.11 Define documentary continuity.
 
-**Deliverables:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` v0.1.0 and `registers/change-log.md` initial baseline; both require LAEV approval and historical reconciliation.  
+**Deliverables:** `docs/phase-0/ERX-VERSION-AND-CHANGE-CONTROL-001.md` v0.1.0; `registers/change-log.md` updated through ERX-CHG-2026-017; `docs/phase-0/ERX-WP-0.11-HISTORICAL-CHANGE-RECONCILIATION-002.md` v0.2.0; canonical document register IDX-112–IDX-114 and master-index snapshot updated. Historical merge evidence and direct main commits are reconciled; PR #38 is confirmed merged and PR #39 remains open. LAEV approval of the exact WP-0.11 procedure and final consistency validation remain pending.  
 **Acceptance:** IN_PROGRESS — historical reconciliation report v0.2.0 identifies merged PRs, direct commits, the merged PR #38 correction and open PR #39. Ten initial change records and five register-maintenance PRs are reconciled; subsequent direct WP-0.9/WP-0.10 commits are identified for numbered log registration. Procedure approval and final register/catalogue validation remain pending. Git history preserves revisions; backup/restore is not claimed.  
 **Dependencies:** WP-0.4, WP-0.5, WP-0.6, and WP-0.10.
 

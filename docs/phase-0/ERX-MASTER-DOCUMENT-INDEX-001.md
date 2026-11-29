@@ -189,7 +189,7 @@ This section is the controlling current WP-0.7 snapshot and supersedes earlier d
 - Historical allocation 002: retained as historical/superseded; its 45-row and 65-row counts are not current inventory authority.
 - Specification gaps: 79 OPEN + six NO_GAP_WITH_EVIDENCE dispositions, covering 85/85 source candidates. The 76 original gaps remain phase-routed; three restored candidates remain unallocated pending WP-0.7.10. None are technically closed.
 - Decisions: eight decision candidates remain OPEN; no ADR outcomes are approved.
-- WP-0.7.5: COMPLETED — technical evidence gate PASS for 85/85 source candidates and 110/110 individual records (GitHub Actions run #44); formal LAEV baseline acceptance remains separate.
+- WP-0.7.5: COMPLETED — technical evidence gate PASS for 85/85 source candidates and 110/110 individual records (GitHub Actions run #65); formal LAEV baseline acceptance remains separate.
 - Activity 0.7.9 remains unchecked. WP-0.7 remains IN_PROGRESS — ACCEPTANCE NOT GRANTED. No WP-0.8 execution, Phase 1, implementation, deployment or institutional operation is authorized.
 
 The current WP-0.7.4 classification authority is `ERX-WP-0.7.4-REQUIREMENT-CLASSIFICATION-RECORD-001 v1.0.0`. The earlier `ERX-WP-0.7.4-CLASSIFICATION-RECORD-001` is retained as historical supporting evidence.
@@ -202,4 +202,4 @@ The canonical registers now contain 85 source candidates and 110 individual reco
 
 ## Controlling unified reconciliation — 2026-11-28
 
-85 source candidates and 110 individual records are present in the unified canonical registers. WP-0.7.5 technical evidence gate passed at 85/110 (run #44; a subsequent branch-wide run validates the synchronized documents). 79 specification gaps are recorded: 76 routed and three pending phase allocation; six additional candidates have evidence-backed no-gap dispositions. WP-0.7.10, WP-0.7.9, overall WP-0.7 acceptance and LAEV baseline approval remain open. This section supersedes the earlier 82/107 current-state snapshot; historical dated entries remain for lineage.
+85 source candidates and 110 individual records are present in the unified canonical registers. WP-0.7.5 technical evidence gate passed at 85/110 (run #65; a subsequent branch-wide run validates the synchronized documents). 79 specification gaps are recorded: 76 routed and three pending phase allocation; six additional candidates have evidence-backed no-gap dispositions. WP-0.7.10, WP-0.7.9, overall WP-0.7 acceptance and LAEV baseline approval remain open. This section supersedes the earlier 82/107 current-state snapshot; historical dated entries remain for lineage.

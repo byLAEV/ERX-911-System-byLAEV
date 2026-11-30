@@ -1,0 +1,20 @@
+name: SEC-02 adversarial double-spend
+on:
+  push:
+    branches: ['sec-02/**']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'erx_utxo/**'
+      - 'tests/sec02_adversarial.py'
+      - '.github/workflows/sec-02-adversarial.yml'
+jobs:
+  sec-02:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run SEC-02 against the real UTXO engine
+        run: python -m unittest discover -s tests -p 'sec02_adversarial.py' -v

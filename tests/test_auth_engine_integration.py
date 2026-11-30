@@ -17,7 +17,8 @@ class SignedGrantEngineIntegrationTests(unittest.TestCase):
             format=serialization.PublicFormat.Raw,
         )
         self.engine = ERXUTXOEngine(
-            authorization_verifier=Ed25519AuthorizationVerifier({"911-authority": public}, allow_unsafe_no_replay_registry=True)
+            authorization_verifier=Ed25519AuthorizationVerifier({"911-authority": public}, allow_unsafe_no_replay_registry=True),
+            allow_unsafe_test_authorizations=True,
         )
 
     def tearDown(self):
@@ -49,6 +50,18 @@ class SignedGrantEngineIntegrationTests(unittest.TestCase):
         )
         self.assertTrue(accepted["consumed"])
         self.assertEqual("TRANSFER_ACCEPTED", accepted["state"])
+
+    def test_production_engine_rejects_verifier_without_persistent_jti(self):
+        with self.assertRaisesRegex(ValueError, "test-only"):
+            ERXUTXOEngine(
+                authorization_verifier=Ed25519AuthorizationVerifier(
+                    {"911-authority": self.private.public_key().public_bytes(
+                        encoding=serialization.Encoding.Raw,
+                        format=serialization.PublicFormat.Raw,
+                    )},
+                    allow_unsafe_no_replay_registry=True,
+                )
+            )
 
     def test_engine_rejects_wrong_scope_signed_grant(self):
         with self.assertRaises(TransitionError):

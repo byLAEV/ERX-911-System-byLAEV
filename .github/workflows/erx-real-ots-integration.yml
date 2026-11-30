@@ -1,0 +1,172 @@
+name: ERX real OpenTimestamps integration
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stamp creates a synthetic original JSON and OTS pair; verify checks that exact pair"
+        required: true
+        type: choice
+        options: [stamp, verify]
+      source_run_id:
+        description: "GitHub Actions run ID that produced the original JSON and OTS artifact"
+        required: false
+        type: string
+      artifact_name:
+        description: "Artifact containing ERX-UTXO-01.json and ERX-UTXO-01.json.ots"
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  real-ots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install actual ERX OTS extra and OpenTimestamps client
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[ots]'
+          ots --help
+          python -m pip show opentimestamps-client
+      - name: Create original synthetic UTXO-01 JSON and stamp its exact bytes
+        if: inputs.mode == 'stamp'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ots-artifacts
+          python - <<'PY'
+          import json, hashlib, datetime, pathlib
+          manifest = {
+            "schema": "ERX-UTXO-01-OTS-01-REAL-TEST-002",
+            "environment": "SYNTHETIC-NON-PRODUCTION",
+            "call_id": "OTS-REAL-CI-SYNTHETIC-002",
+            "phase": "UTXO-01",
+            "transfer_outcome": "SYNTHETIC_ACCEPTED",
+            "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "events": ["SYNTHETIC_INGRESS", "SYNTHETIC_DESTINATION_ACCEPTED"]
+          }
+          raw = json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+          path = pathlib.Path("ots-artifacts/ERX-UTXO-01.json")
+          path.write_bytes(raw)
+          digest = hashlib.sha256(raw).hexdigest()
+          pathlib.Path("ots-artifacts/ORIGINAL-MANIFEST-SHA256.txt").write_text(digest + "  ERX-UTXO-01.json\n", encoding="utf-8")
+          print("Original JSON SHA256:", digest)
+          PY
+          ots stamp ots-artifacts/ERX-UTXO-01.json
+          test -s ots-artifacts/ERX-UTXO-01.json.ots
+          ots info ots-artifacts/ERX-UTXO-01.json.ots | tee ots-artifacts/OTS-INFO-AT-STAMP.txt
+          sha256sum ots-artifacts/ERX-UTXO-01.json ots-artifacts/ERX-UTXO-01.json.ots | tee ots-artifacts/ARTIFACT-SHA256SUMS.txt
+      - name: Upload original JSON and its corresponding OTS proof together
+        if: inputs.mode == 'stamp'
+        uses: actions/upload-artifact@v4
+        with:
+          name: erx-utxo01-ots-pair-${{ github.run_id }}
+          path: ots-artifacts/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Download original JSON and OTS pair from stamping run
+        if: inputs.mode == 'verify'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.source_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: verify-artifacts
+      - name: Verify submitted JSON against the matching real OTS proof
+        if: inputs.mode == 'verify'
+        shell: bash
+        env:
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          JSON="verify-artifacts/ERX-UTXO-01.json"
+          OTS="verify-artifacts/ERX-UTXO-01.json.ots"
+          test -s "$JSON"
+          test -s "$OTS"
+          python -m json.tool "$JSON" >/dev/null
+          JSON_SHA="$(sha256sum "$JSON" | awk '{print $1}')"
+          OTS_SHA="$(sha256sum "$OTS" | awk '{print $1}')"
+          echo "JSON_SHA256=$JSON_SHA"
+          echo "OTS_SHA256=$OTS_SHA"
+          set +e
+          ots verify -f "$JSON" "$OTS" 2>&1 | tee verify-output.txt
+          VERIFY_RC=${PIPESTATUS[0]}
+          set -e
+          if [ "$VERIFY_RC" -ne 0 ]; then
+            echo "OTS verification failed against the supplied JSON."
+            exit 1
+          fi
+          BLOCK="$(grep -Eo 'Success! Bitcoin block [0-9]+' verify-output.txt | tail -1 | grep -Eo '[0-9]+$' || true)"
+          if [ -z "$BLOCK" ]; then
+            echo "No Bitcoin block attestation. Pending/calendar-only proof is not VERIFIED."
+            exit 1
+          fi
+          python - <<'PY'
+          import json, hashlib, datetime, pathlib, re, os
+          root = pathlib.Path("verify-artifacts")
+          manifest_path = root / "ERX-UTXO-01.json"
+          proof_path = root / "ERX-UTXO-01.json.ots"
+          output = pathlib.Path("verify-output.txt").read_bytes()
+          raw = manifest_path.read_bytes()
+          proof = proof_path.read_bytes()
+          manifest = json.loads(raw)
+          blocks = re.findall(rb"Success! Bitcoin block ([0-9]+)", output)
+          if not blocks:
+              raise SystemExit("Bitcoin block attestation absent")
+          report = {
+              "schema": "ERX-UTXO-01-OTS-01-VERIFICATION-REPORT-001",
+              "verification_status": "VERIFIED_BITCOIN",
+              "verified_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "call_id": manifest.get("call_id"),
+              "phase": manifest.get("phase"),
+              "original_json_filename": manifest_path.name,
+              "ots_proof_filename": proof_path.name,
+              "original_json_sha256": hashlib.sha256(raw).hexdigest(),
+              "ots_proof_sha256": hashlib.sha256(proof).hexdigest(),
+              "ots_verification_output_sha256": hashlib.sha256(output).hexdigest(),
+              "bitcoin_block_height": int(blocks[-1]),
+              "verification_command": "ots verify -f ERX-UTXO-01.json ERX-UTXO-01.json.ots",
+              "source_workflow_run_id": os.environ.get("SOURCE_RUN_ID"),
+              "note": "Generated after verification; this report is not part of the original timestamped JSON."
+          }
+          (root / "ERX-UTXO-01-verification.json").write_text(
+              json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8"
+          )
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Negative control — modified JSON must fail against original OTS
+        if: inputs.mode == 'verify'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp verify-artifacts/ERX-UTXO-01.json tampered.json
+          printf ' ' >> tampered.json
+          set +e
+          ots verify -f tampered.json verify-artifacts/ERX-UTXO-01.json.ots > tamper-output.txt 2>&1
+          RC=$?
+          set -e
+          if [ "$RC" -eq 0 ]; then
+            echo "SECURITY FAILURE: modified JSON verified against original OTS."
+            exit 1
+          fi
+          echo "PASS: modified JSON rejected by original OTS proof."
+      - name: Upload original pair, verification report and negative-control output
+        if: inputs.mode == 'verify'
+        uses: actions/upload-artifact@v4
+        with:
+          name: erx-utxo01-ots-verification-${{ github.run_id }}
+          path: |
+            verify-artifacts/ERX-UTXO-01.json
+            verify-artifacts/ERX-UTXO-01.json.ots
+            verify-artifacts/ERX-UTXO-01-verification.json
+            verify-output.txt
+            tamper-output.txt
+          if-no-files-found: error
+          retention-days: 90

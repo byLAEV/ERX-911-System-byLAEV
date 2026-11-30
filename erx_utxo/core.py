@@ -15,11 +15,36 @@ import time
 import uuid
 from contextlib import contextmanager
 from typing import Any
+from .auth import Ed25519AuthorizationVerifier
 
 PHASES = {
     1: "INCOMING_911_TRANSFER",
     2: "OPERATOR_INITIAL_PROTOCOL_COMPLETED",
     3: "CONVERSATION_CLOSED",
+}
+
+# Institutional assertions must be authenticated independently of the event
+# hash chain. Unrecognized event types are observations, not trusted facts.
+TRUSTED_EVENT_TYPES = {
+    "OPERATOR_AUTHENTICATED",
+    "OPERATOR_INITIAL_PROTOCOL_COMPLETED",
+    "LOCATION_CONFIRMED",
+    "DISPATCH_AUTHORIZED",
+    "TRANSFER_ACCEPTED",
+    "INSTITUTIONAL_TRANSFER_ACCEPTED",
+    "INSTITUTIONAL_IDENTITY_VERIFIED",
+}
+
+# Only explicitly classified caller/device observations may be appended
+# without an institutional grant. Unknown event labels fail closed.
+OBSERVATION_EVENT_TYPES = {
+    "CALLER_DECLARATION",
+    "LOCATION",
+    "LOCATION_UPDATE",
+    "LOCATION_OBSERVATION",
+    "DIALOGUE_REFERENCE",
+    "CALLER_AUDIO_REFERENCE",
+    "CALLER_PROVIDED_DATA",
 }
 
 
@@ -40,7 +65,9 @@ def digest(value: Any) -> str:
 class ERXUTXOEngine:
     """Single-authority SQLite prototype of ERX's UTXO state transitions."""
 
-    def __init__(self, database: str = ":memory:"):
+    def __init__(self, database: str = ":memory:", *, authorization_verifier=None, allow_unsafe_test_authorizations: bool = False):
+        self.authorization_verifier = authorization_verifier
+        self.allow_unsafe_test_authorizations = allow_unsafe_test_authorizations
         self.db = sqlite3.connect(
             str(database), isolation_level=None, check_same_thread=False, timeout=30
         )
@@ -88,6 +115,18 @@ class ERXUTXOEngine:
             self.db.execute(
                 "ALTER TABLE ots_outbox ADD COLUMN manifest_json TEXT NOT NULL DEFAULT '{}'"
             )
+
+    def _authorize(self, token, legacy_test_flag: bool, *, action: str, subject: str, resource: str, idempotency_key: str | None = None):
+        """Fail closed in production; booleans work only in explicit test mode."""
+        if self.authorization_verifier is not None:
+            if self.authorization_verifier.verify(
+                token, action=action, subject=subject, resource=resource, idempotency_key=idempotency_key
+            ):
+                return
+            raise TransitionError("institutional cryptographic authorization invalid")
+        if self.allow_unsafe_test_authorizations and legacy_test_flag:
+            return
+        raise TransitionError("institutional cryptographic verifier/token required")
 
     def close(self) -> None:
         with self._lock:
@@ -187,15 +226,18 @@ class ERXUTXOEngine:
         }
 
     def receive_call(self, *, event_id: str, call_id: str, endpoint_id: str,
-                     destination_id: str, endpoint_authorized: bool,
-                     destination_authorized: bool, payload: dict | None = None):
+                     destination_id: str, endpoint_authorized: bool = False,
+                     destination_authorized: bool = False, endpoint_authorization: dict | None = None,
+                     destination_authorization: dict | None = None, payload: dict | None = None):
         """Create UTXO-01 for a verified institutional 911 ingress request.
 
         OTS-01 is deliberately not queued here: it is queued only after the
         regional destination has authenticated and accepted the transfer.
         """
-        if not endpoint_authorized or not destination_authorized:
-            raise TransitionError("911 endpoint or regional destination not authorized")
+        self._authorize(locals().get("endpoint_authorization"), endpoint_authorized,
+                        action="911:INGRESS", idempotency_key=f"911:INGRESS:{event_id}", subject=endpoint_id, resource=call_id)
+        self._authorize(locals().get("destination_authorization"), destination_authorized,
+                        action="911:ROUTE", idempotency_key=f"911:ROUTE:{event_id}", subject=destination_id, resource=call_id)
         body = payload or {}
         request = {
             "call_id": call_id, "endpoint_id": endpoint_id,
@@ -211,31 +253,23 @@ class ERXUTXOEngine:
                 raise TransitionError("call_id already has an incoming-call UTXO")
             ev = self._event(
                 call_id, event_id, "INCOMING_911_REQUEST",
-                {"endpoint_id": endpoint_id, "destination_id": destination_id, **body},
+                {**body, "endpoint_id": endpoint_id, "destination_id": destination_id},
             )
             utxo = self._create_utxo(call_id, 1, ev["event_hash"])
-            manifest = {
-                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
-                "call_id": call_id, "phase": 1,
-                "state": "INCOMING_REQUEST_RECEIVED",
-                "transfer_state": "PENDING",
-                "incoming_utxo": {"txid": utxo["txid"], "vout": utxo["vout"]},
-                "event": ev,
-            }
-            ots = self._queue_ots(call_id, 1, manifest)
             result = {
                 "call_id": call_id, "phase": 1, "utxo": utxo,
-                "event": ev, "ots": ots, "state": PHASES[1],
+                "event": ev, "ots": None, "state": PHASES[1],
+                "evidence_state": "AWAITING_TRANSFER_OUTCOME",
             }
             self._save_operation(event_id, request, utxo["txid"], result)
             return result
 
     def accept_transfer(self, *, event_id: str, call_id: str, previous: dict,
-                        destination_acceptance_authorized: bool,
-                        payload: dict | None = None):
+                        destination_acceptance_authorized: bool = False,
+                        destination_acceptance: dict | None = None, payload: dict | None = None):
         """Consume UTXO-01 only after the authorized regional destination accepts."""
-        if not destination_acceptance_authorized:
-            raise TransitionError("regional destination has not authenticated acceptance")
+        self._authorize(locals().get("destination_acceptance"), destination_acceptance_authorized,
+                        action="911:ACCEPT_TRANSFER", idempotency_key=f"911:ACCEPT_TRANSFER:{event_id}", subject=call_id, resource=previous.get("txid", ""))
         request = {
             "call_id": call_id, "previous": previous,
             "payload": payload or {},
@@ -247,17 +281,22 @@ class ERXUTXOEngine:
             self._spend(call_id, 1, previous, event_id)
             ev = self._event(
                 call_id, event_id, "REGIONAL_TRANSFER_ACCEPTED",
-                {"destination_acceptance": "AUTHENTICATED", **(payload or {})},
+                {**(payload or {}), "destination_acceptance": "AUTHENTICATED"},
             )
-            ots_row = self.db.execute(
-                "SELECT commitment_id,manifest_hash,status FROM ots_outbox WHERE call_id=? AND phase=1",
+            initial = self.db.execute(
+                "SELECT event_hash,payload FROM call_events WHERE call_id=? AND event_type='INCOMING_911_REQUEST'",
                 (call_id,),
             ).fetchone()
-            ots = None if ots_row is None else {
-                "commitment_id": ots_row["commitment_id"],
-                "manifest_hash": ots_row["manifest_hash"],
-                "status": ots_row["status"],
+            manifest = {
+                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                "call_id": call_id, "phase": 1,
+                "state": "TRANSFER_ACCEPTED", "transfer_state": "ACCEPTED",
+                "incoming_utxo": {"txid": previous["txid"], "vout": previous["vout"]},
+                "incoming_event_hash": initial["event_hash"] if initial else None,
+                "acceptance_event": ev,
+                "transfer_payload": payload or {},
             }
+            ots = self._queue_ots(call_id, 1, manifest)
             result = {
                 "call_id": call_id, "phase": 1, "consumed": True,
                 "event": ev, "ots": ots, "state": "TRANSFER_ACCEPTED",
@@ -265,14 +304,61 @@ class ERXUTXOEngine:
             self._save_operation(event_id, request, previous["txid"], result)
             return result
 
+
+    def finalize_transfer_failure(self, *, event_id: str, call_id: str,
+                                  previous: dict, reason_code: str,
+                                  payload: dict | None = None):
+        """Seal OTS-01 for a terminal failed transfer without spending UTXO-01.
+
+        This records a final failed handoff. It does not authorize emergency
+        routing or replace the institution's fallback procedure.
+        """
+        if not reason_code or not reason_code.strip():
+            raise TransitionError("a non-empty failure reason_code is required")
+        request = {"call_id": call_id, "previous": previous,
+                   "reason_code": reason_code, "payload": payload or {}}
+        with self._transaction():
+            old = self._existing_operation(event_id, request)
+            if old is not None:
+                return old
+            if self.db.execute(
+                "SELECT 1 FROM ots_outbox WHERE call_id=? AND phase=1", (call_id,)
+            ).fetchone():
+                raise TransitionError("OTS-01 already sealed for this call")
+            row = self.db.execute(
+                "SELECT event_hash FROM call_events WHERE call_id=? AND event_type='INCOMING_911_REQUEST'",
+                (call_id,),
+            ).fetchone()
+            if row is None:
+                raise TransitionError("unknown incoming call")
+            self._spend(call_id, 1, previous, event_id)
+            ev = self._event(
+                call_id, event_id, "REGIONAL_TRANSFER_FAILED_FINAL",
+                {**(payload or {}), "reason_code": reason_code},
+            )
+            manifest = {
+                "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                "call_id": call_id, "phase": 1,
+                "state": "TRANSFER_FAILED_FINAL", "transfer_state": "FAILED",
+                "incoming_utxo": {"txid": previous["txid"], "vout": previous["vout"]},
+                "incoming_event_hash": row["event_hash"],
+                "failure_event": ev, "reason_code": reason_code,
+                "failure_payload": payload or {},
+            }
+            ots = self._queue_ots(call_id, 1, manifest)
+            result = {"call_id": call_id, "phase": 1, "consumed": True,
+                      "event": ev, "ots": ots, "state": "TRANSFER_FAILED_FINAL"}
+            self._save_operation(event_id, request, previous["txid"], result)
+            return result
+
     def complete_operator_protocol(self, *, event_id: str, call_id: str,
-                                    actor_id: str, actor_authorized: bool,
-                                    operator_name: str, protocol_id: str,
+                                    actor_id: str, actor_authorized: bool = False,
+                                    operator_authorization: dict | None = None, operator_name: str, protocol_id: str,
                                     greeting_completed: bool, intake_started: bool,
                                     payload: dict | None = None):
         """Issue UTXO-02 only after transfer acceptance and initial protocol."""
-        if not actor_authorized:
-            raise TransitionError("operator is not institutionally authorized")
+        self._authorize(locals().get("operator_authorization"), actor_authorized,
+                        action="911:OPERATOR_PROTOCOL", idempotency_key=f"911:OPERATOR_PROTOCOL:{event_id}", subject=actor_id, resource=call_id)
         if not operator_name.strip() or not protocol_id.strip():
             raise TransitionError("operator name and approved protocol_id are required")
         if not greeting_completed or not intake_started:
@@ -300,9 +386,10 @@ class ERXUTXOEngine:
             ev = self._event(
                 call_id, event_id, "OPERATOR_INITIAL_PROTOCOL_COMPLETED",
                 {
+                    **(payload or {}),
                     "actor_id": actor_id, "operator_name": operator_name,
                     "protocol_id": protocol_id, "greeting_completed": True,
-                    "intake_started": True, **(payload or {}),
+                    "intake_started": True,
                 },
             )
             utxo = self._create_utxo(call_id, 2, ev["event_hash"])
@@ -322,8 +409,8 @@ class ERXUTXOEngine:
             return result
 
     def close_call(self, *, event_id: str, call_id: str, previous: dict | None = None,
-                   actor_id: str, actor_authorized: bool,
-                   closure_event: str, payload: dict | None = None):
+                   actor_id: str, actor_authorized: bool = False,
+                   closure_authorization: dict | None = None, closure_event: str, payload: dict | None = None):
         """Close any received call on disconnect, including before transfer acceptance.
 
         UTXO-01 is consumed either by authenticated transfer acceptance or,
@@ -331,8 +418,8 @@ class ERXUTXOEngine:
         closure event. UTXO-02 is created only after completed operator protocol.
         OTS-02 still records NOT_REACHED when that protocol never occurred.
         """
-        if not actor_authorized:
-            raise TransitionError("closing actor is not institutionally authorized")
+        self._authorize(locals().get("closure_authorization"), actor_authorized,
+                        action="911:CLOSE", idempotency_key=f"911:CLOSE:{event_id}", subject=actor_id, resource=call_id)
         if not closure_event.strip():
             raise TransitionError("a terminal communication event is required")
         request = {
@@ -343,6 +430,11 @@ class ERXUTXOEngine:
             old = self._existing_operation(event_id, request)
             if old is not None:
                 return old
+            if self.db.execute(
+                "SELECT 1 FROM call_events WHERE call_id=? AND event_type='CONVERSATION_CLOSED'",
+                (call_id,),
+            ).fetchone():
+                raise TransitionError("call is already terminally closed")
             incoming = self.db.execute(
                 "SELECT txid,output_index,spent_by FROM utxos WHERE call_id=? AND phase=1",
                 (call_id,),
@@ -398,10 +490,25 @@ class ERXUTXOEngine:
                 self._queue_ots(call_id, 2, phase_two_manifest)
             ev = self._event(
                 call_id, event_id, "CONVERSATION_CLOSED",
-                {"actor_id": actor_id, "closure_event": closure_event,
-                 "phase_01": phase_one_state, "phase_02": phase_two_state,
-                 **(payload or {})},
+                {**(payload or {}), "actor_id": actor_id,
+                 "closure_event": closure_event,
+                 "phase_01": phase_one_state, "phase_02": phase_two_state},
             )
+            if not accepted:
+                incoming_event = self.db.execute(
+                    "SELECT event_hash FROM call_events WHERE call_id=? AND event_type='INCOMING_911_REQUEST'",
+                    (call_id,),
+                ).fetchone()
+                self._queue_ots(call_id, 1, {
+                    "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                    "call_id": call_id, "phase": 1,
+                    "state": "TRANSFER_FAILED_FINAL",
+                    "transfer_state": "FAILED",
+                    "incoming_utxo": {"txid": incoming["txid"], "vout": incoming["output_index"]},
+                    "incoming_event_hash": incoming_event["event_hash"] if incoming_event else None,
+                    "failure_event": ev,
+                    "reason_code": "COMMUNICATION_DISCONNECTED_BEFORE_TRANSFER_ACCEPTANCE",
+                })
             log_rows = self.db.execute(
                 "SELECT sequence,event_hash FROM call_events WHERE call_id=? ORDER BY sequence",
                 (call_id,),
@@ -430,8 +537,27 @@ class ERXUTXOEngine:
             return result
 
     def append_call_event(self, *, call_id: str, event_id: str,
-                          event_type: str, payload: dict):
-        """Append location/dialogue/dispatch references without minting UTXOs."""
+                          event_type: str, payload: dict,
+                          actor_id: str | None = None,
+                          event_authorization: dict | None = None):
+        """Append an observation or a signed institutional assertion.
+
+        Trusted event types require a scoped Ed25519 grant. The legacy unsafe
+        boolean test mode is deliberately not accepted for institutional claims.
+        """
+        if not isinstance(payload, dict):
+            raise TransitionError("event payload must be a JSON object")
+        if event_type in TRUSTED_EVENT_TYPES:
+            if not actor_id:
+                raise TransitionError("trusted event requires actor_id")
+            self._authorize(
+                event_authorization, False,
+                action=f"911:EVENT:{event_type}",
+                subject=actor_id, resource=call_id,
+                idempotency_key=f"911:EVENT:{event_type}:{event_id}",
+            )
+        elif event_type not in OBSERVATION_EVENT_TYPES:
+            raise TransitionError("unknown event type; explicit classification or institutional grant required")
         with self._transaction():
             old = self.db.execute(
                 "SELECT call_id,event_type,payload,event_hash FROM call_events WHERE event_id=?",
@@ -462,6 +588,8 @@ class ERXUTXOEngine:
             old = self.db.execute(
                 "SELECT * FROM agents WHERE agent_id=?", (agent_id,)
             ).fetchone()
+            if old and old["status"] == "BUSY" and online and institution_confirmed_ready:
+                raise TransitionError("BUSY agent cannot become AVAILABLE without an explicit release transition")
             status = "AVAILABLE" if online and institution_confirmed_ready else "OFFLINE"
             if old and old["utxo_txid"]:
                 self.db.execute(

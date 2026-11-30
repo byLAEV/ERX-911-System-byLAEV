@@ -1,0 +1,44 @@
+name: ERX Official Candidate Security Gate
+on:
+  push:
+    branches: ["security/erx-official-candidate-hardening-001"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adversarial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[ots]"
+      - name: Mandatory persistent JTI registry gate
+        run: python -m unittest discover -s tests -p "test_auth_registry_required.py" -v
+      - name: Persistent replay, concurrency and rollback tests
+        run: python -m unittest discover -s tests -p "test_jti_registry.py" -v
+      - name: UTXO single-use and concurrency tests
+        run: python -m unittest discover -s tests -p "test_utxo_core.py" -v
+      - name: Ed25519 and event provenance adversarial tests
+        run: |
+          python -m unittest discover -s tests -p "test_auth_adversarial.py" -v
+          python -m unittest discover -s tests -p "test_security_hardening.py" -v
+      - name: OTS exact manifest binding tests
+        run: |
+          python -m unittest discover -s tests -p "test_ots_real_cli_binding.py" -v
+          python -m unittest discover -s tests -p "test_ots01_evidence_policy.py" -v
+      - name: Full regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Synthetic emergency call laboratory
+        run: python -m simulation.run_lab

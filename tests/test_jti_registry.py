@@ -47,6 +47,15 @@ class PersistentJTIRegistryTests(unittest.TestCase):
         a=SQLiteJTIReplayRegistry(str(self.db),witness_file=str(self.witness)); a.consume('institution-A','one',{'jti':'one'}); a.close()
         self.witness.write_text('{bad',encoding='utf-8')
         with self.assertRaises(ReplayDetected): SQLiteJTIReplayRegistry(str(self.db),witness_file=str(self.witness))
+    def test_exact_idempotent_retry_is_allowed_but_new_operation_is_rejected(self):
+        reg=SQLiteJTIReplayRegistry(str(self.db))
+        try:
+            v=self.verifier(reg); t=self.token('retry-jti')
+            args={'action':'911:OPERATOR_PROTOCOL','subject':'operator-A','resource':'call-A'}
+            self.assertTrue(v.verify(t,**args,idempotency_key='operation-123'))
+            self.assertTrue(v.verify(t,**args,idempotency_key='operation-123'))
+            self.assertFalse(v.verify(t,**args,idempotency_key='operation-456'))
+        finally: reg.close()
     def test_same_jti_with_different_claims_is_replay(self):
         a=SQLiteJTIReplayRegistry(str(self.db))
         try:

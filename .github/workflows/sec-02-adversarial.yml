@@ -17,4 +17,20 @@ jobs:
         with:
           python-version: '3.12'
       - name: Run SEC-02 against the real UTXO engine
-        run: python -m unittest discover -s tests -p 'sec02_adversarial.py' -v
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p 'sec02_adversarial.py' -v 2>&1 | tee SEC-02-results.txt
+          sha256sum SEC-02-results.txt > SEC-02-results.sha256
+          printf 'commit=%s\n' "$GITHUB_SHA" > SEC-02-run-metadata.txt
+          printf 'run_id=%s\n' "$GITHUB_RUN_ID" >> SEC-02-run-metadata.txt
+      - name: Preserve original SEC-02 evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-02-original-evidence-${{ github.run_id }}
+          path: |
+            SEC-02-results.txt
+            SEC-02-results.sha256
+            SEC-02-run-metadata.txt
+          if-no-files-found: error
+          retention-days: 90

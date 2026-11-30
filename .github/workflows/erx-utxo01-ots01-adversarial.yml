@@ -1,0 +1,33 @@
+name: ERX UTXO-01 OTS-01 adversarial gate
+on:
+  push:
+    branches: [security/utxo01-ots01-adversarial-ci-001]
+  pull_request:
+    branches: [lab/erx-jti-replay-registry-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adversarial:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e .
+      - name: UTXO-01 single-use and concurrency
+        run: python -m unittest discover -s tests -p 'test_utxo_core.py' -v
+      - name: Ed25519 adversarial authorization
+        run: python -m unittest discover -s tests -p 'test_auth_adversarial.py' -v
+      - name: Persistent JTI replay and rollback
+        run: python -m unittest discover -s tests -p 'test_jti_registry.py' -v
+      - name: Event provenance and exact-manifest OTS bridge
+        run: python -m unittest discover -s tests -p 'test_security_hardening.py' -v
+      - name: Complete regression suite
+        run: python -m unittest discover -s tests -v

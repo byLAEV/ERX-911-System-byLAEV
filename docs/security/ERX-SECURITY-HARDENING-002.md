@@ -6,7 +6,7 @@ Status: implementation committed to an isolated hardening branch; CI execution p
 
 ### SH-01 — Signed provenance for authoritative event types
 
-The event API distinguishes observations from authoritative assertions. Event types in `TRUSTED_EVENT_TYPES` (including operator authentication, protocol completion, location confirmation, dispatch authorization and institutional identity/transfer assertions) require an Ed25519 authorization grant.
+The event API distinguishes observations from authoritative assertions. Only the explicit `OBSERVATION_EVENT_TYPES` allow-list may be appended without institutional authorization; unknown event labels fail closed. Event types in `TRUSTED_EVENT_TYPES` (including operator authentication, protocol completion, location confirmation, dispatch authorization and institutional identity/transfer assertions) require an Ed25519 authorization grant.
 
 The grant is checked against:
 - issuer trust root configured in the verifier;

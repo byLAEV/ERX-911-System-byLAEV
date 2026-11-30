@@ -14,6 +14,7 @@ A valid signed authorization becomes single-use when Ed25519AuthorizationVerifie
 - Optional external witness stores sequence and head hash outside the database.
 - Startup and consume-time checks fail closed on missing, malformed, stale or ahead witnesses.
 - Verifier integration returns false when JTI consumption fails.
+- Exact retries of the same signed grant may reuse the same operation idempotency key; the same JTI with a different operation key is rejected. Core transition methods bind the key to the action and event ID.
 
 ## Threat coverage and limits
 

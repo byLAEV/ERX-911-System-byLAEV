@@ -69,7 +69,7 @@ jobs:
           ots info ots-artifacts/ERX-UTXO-01.json.ots | tee ots-artifacts/OTS-INFO-AT-STAMP.txt
           sha256sum ots-artifacts/ERX-UTXO-01.json ots-artifacts/ERX-UTXO-01.json.ots | tee ots-artifacts/ARTIFACT-SHA256SUMS.txt
       - name: Upload immutable original JSON and initial OTS proof
-        if: inputs.mode == 'stamp'
+        if: inputs.mode == 'stamp' || github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: erx-utxo01-ots-pair-${{ github.run_id }}

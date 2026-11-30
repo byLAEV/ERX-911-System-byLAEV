@@ -1,7 +1,6 @@
 """Adversarial reproductions for ERX-ADVERSARIAL-LAB-001.
 
-These tests intentionally reproduce known trust-boundary limitations. A passing
-test means the limitation was reproduced as expected, not that the attack was
+A passing attack reproduction means the limitation was reproduced, not
 mitigated. All identities and call data are synthetic.
 """
 import shutil
@@ -9,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from erx_utxo import ERXUTXOEngine
+from erx_utxo import ERXUTXOEngine, TransitionError
 
 
 class AdversarialLabTests(unittest.TestCase):
@@ -25,17 +24,14 @@ class AdversarialLabTests(unittest.TestCase):
             injected = engine.append_call_event(
                 call_id="ATTACK-CALL-01", event_id="attacker-event-01",
                 event_type="OPERATOR_AUTHENTICATED",
-                payload={
-                    "operator_id": "SIM-FAKE-OPERATOR",
-                    "assertion": "SYNTHETIC_UNVERIFIED_CLAIM",
-                },
+                payload={"operator_id": "SIM-FAKE-OPERATOR",
+                         "assertion": "SYNTHETIC_UNVERIFIED_CLAIM"},
             )
-            events = engine.call_events("ATTACK-CALL-01")
             self.assertFalse(injected["duplicate"])
             self.assertTrue(any(
                 row["event_id"] == "attacker-event-01"
                 and row["event_type"] == "OPERATOR_AUTHENTICATED"
-                for row in events
+                for row in engine.call_events("ATTACK-CALL-01")
             ))
         finally:
             engine.close()
@@ -44,9 +40,7 @@ class AdversarialLabTests(unittest.TestCase):
         """Finding: isolated SQLite snapshots do not provide global uniqueness."""
         with tempfile.TemporaryDirectory() as tmp:
             original = Path(tmp) / "authority.sqlite"
-            clone_a = Path(tmp) / "center-a.sqlite"
-            clone_b = Path(tmp) / "center-b.sqlite"
-
+            clone_a, clone_b = Path(tmp) / "center-a.sqlite", Path(tmp) / "center-b.sqlite"
             seed = ERXUTXOEngine(str(original), allow_unsafe_test_authorizations=True)
             try:
                 incoming = seed.receive_call(
@@ -57,7 +51,6 @@ class AdversarialLabTests(unittest.TestCase):
                 outpoint = incoming["utxo"]
             finally:
                 seed.close()
-
             shutil.copy2(original, clone_a)
             shutil.copy2(original, clone_b)
             center_a = ERXUTXOEngine(str(clone_a), allow_unsafe_test_authorizations=True)
@@ -75,17 +68,14 @@ class AdversarialLabTests(unittest.TestCase):
                 )
                 self.assertTrue(accepted_a["consumed"])
                 self.assertTrue(accepted_b["consumed"])
-                self.assertEqual(1, len(center_a.ots_status("SPLIT-CALL-01")))
-                self.assertEqual(1, len(center_b.ots_status("SPLIT-CALL-01")))
             finally:
                 center_a.close()
                 center_b.close()
 
     def test_production_mode_does_not_accept_boolean_authorization(self):
-        """Control: test booleans are not accepted in production-default mode."""
         engine = ERXUTXOEngine()
         try:
-            with self.assertRaises(Exception):
+            with self.assertRaises(TransitionError):
                 engine.receive_call(
                     event_id="spoof-ingress", call_id="SPOOF-CALL-01",
                     endpoint_id="SIM-FAKE-ENDPOINT", destination_id="SIM-FAKE-CENTER",

@@ -35,6 +35,18 @@ TRUSTED_EVENT_TYPES = {
     "INSTITUTIONAL_IDENTITY_VERIFIED",
 }
 
+# Only explicitly classified caller/device observations may be appended
+# without an institutional grant. Unknown event labels fail closed.
+OBSERVATION_EVENT_TYPES = {
+    "CALLER_DECLARATION",
+    "LOCATION",
+    "LOCATION_UPDATE",
+    "LOCATION_OBSERVATION",
+    "DIALOGUE_REFERENCE",
+    "CALLER_AUDIO_REFERENCE",
+    "CALLER_PROVIDED_DATA",
+}
+
 
 class TransitionError(Exception):
     """A transition failed authorization, ordering, replay or UTXO validation."""
@@ -543,6 +555,8 @@ class ERXUTXOEngine:
                 action=f"911:EVENT:{event_type}",
                 subject=actor_id, resource=call_id,
             )
+        elif event_type not in OBSERVATION_EVENT_TYPES:
+            raise TransitionError("unknown event type; explicit classification or institutional grant required")
         with self._transaction():
             old = self.db.execute(
                 "SELECT call_id,event_type,payload,event_hash FROM call_events WHERE event_id=?",

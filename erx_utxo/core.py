@@ -68,6 +68,17 @@ class ERXUTXOEngine:
     def __init__(self, database: str = ":memory:", *, authorization_verifier=None, allow_unsafe_test_authorizations: bool = False):
         self.authorization_verifier = authorization_verifier
         self.allow_unsafe_test_authorizations = allow_unsafe_test_authorizations
+        # A verifier configured to bypass persistent JTI replay protection is
+        # never accepted by a production engine. This prevents an unsafe
+        # cryptographic test fixture from becoming a commercial deployment.
+        if (
+            authorization_verifier is not None
+            and getattr(authorization_verifier, "allow_unsafe_no_replay_registry", False)
+            and not allow_unsafe_test_authorizations
+        ):
+            raise ValueError(
+                "unsafe verifier without persistent JTI registry is test-only"
+            )
         self.db = sqlite3.connect(
             str(database), isolation_level=None, check_same_thread=False, timeout=30
         )

@@ -1,0 +1,40 @@
+name: ERX UTXO-01 Primary 911 Security Gate
+
+on:
+  push:
+    branches: ["security/utxo01-primary-security-gate-002"]
+  pull_request:
+    branches: ["main", "security/erx-official-candidate-hardening-001"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  utxo01-primary-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install project with real cryptographic and OTS client dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[ots]"
+      - name: UTXO-01 primary gate tests
+        run: python -m unittest discover -s tests -p "test_utxo01_primary_gate.py" -v
+      - name: UTXO-01 single-spend and concurrency
+        run: python -m unittest discover -s tests -p "test_utxo_core.py" -v
+      - name: Ed25519 and mandatory JTI protection
+        run: |
+          python -m unittest discover -s tests -p "test_auth_registry_required.py" -v
+          python -m unittest discover -s tests -p "test_auth_engine_integration.py" -v
+          python -m unittest discover -s tests -p "test_jti_registry.py" -v
+      - name: Full regression suite
+        run: python -m unittest discover -s tests -v

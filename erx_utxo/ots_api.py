@@ -41,6 +41,7 @@ class CalendarUpgradeResult:
     added_attestations: int
     remaining_pending: int
     failed_calendars: tuple[str, ...]
+    bitcoin_attestations: int
 
 
 @dataclass(frozen=True)
@@ -57,7 +58,10 @@ def _load_ots_api():
             DEFAULT_CALENDAR_WHITELIST,
             RemoteCalendar,
         )
-        from opentimestamps.core.notary import PendingAttestation
+        from opentimestamps.core.notary import (
+            BitcoinBlockHeaderAttestation,
+            PendingAttestation,
+        )
         from opentimestamps.core.op import OpAppend, OpSHA256
         from opentimestamps.core.serialize import (
             StreamDeserializationContext,
@@ -79,6 +83,7 @@ def _load_ots_api():
         DetachedTimestampFile,
         Timestamp,
         PendingAttestation,
+        BitcoinBlockHeaderAttestation,
         DEFAULT_CALENDAR_WHITELIST,
     )
 
@@ -128,6 +133,7 @@ def stamp_manifest_via_calendars(
         DetachedTimestampFile,
         Timestamp,
         PendingAttestation,
+        BitcoinBlockHeaderAttestation,
         DEFAULT_CALENDAR_WHITELIST,
     ) = _load_ots_api()
     factory = calendar_factory or RemoteCalendar
@@ -280,10 +286,19 @@ def upgrade_proof_via_calendars(
         for node, attestation, key in pending:
             visited.add(key)
             uri = attestation.uri
+            parsed_uri = urlsplit(uri)
+            secure_uri = (
+                parsed_uri.scheme == "https"
+                and bool(parsed_uri.hostname)
+                and parsed_uri.username is None
+                and parsed_uri.password is None
+                and not parsed_uri.query
+                and not parsed_uri.fragment
+            )
             if allowed_calendars is not None:
-                permitted = uri in exact_allowlist
+                permitted = secure_uri and uri in exact_allowlist
             else:
-                permitted = uri in DEFAULT_CALENDAR_WHITELIST
+                permitted = secure_uri and uri in DEFAULT_CALENDAR_WHITELIST
             if not permitted:
                 failed.add(uri)
                 continue
@@ -310,6 +325,12 @@ def upgrade_proof_via_calendars(
         for attestation in node.attestations
         if isinstance(attestation, PendingAttestation)
     )
+    bitcoin_attestations = sum(
+        1
+        for node in walk(detached.timestamp)
+        for attestation in node.attestations
+        if isinstance(attestation, BitcoinBlockHeaderAttestation)
+    )
     if added == 0:
         return CalendarUpgradeResult(
             source_proof_path=proof,
@@ -318,6 +339,7 @@ def upgrade_proof_via_calendars(
             added_attestations=0,
             remaining_pending=remaining,
             failed_calendars=tuple(sorted(failed)),
+            bitcoin_attestations=bitcoin_attestations,
         )
 
     target = Path(output_path) if output_path else proof.with_name(
@@ -345,4 +367,5 @@ def upgrade_proof_via_calendars(
         added_attestations=added,
         remaining_pending=remaining,
         failed_calendars=tuple(sorted(failed)),
+        bitcoin_attestations=bitcoin_attestations,
     )

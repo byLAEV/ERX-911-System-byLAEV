@@ -1,5 +1,11 @@
 name: ERX real OpenTimestamps integration
 on:
+  pull_request:
+    branches:
+      - security/utxo01-primary-security-gate-002
+    paths:
+      - .github/workflows/erx-real-ots-integration.yml
+      - docs/testing/ERX-OTS-REAL-INTEGRATION-001.md
   workflow_dispatch:
     inputs:
       mode:
@@ -35,7 +41,7 @@ jobs:
           ots --help
           python -m pip show opentimestamps-client
       - name: Create synthetic UTXO-01 manifest and submit to public calendars
-        if: inputs.mode == 'stamp'
+        if: inputs.mode == 'stamp' || github.event_name == 'pull_request'
         shell: bash
         run: |
           set -euo pipefail

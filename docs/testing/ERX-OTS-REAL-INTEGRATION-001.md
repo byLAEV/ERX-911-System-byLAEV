@@ -11,13 +11,14 @@ No personal data, caller data, real 911 event, carrier information, secret key o
 
 ## Prerequisite
 
-Configure the repository Actions secret:
-- Name: `ERX_BITCOIN_RPC_URL`
-- Value: a Bitcoin Core RPC URL accepted by python-bitcoinlib, normally `http(s)://user:password@host:port/`.
-- Use a dedicated read-only RPC account where supported.
-- Never place credentials in workflow inputs, repository files, artifacts, logs or commit messages.
+For this test, the workflow has the following RPC selection order:
+1. Actions secret `ERX_BITCOIN_RPC_URL`;
+2. repository variable `ERX_BITCOIN_RPC_URL`;
+3. supplied public test endpoint `https://bitcoin-rpc.publicnode.com`.
 
-The verify job uses this node to retrieve the block header at the attested height and validate the OpenTimestamps Bitcoin block-header attestation. Without the secret, verify mode fails closed. A calendar response alone is not recorded as Bitcoin-verified.
+The PublicNode endpoint is a public mainnet RPC gateway and may impose availability or rate limits. Its compatibility with the exact python-bitcoinlib/OpenTimestamps RPC calls remains to be established by the verify workflow; do not treat its presence as a successful verification. For controlled repeatability, prefer a Bitcoin Core node or a dedicated RPC service under the operator's control. If credentials are used, keep them in the Actions secret only; never place credentials in workflow inputs, repository files, artifacts, logs or commit messages. The installed python-bitcoinlib RPC transport supports HTTPS URLs.
+
+The verify job uses this node to retrieve the block header at the attested height and validate the OpenTimestamps Bitcoin block-header attestation. If the configured endpoint is absent or unreachable, verify mode fails closed. A calendar response alone is not recorded as Bitcoin-verified.
 
 ## Execution
 

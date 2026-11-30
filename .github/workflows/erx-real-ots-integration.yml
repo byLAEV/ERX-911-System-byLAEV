@@ -1,0 +1,87 @@
+name: ERX real OpenTimestamps integration
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stamp submits a fresh synthetic manifest; verify checks an uploaded proof"
+        required: true
+        type: choice
+        options: [stamp, verify]
+      manifest_artifact:
+        description: "Artifact name containing manifest.json (verify mode)"
+        required: false
+        type: string
+      proof_artifact:
+        description: "Artifact name containing manifest.json.ots (verify mode)"
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  real-ots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install actual package and OTS client
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[ots]'
+          ots --version || ots --help
+          python -m pip show opentimestamps-client
+      - name: Create and submit a synthetic ERX-shaped manifest
+        if: inputs.mode == 'stamp'
+        run: |
+          mkdir -p ots-artifacts
+          python - <<'PY'
+          import json, hashlib, datetime, pathlib
+          manifest = {
+            "schema":"ERX-UTXO-01-OTS-01-REAL-TEST-001",
+            "environment":"SYNTHETIC-NON-PRODUCTION",
+            "call_id":"OTS-REAL-CI-SYNTHETIC-001",
+            "phase":"UTXO-01",
+            "transfer_outcome":"SYNTHETIC_ACCEPTED",
+            "created_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "events":["SYNTHETIC_INGRESS","SYNTHETIC_DESTINATION_ACCEPTED"]
+          }
+          raw=(json.dumps(manifest,sort_keys=True,separators=(",",":"),ensure_ascii=False)+"\\n").encode()
+          p=pathlib.Path("ots-artifacts/manifest.json")
+          p.write_bytes(raw)
+          print("MANIFEST_SHA256="+hashlib.sha256(raw).hexdigest())
+          PY
+          ots stamp ots-artifacts/manifest.json
+          test -s ots-artifacts/manifest.json.ots
+          ots info ots-artifacts/manifest.json.ots | tee ots-artifacts/ots-info.txt
+          sha256sum ots-artifacts/manifest.json ots-artifacts/manifest.json.ots | tee ots-artifacts/SHA256SUMS.txt
+      - name: Upload manifest and proof for later Bitcoin confirmation
+        if: inputs.mode == 'stamp'
+        uses: actions/upload-artifact@v4
+        with:
+          name: erx-ots-real-${{ github.run_id }}
+          path: ots-artifacts/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Download exact manifest artifact
+        if: inputs.mode == 'verify'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.manifest_artifact }}
+          path: verify-artifacts
+      - name: Download proof artifact
+        if: inputs.mode == 'verify'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.proof_artifact }}
+          path: verify-artifacts
+      - name: Verify exact manifest against real OTS proof
+        if: inputs.mode == 'verify'
+        run: |
+          test -s verify-artifacts/manifest.json
+          test -s verify-artifacts/manifest.json.ots
+          ots verify -f verify-artifacts/manifest.json verify-artifacts/manifest.json.ots 2>&1 | tee verify-output.txt
+          grep -E 'Success! Bitcoin block [0-9]+' verify-output.txt
+          sha256sum verify-artifacts/manifest.json verify-artifacts/manifest.json.ots

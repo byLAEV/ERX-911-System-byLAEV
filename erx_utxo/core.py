@@ -29,7 +29,8 @@ class TransitionError(Exception):
 
 def canonical_json(value: Any) -> bytes:
     return json.dumps(
-        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+        allow_nan=False,
     ).encode("utf-8")
 
 
@@ -104,6 +105,20 @@ class ERXUTXOEngine:
                 self.db.execute("ROLLBACK")
                 raise
 
+    @staticmethod
+    def _safe_payload(payload: dict | None, reserved: set[str] | None = None) -> dict:
+        if payload is None:
+            return {}
+        if not isinstance(payload, dict):
+            raise TransitionError("payload must be a JSON object")
+        if reserved and reserved.intersection(payload):
+            raise TransitionError("payload attempts to override protected protocol fields")
+        try:
+            canonical_json(payload)
+        except (TypeError, ValueError) as exc:
+            raise TransitionError("payload is not valid canonical JSON") from exc
+        return payload
+
     def _event(self, call_id: str, event_id: str, event_type: str, payload: dict):
         if self.db.execute("SELECT 1 FROM operations WHERE event_id=?", (event_id,)).fetchone():
             raise TransitionError("event_id already used by a transition operation")
@@ -114,16 +129,17 @@ class ERXUTXOEngine:
         ).fetchone()
         seq = 1 if row is None else row["sequence"] + 1
         previous = None if row is None else row["event_hash"]
+        created_at = int(time.time())
         body = {
             "call_id": call_id, "sequence": seq, "event_id": event_id,
             "event_type": event_type, "payload": payload,
-            "previous_hash": previous,
+            "previous_hash": previous, "created_at": created_at,
         }
         event_hash = digest(body)
         self.db.execute(
             "INSERT INTO call_events VALUES(?,?,?,?,?,?,?,?)",
             (call_id, seq, event_id, event_type, canonical_json(payload).decode(),
-             previous, event_hash, int(time.time())),
+             previous, event_hash, created_at),
         )
         return {"sequence": seq, "event_hash": event_hash}
 
@@ -196,7 +212,7 @@ class ERXUTXOEngine:
         """
         if not endpoint_authorized or not destination_authorized:
             raise TransitionError("911 endpoint or regional destination not authorized")
-        body = payload or {}
+        body = self._safe_payload(payload, {"endpoint_id", "destination_id"})
         request = {
             "call_id": call_id, "endpoint_id": endpoint_id,
             "destination_id": destination_id, "payload": body,
@@ -236,9 +252,10 @@ class ERXUTXOEngine:
         """Consume UTXO-01 only after the authorized regional destination accepts."""
         if not destination_acceptance_authorized:
             raise TransitionError("regional destination has not authenticated acceptance")
+        body = self._safe_payload(payload, {"destination_acceptance"})
         request = {
             "call_id": call_id, "previous": previous,
-            "payload": payload or {},
+            "payload": body,
         }
         with self._transaction():
             old = self._existing_operation(event_id, request)
@@ -247,7 +264,7 @@ class ERXUTXOEngine:
             self._spend(call_id, 1, previous, event_id)
             ev = self._event(
                 call_id, event_id, "REGIONAL_TRANSFER_ACCEPTED",
-                {"destination_acceptance": "AUTHENTICATED", **(payload or {})},
+                {**body, "destination_acceptance": "AUTHENTICATED"},
             )
             ots_row = self.db.execute(
                 "SELECT commitment_id,manifest_hash,status FROM ots_outbox WHERE call_id=? AND phase=1",
@@ -277,6 +294,9 @@ class ERXUTXOEngine:
             raise TransitionError("operator name and approved protocol_id are required")
         if not greeting_completed or not intake_started:
             raise TransitionError("initial greeting and caller intake must be completed")
+        body = self._safe_payload(payload, {
+            "actor_id", "operator_name", "protocol_id", "greeting_completed", "intake_started"
+        })
         request = {
             "call_id": call_id, "actor_id": actor_id, "operator_name": operator_name,
             "protocol_id": protocol_id, "greeting_completed": greeting_completed,
@@ -302,7 +322,7 @@ class ERXUTXOEngine:
                 {
                     "actor_id": actor_id, "operator_name": operator_name,
                     "protocol_id": protocol_id, "greeting_completed": True,
-                    "intake_started": True, **(payload or {}),
+                    "intake_started": True, **body,
                 },
             )
             utxo = self._create_utxo(call_id, 2, ev["event_hash"])
@@ -335,6 +355,7 @@ class ERXUTXOEngine:
             raise TransitionError("closing actor is not institutionally authorized")
         if not closure_event.strip():
             raise TransitionError("a terminal communication event is required")
+        body = self._safe_payload(payload, {"actor_id", "closure_event", "phase_01", "phase_02"})
         request = {
             "call_id": call_id, "previous": previous, "actor_id": actor_id,
             "closure_event": closure_event, "payload": payload or {},
@@ -400,7 +421,7 @@ class ERXUTXOEngine:
                 call_id, event_id, "CONVERSATION_CLOSED",
                 {"actor_id": actor_id, "closure_event": closure_event,
                  "phase_01": phase_one_state, "phase_02": phase_two_state,
-                 **(payload or {})},
+                 **body},
             )
             log_rows = self.db.execute(
                 "SELECT sequence,event_hash FROM call_events WHERE call_id=? ORDER BY sequence",
@@ -437,6 +458,7 @@ class ERXUTXOEngine:
                 "SELECT call_id,event_type,payload,event_hash FROM call_events WHERE event_id=?",
                 (event_id,),
             ).fetchone()
+            payload = self._safe_payload(payload)
             encoded = canonical_json(payload).decode()
             if old:
                 if (old["call_id"] != call_id or old["event_type"] != event_type
@@ -529,6 +551,34 @@ class ERXUTXOEngine:
                 assignment_id, request, "AGENT-ASSIGNMENT", result
             )
             return result
+
+    def verify_call_event_chain(self, call_id: str) -> dict:
+        """Recompute persisted event hashes; never trust stored hashes."""
+        with self._lock:
+            rows = self.db.execute(
+                "SELECT call_id,sequence,event_id,event_type,payload,previous_hash,event_hash,created_at "
+                "FROM call_events WHERE call_id=? ORDER BY sequence", (call_id,)
+            ).fetchall()
+        previous = None
+        checked = 0
+        for expected_sequence, row in enumerate(rows, start=1):
+            if row["sequence"] != expected_sequence or row["previous_hash"] != previous:
+                return {"valid": False, "checked": checked, "reason": "SEQUENCE_OR_LINK_MISMATCH"}
+            try:
+                body = {
+                    "call_id": row["call_id"], "sequence": row["sequence"],
+                    "event_id": row["event_id"], "event_type": row["event_type"],
+                    "payload": json.loads(row["payload"]),
+                    "previous_hash": row["previous_hash"], "created_at": row["created_at"],
+                }
+                calculated = digest(body)
+            except (TypeError, ValueError, json.JSONDecodeError):
+                return {"valid": False, "checked": checked, "reason": "INVALID_EVENT_ENCODING"}
+            if calculated != row["event_hash"]:
+                return {"valid": False, "checked": checked, "reason": "EVENT_HASH_MISMATCH"}
+            previous = calculated
+            checked += 1
+        return {"valid": True, "checked": checked, "head": previous}
 
     def call_utxos(self, call_id: str):
         with self._lock:

@@ -34,9 +34,12 @@ class DirectCalendarAPITests(unittest.TestCase):
                 self.user_agent = user_agent
 
             def submit(self, commitment, timeout):
+                from opentimestamps.core.notary import PendingAttestation
                 self_test.assertEqual(32, len(commitment))
                 self_test.assertGreater(timeout, 0)
-                return Timestamp(commitment)
+                response = Timestamp(commitment)
+                response.attestations.add(PendingAttestation(self.url))
+                return response
 
         self_test = self
         result = stamp_manifest_via_calendars(
@@ -121,7 +124,10 @@ class DirectCalendarAPITests(unittest.TestCase):
             def submit(self, commitment, timeout):
                 if self.url.endswith("unavailable.example"):
                     raise OSError("calendar unavailable")
-                return Timestamp(commitment)
+                from opentimestamps.core.notary import PendingAttestation
+                response = Timestamp(commitment)
+                response.attestations.add(PendingAttestation(self.url))
+                return response
 
         result = stamp_manifest_via_calendars(
             self.manifest,

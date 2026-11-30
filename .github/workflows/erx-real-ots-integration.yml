@@ -97,7 +97,7 @@ jobs:
           ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL || vars.ERX_BITCOIN_RPC_URL }}
         run: |
           if [ -z "${ERX_BITCOIN_RPC_URL:-}" ]; then
-            echo "::error::Set repository variable ERX_BITCOIN_RPC_URL or use the documented public test endpoint."
+            echo "::error::Configure ERX_BITCOIN_RPC_URL as a GitHub Actions secret or repository variable using a Bitcoin Core RPC URL supported by the installed client."
             exit 1
           fi
       - name: Upgrade proof until a Bitcoin attestation is available
@@ -127,7 +127,7 @@ jobs:
         if: inputs.mode == 'verify'
         shell: bash
         env:
-          ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL }}
+          ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL || vars.ERX_BITCOIN_RPC_URL }}
         run: |
           set -euo pipefail
           JSON="verify-artifacts/ERX-UTXO-01.json"

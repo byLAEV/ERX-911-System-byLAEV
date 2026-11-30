@@ -5,6 +5,20 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from erx_utxo.auth import Ed25519AuthorizationVerifier, canonical_claims
 from erx_utxo.jti_registry import ReplayDetected, SQLiteJTIReplayRegistry
 
+import multiprocessing
+
+def _consume_in_child(db_path, barrier, queue, claimant):
+    registry = SQLiteJTIReplayRegistry(db_path)
+    try:
+        barrier.wait(timeout=10)
+        try:
+            registry.consume('institution-A', 'contended-jti', {'claimant': claimant})
+            queue.put('ACCEPTED')
+        except ReplayDetected:
+            queue.put('REJECTED')
+    finally:
+        registry.close()
+
 class PersistentJTIRegistryTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.root = Path(self.tmp.name)
@@ -31,6 +45,16 @@ class PersistentJTIRegistryTests(unittest.TestCase):
             self.assertTrue(self.verifier(a).verify(t,action='911:OPERATOR_PROTOCOL',subject='operator-A',resource='call-A'))
             self.assertFalse(self.verifier(b).verify(t,action='911:OPERATOR_PROTOCOL',subject='operator-A',resource='call-A'))
         finally: a.close(); b.close()
+    def test_two_os_processes_cannot_consume_same_jti(self):
+        ctx = multiprocessing.get_context('fork')
+        barrier = ctx.Barrier(2); queue = ctx.Queue()
+        workers = [ctx.Process(target=_consume_in_child, args=(str(self.db), barrier, queue, n)) for n in (1, 2)]
+        for worker in workers: worker.start()
+        outcomes = [queue.get(timeout=20) for _ in workers]
+        for worker in workers: worker.join(timeout=20)
+        self.assertTrue(all(worker.exitcode == 0 for worker in workers))
+        self.assertEqual(['ACCEPTED', 'REJECTED'], sorted(outcomes))
+
     def test_registry_survives_close_and_reopen(self):
         a=SQLiteJTIReplayRegistry(str(self.db),witness_file=str(self.witness)); a.consume('institution-A','persistent-jti',{'jti':'persistent-jti'}); a.close()
         b=SQLiteJTIReplayRegistry(str(self.db),witness_file=str(self.witness))

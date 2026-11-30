@@ -65,9 +65,13 @@ class SQLiteJTIReplayRegistry:
                 registry_sequence INTEGER NOT NULL UNIQUE,
                 previous_hash TEXT NOT NULL,
                 entry_hash TEXT NOT NULL,
+                idempotency_key TEXT,
                 PRIMARY KEY(issuer, jti)
             )
         """)
+        columns = {row['name'] for row in self.db.execute('PRAGMA table_info(consumed_jtis)')}
+        if 'idempotency_key' not in columns:
+            self.db.execute('ALTER TABLE consumed_jtis ADD COLUMN idempotency_key TEXT')
         self._check_witness()
 
     def close(self) -> None:
@@ -117,7 +121,7 @@ class SQLiteJTIReplayRegistry:
             if os.path.exists(tmp_name):
                 os.unlink(tmp_name)
 
-    def consume(self, issuer: str, jti: str, claims: dict) -> bool:
+    def consume(self, issuer: str, jti: str, claims: dict, *, idempotency_key: str | None = None) -> bool:
         """Consume a grant once. Raises ReplayDetected on reuse or rollback."""
         if not isinstance(issuer, str) or not issuer or not isinstance(jti, str) or not jti:
             raise ReplayDetected("issuer and JTI must be non-empty strings")
@@ -144,14 +148,20 @@ class SQLiteJTIReplayRegistry:
                 "previous_hash": head,
             }
             entry_hash = hashlib.sha256(_canonical(entry)).hexdigest()
-            try:
-                self.db.execute("""
-                    INSERT INTO consumed_jtis(
-                        issuer,jti,claims_hash,consumed_at,registry_sequence,previous_hash,entry_hash
-                    ) VALUES(?,?,?,?,?,?,?)
-                """, (issuer, jti, claims_hash, entry["consumed_at"], next_seq, head, entry_hash))
-            except sqlite3.IntegrityError as exc:
-                raise ReplayDetected("authorization JTI has already been consumed") from exc
+            existing = self.db.execute(
+                'SELECT claims_hash,idempotency_key FROM consumed_jtis WHERE issuer=? AND jti=?',
+                (issuer, jti),
+            ).fetchone()
+            if existing is not None:
+                if existing['claims_hash'] == claims_hash and idempotency_key is not None and existing['idempotency_key'] == idempotency_key:
+                    self.db.execute('ROLLBACK')
+                    return True
+                raise ReplayDetected('authorization JTI has already been consumed')
+            self.db.execute('''
+                INSERT INTO consumed_jtis(
+                    issuer,jti,claims_hash,consumed_at,registry_sequence,previous_hash,entry_hash,idempotency_key
+                ) VALUES(?,?,?,?,?,?,?,?)
+            ''', (issuer, jti, claims_hash, entry['consumed_at'], next_seq, head, entry_hash, idempotency_key))
             self.db.execute(
                 "UPDATE jti_registry_meta SET sequence=?, head_hash=? WHERE singleton=1",
                 (next_seq, entry_hash),

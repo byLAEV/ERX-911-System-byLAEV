@@ -17,7 +17,7 @@ class SignedGrantEngineIntegrationTests(unittest.TestCase):
             format=serialization.PublicFormat.Raw,
         )
         self.engine = ERXUTXOEngine(
-            authorization_verifier=Ed25519AuthorizationVerifier({"911-authority": public})
+            authorization_verifier=Ed25519AuthorizationVerifier({"911-authority": public}, allow_unsafe_no_replay_registry=True)
         )
 
     def tearDown(self):

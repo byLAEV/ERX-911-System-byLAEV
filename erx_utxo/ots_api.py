@@ -12,6 +12,7 @@ import hashlib
 import os
 from pathlib import Path
 from typing import Callable, Sequence
+from urllib.parse import urlsplit
 
 
 DEFAULT_CALENDARS = (
@@ -21,6 +22,7 @@ DEFAULT_CALENDARS = (
     "https://ots.btc.catallaxy.com",
 )
 DEFAULT_TIMEOUT_SECONDS = 12
+MAX_MANIFEST_BYTES = 16 * 1024 * 1024
 
 
 class OTSCalendarSubmissionError(RuntimeError):
@@ -68,8 +70,19 @@ def stamp_manifest_via_calendars(
     if not manifest.is_file() or manifest.is_symlink():
         raise ValueError("Manifest must be an existing regular, non-symlink file")
     urls = tuple(dict.fromkeys(calendars))
-    if not urls or len(urls) > 16 or any(not url.startswith("https://") for url in urls):
+    if not urls or len(urls) > 16:
         raise ValueError("Between 1 and 16 HTTPS calendar URLs are required")
+    for url in urls:
+        parsed = urlsplit(url)
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError("Calendar URLs must be HTTPS origins/paths without credentials, query or fragment")
     if not 1 <= min_success <= len(urls):
         raise ValueError("min_success must be between 1 and the number of calendars")
     if timeout <= 0:
@@ -88,10 +101,13 @@ def stamp_manifest_via_calendars(
     if proof_path.exists() or proof_path.is_symlink():
         raise FileExistsError(f"Refusing to overwrite existing proof: {proof_path}")
 
-    manifest_bytes = manifest.read_bytes()
-    manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
+    if manifest.stat().st_size > MAX_MANIFEST_BYTES:
+        raise ValueError(f"Manifest exceeds the {MAX_MANIFEST_BYTES}-byte safety limit")
     with manifest.open("rb") as source:
         detached = DetachedTimestampFile.from_fd(OpSHA256(), source)
+    # Use the digest computed by the official OTS object itself. This binds the
+    # reported digest to the exact bytes consumed by the proof constructor.
+    manifest_sha256 = detached.file_digest.hex()
 
     # Follow the official client's privacy construction: append a fresh
     # 128-bit nonce, then hash again before contacting calendars.

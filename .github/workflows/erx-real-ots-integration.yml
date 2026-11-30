@@ -73,7 +73,7 @@ jobs:
           ots stamp ots-artifacts/ERX-UTXO-01.json
           test -s ots-artifacts/ERX-UTXO-01.json.ots
           ots info ots-artifacts/ERX-UTXO-01.json.ots | tee ots-artifacts/OTS-INFO-CLI.txt
-          sha256sum ots-artifacts/ERX-UTXO-01.json ots-artifacts/ERX-UTXO-01.json.ots ots-artifacts/ERX-UTXO-01-direct-api.json ots-artifacts/ERX-UTXO-01-direct-api.json.ots | tee ots-artifacts/ARTIFACT-SHA256SUMS.txt
+          (cd ots-artifacts && sha256sum ERX-UTXO-01.json ERX-UTXO-01.json.ots ERX-UTXO-01-direct-api.json ERX-UTXO-01-direct-api.json.ots | tee ARTIFACT-SHA256SUMS.txt)
       - name: Upload immutable original JSON and initial OTS proof
         if: inputs.mode == 'stamp' || github.event_name != 'workflow_dispatch'
         uses: actions/upload-artifact@v4

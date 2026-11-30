@@ -100,6 +100,20 @@ jobs:
             echo "::error::Configure ERX_BITCOIN_RPC_URL as a GitHub Actions secret or repository variable, or use the documented PublicNode test fallback."
             exit 1
           fi
+      - name: Exercise direct calendar GET API without changing the original proof
+        if: inputs.mode == 'verify'
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIRECT_OTS="verify-artifacts/ERX-UTXO-01-direct-api.json.ots"
+          API_UPGRADED="verify-artifacts/ERX-UTXO-01-direct-api.json.api-upgraded.ots"
+          DIRECT_WORK="verify-artifacts/ERX-UTXO-01-direct-api-verify.ots"
+          erx-ots upgrade-api "$DIRECT_OTS" --output "$API_UPGRADED" --rounds 2 --timeout 10 | tee verify-artifacts/DIRECT-API-UPGRADE-REPORT.txt
+          if [ -s "$API_UPGRADED" ]; then
+            cp "$API_UPGRADED" "$DIRECT_WORK"
+          else
+            cp "$DIRECT_OTS" "$DIRECT_WORK"
+          fi
       - name: Upgrade proof until a Bitcoin attestation is available
         if: inputs.mode == 'verify'
         shell: bash
@@ -117,12 +131,14 @@ jobs:
           test -s "verify-artifacts/ERX-UTXO-01-direct-api.json"
           test -s "$DIRECT_OTS"
           cp "$DIRECT_OTS" "$DIRECT_OTS.initial"
-          sha256sum "$JSON" "$OTS.initial" verify-artifacts/ERX-UTXO-01-direct-api.json "$DIRECT_OTS.initial" | tee verify-artifacts/INITIAL-SHA256SUMS.txt
+          DIRECT_WORK="verify-artifacts/ERX-UTXO-01-direct-api-verify.ots"
+          test -s "$DIRECT_WORK"
+          sha256sum "$JSON" "$OTS.initial" verify-artifacts/ERX-UTXO-01-direct-api.json "$DIRECT_OTS.initial" "$DIRECT_WORK" | tee verify-artifacts/INITIAL-SHA256SUMS.txt
           ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" -w upgrade "$OTS"
-          ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" -w upgrade "$DIRECT_OTS"
+          ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" -w upgrade "$DIRECT_WORK"
           test -s "$OTS"
-          test -s "$DIRECT_OTS" 
-          sha256sum "$OTS" | tee verify-artifacts/UPGRADED-OTS-SHA256SUM.txt
+          test -s "$DIRECT_WORK"
+          sha256sum "$OTS" "$DIRECT_WORK" | tee verify-artifacts/UPGRADED-OTS-SHA256SUM.txt
       - name: Verify original bytes and Bitcoin block header using configured Bitcoin Core
         if: inputs.mode == 'verify'
         shell: bash
@@ -133,7 +149,8 @@ jobs:
           JSON="verify-artifacts/ERX-UTXO-01.json"
           OTS="verify-artifacts/ERX-UTXO-01.json.ots"
           ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" verify -f "$JSON" "$OTS" 2>&1 | tee verify-output.txt
-          ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" verify -f verify-artifacts/ERX-UTXO-01-direct-api.json verify-artifacts/ERX-UTXO-01-direct-api.json.ots 2>&1 | tee direct-api-verify-output.txt
+          DIRECT_WORK="verify-artifacts/ERX-UTXO-01-direct-api-verify.ots"
+          ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" verify -f verify-artifacts/ERX-UTXO-01-direct-api.json "$DIRECT_WORK" 2>&1 | tee direct-api-verify-output.txt
           grep -Eq 'Success! Bitcoin block [0-9]+' verify-output.txt
           grep -Eq 'Success! Bitcoin block [0-9]+' direct-api-verify-output.txt
           python - <<'PY'
@@ -145,7 +162,7 @@ jobs:
           output = pathlib.Path("verify-output.txt").read_bytes()
           direct_original = (root / "ERX-UTXO-01-direct-api.json").read_bytes()
           direct_initial = (root / "ERX-UTXO-01-direct-api.json.ots.initial").read_bytes()
-          direct_upgraded = (root / "ERX-UTXO-01-direct-api.json.ots").read_bytes()
+          direct_upgraded = (root / "ERX-UTXO-01-direct-api-verify.ots").read_bytes()
           direct_output = pathlib.Path("direct-api-verify-output.txt").read_bytes()
           manifest = json.loads(original)
           blocks = re.findall(rb"Success! Bitcoin block ([0-9]+)", output)
@@ -182,7 +199,7 @@ jobs:
           cp verify-artifacts/ERX-UTXO-01-direct-api.json tampered.json
           printf ' ' >> tampered.json
           set +e
-          ots verify -f tampered.json verify-artifacts/ERX-UTXO-01-direct-api.json.ots > tamper-output.txt 2>&1
+          ots verify -f tampered.json verify-artifacts/ERX-UTXO-01-direct-api-verify.ots > tamper-output.txt 2>&1
           RC=$?
           set -e
           if [ "$RC" -eq 0 ]; then
@@ -203,6 +220,8 @@ jobs:
             verify-artifacts/ERX-UTXO-01-direct-api.json
             verify-artifacts/ERX-UTXO-01-direct-api.json.ots
             verify-artifacts/ERX-UTXO-01-direct-api.json.ots.initial
+            verify-artifacts/ERX-UTXO-01-direct-api-verify.ots
+            verify-artifacts/DIRECT-API-UPGRADE-REPORT.txt
             verify-artifacts/ERX-UTXO-01-verification.json
             verify-output.txt
             direct-api-verify-output.txt

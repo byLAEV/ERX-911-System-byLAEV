@@ -34,7 +34,8 @@ The official OpenTimestamps client documents `ots verify -f <target-file> <times
 - wrong actor/scope authorization rejected;
 - valid signed scoped operator assertion accepted;
 - OTS verification receives exact manifest path;
-- missing manifest and symlink inputs rejected.
+- missing manifest and symlink inputs rejected;
+- boolean timestamps (Python's `bool` is an `int` subclass), expired/future grants, tampered claims/signatures and unknown issuers rejected.
 
 ## Non-claims and remaining gates
 

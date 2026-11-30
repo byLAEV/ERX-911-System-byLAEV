@@ -1,3 +1,4 @@
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -47,6 +48,17 @@ class DirectCalendarAPITests(unittest.TestCase):
         self.assertEqual(2, len(result.successful_calendars))
         self.assertTrue(result.proof_path.is_file())
         self.assertEqual(64, len(result.manifest_sha256))
+        self.assertEqual(
+            hashlib.sha256(self.manifest.read_bytes()).hexdigest(),
+            result.manifest_sha256,
+        )
+        from opentimestamps.core.serialize import StreamDeserializationContext
+        from opentimestamps.timestamp import DetachedTimestampFile
+        with result.proof_path.open("rb") as proof_file:
+            restored = DetachedTimestampFile.deserialize(
+                StreamDeserializationContext(proof_file)
+            )
+        self.assertEqual(hashlib.sha256(self.manifest.read_bytes()).digest(), restored.file_digest)
 
     def test_no_calendar_response_means_no_proof(self):
         class BrokenCalendar:
@@ -120,6 +132,24 @@ class DirectCalendarAPITests(unittest.TestCase):
         self.assertEqual(("https://available.example",), result.successful_calendars)
         self.assertEqual(("https://unavailable.example",), result.failed_calendars)
         self.assertTrue(result.proof_path.is_file())
+
+    def test_rejects_calendar_credentials_and_query_parameters(self):
+        for url in (
+            "https://user:password@calendar.example",
+            "https://calendar.example?token=secret",
+            "https://calendar.example#fragment",
+        ):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                stamp_manifest_via_calendars(self.manifest, calendars=(url,))
+
+    def test_rejects_manifest_over_safety_limit(self):
+        from erx_utxo.ots_api import MAX_MANIFEST_BYTES
+        self.manifest.write_bytes(b"x" * (MAX_MANIFEST_BYTES + 1))
+        with self.assertRaises(ValueError):
+            stamp_manifest_via_calendars(
+                self.manifest,
+                calendars=("https://calendar.example",),
+            )
 
 
 if __name__ == "__main__":

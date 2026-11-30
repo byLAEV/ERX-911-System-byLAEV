@@ -249,6 +249,7 @@ def upgrade_proof_via_calendars(
         DetachedTimestampFile,
         Timestamp,
         PendingAttestation,
+        BitcoinBlockHeaderAttestation,
         DEFAULT_CALENDAR_WHITELIST,
     ) = _load_ots_api()
     factory = calendar_factory or RemoteCalendar

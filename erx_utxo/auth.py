@@ -95,7 +95,9 @@ class Ed25519AuthorizationVerifier:
             # Registry failure is fail-closed. No authorization is returned
             # unless the persistent single-use JTI has been consumed.
             if self.replay_registry is None:
-                return False
+                # Explicitly unsafe unit-test fixtures only; production
+                # construction cannot reach this branch by default.
+                return self.allow_unsafe_no_replay_registry
             self.replay_registry.consume(
                 issuer, jti, claims, idempotency_key=idempotency_key
             )

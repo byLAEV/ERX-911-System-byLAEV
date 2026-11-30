@@ -48,6 +48,7 @@ jobs:
           EVIDENCE_KIND: ${{ inputs.evidence_kind }}
           SOURCE_REPOSITORY: ${{ github.repository }}
           SERVER_URL: ${{ github.server_url }}
+          TARGET: evidence/opentimestamps/runs/${{ inputs.evidence_kind }}/${{ inputs.source_run_id }}
         run: |
           set -euo pipefail
           case "$SOURCE_RUN_ID" in
@@ -66,18 +67,27 @@ jobs:
           fi
           mkdir -p "$TARGET"
           cp -a incoming-evidence/. "$TARGET/"
-          cat > "$TARGET/PROVENANCE.json" <<EOF
-          {
-            "schema": "ERX-OTS-EVIDENCE-PROVENANCE-001",
-            "evidence_kind": "$EVIDENCE_KIND",
-            "source_repository": "$SOURCE_REPOSITORY",
-            "source_run_id": "$SOURCE_RUN_ID",
-            "source_run_url": "$SERVER_URL/$SOURCE_REPOSITORY/actions/runs/$SOURCE_RUN_ID",
-            "artifact_name": "$ARTIFACT_NAME",
-            "archived_at_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-            "archive_branch": "security/erx-ots-real-integration-001"
+          python - <<'PY'
+          import datetime, json, os, pathlib
+          provenance = {
+              "schema": "ERX-OTS-EVIDENCE-PROVENANCE-001",
+              "evidence_kind": os.environ["EVIDENCE_KIND"],
+              "source_repository": os.environ["SOURCE_REPOSITORY"],
+              "source_run_id": os.environ["SOURCE_RUN_ID"],
+              "source_run_url": (
+                  os.environ["SERVER_URL"] + "/" +
+                  os.environ["SOURCE_REPOSITORY"] + "/actions/runs/" +
+                  os.environ["SOURCE_RUN_ID"]
+              ),
+              "artifact_name": os.environ["ARTIFACT_NAME"],
+              "archived_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "archive_branch": "security/erx-ots-real-integration-001",
           }
-          EOF
+          pathlib.Path(os.environ["TARGET"] + "/PROVENANCE.json").write_text(
+              json.dumps(provenance, indent=2, sort_keys=True) + "\\n",
+              encoding="utf-8",
+          )
+          PY
           (
             cd "$TARGET"
             find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt

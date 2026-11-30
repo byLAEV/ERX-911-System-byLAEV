@@ -124,8 +124,10 @@ def stamp_manifest_via_calendars(
 
     pool = ThreadPoolExecutor(max_workers=len(urls))
     futures = {pool.submit(submit_one, url): url for url in urls}
+    processed = set()
     try:
         for future in as_completed(futures, timeout=timeout):
+            processed.add(future)
             url = futures[future]
             try:
                 calendar_timestamp = future.result()
@@ -139,8 +141,9 @@ def stamp_manifest_via_calendars(
         pass
     finally:
         for future, url in futures.items():
-            if not future.done():
-                future.cancel()
+            if future not in processed:
+                if not future.done():
+                    future.cancel()
                 failed.append(url)
         # A slow calendar must not hold the caller indefinitely.
         pool.shutdown(wait=False, cancel_futures=True)

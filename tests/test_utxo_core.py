@@ -389,6 +389,35 @@ class UTXOTests(unittest.TestCase):
             finally:
                 second.close()
 
+    def test_event_chain_detects_persisted_payload_tampering(self):
+        self.incoming()
+        before = self.e.verify_call_event_chain("call-1")
+        self.assertTrue(before["valid"])
+        self.e.db.execute(
+            "UPDATE call_events SET payload=? WHERE call_id=? AND sequence=1",
+            ('{"endpoint_id":"forged"}', "call-1"),
+        )
+        after = self.e.verify_call_event_chain("call-1")
+        self.assertFalse(after["valid"])
+        self.assertEqual("EVENT_HASH_MISMATCH", after["reason"])
+
+    def test_protocol_fields_cannot_be_overridden_by_payload(self):
+        with self.assertRaises(TransitionError):
+            self.e.receive_call(
+                event_id="receive-1", call_id="call-1", endpoint_id="trusted",
+                destination_id="center-A", endpoint_authorized=True,
+                destination_authorized=True,
+                payload={"endpoint_id": "attacker-controlled"},
+            )
+
+    def test_non_finite_json_numbers_are_rejected(self):
+        with self.assertRaises(TransitionError):
+            self.e.receive_call(
+                event_id="receive-1", call_id="call-1", endpoint_id="trusted",
+                destination_id="center-A", endpoint_authorized=True,
+                destination_authorized=True, payload={"measurement": float("nan")},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

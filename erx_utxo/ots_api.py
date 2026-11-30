@@ -67,8 +67,7 @@ def _load_ots_api():
             StreamDeserializationContext,
             StreamSerializationContext,
         )
-        from opentimestamps.core.timestamp import Timestamp
-        from opentimestamps.timestamp import DetachedTimestampFile
+        from opentimestamps.core.timestamp import DetachedTimestampFile, Timestamp
     except ImportError as exc:  # pragma: no cover - exercised without optional extra
         raise RuntimeError(
             "Direct OTS API requires the optional 'ots' dependencies; "

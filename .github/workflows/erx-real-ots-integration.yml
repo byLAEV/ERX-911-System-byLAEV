@@ -1,11 +1,11 @@
 name: ERX real OpenTimestamps integration
 on:
+  push:
+    branches:
+      - security/erx-ots-real-integration-001
   pull_request:
     branches:
       - security/utxo01-primary-security-gate-002
-    paths:
-      - .github/workflows/erx-real-ots-integration.yml
-      - docs/testing/ERX-OTS-REAL-INTEGRATION-001.md
   workflow_dispatch:
     inputs:
       mode:
@@ -37,11 +37,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[ots]"
+          python -m unittest discover -s tests -p "test_ots_calendar_api.py" -v
+          python -m unittest discover -s tests -p "test_ots_real_cli_binding.py" -v
           ots --version
           ots --help
           python -m pip show opentimestamps-client
       - name: Create synthetic UTXO-01 manifest and submit to public calendars
-        if: inputs.mode == 'stamp' || github.event_name == 'pull_request'
+        if: inputs.mode == 'stamp' || github.event_name != 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
@@ -64,12 +66,16 @@ jobs:
           pathlib.Path("ots-artifacts/ORIGINAL-MANIFEST-SHA256.txt").write_text(digest + "  ERX-UTXO-01.json\n")
           print("Original manifest SHA256:", digest)
           PY
+          cp ots-artifacts/ERX-UTXO-01.json ots-artifacts/ERX-UTXO-01-direct-api.json
+          erx-ots stamp-api ots-artifacts/ERX-UTXO-01-direct-api.json --min-success 1 --timeout 20
+          test -s ots-artifacts/ERX-UTXO-01-direct-api.json.ots
+          ots info ots-artifacts/ERX-UTXO-01-direct-api.json.ots | tee ots-artifacts/OTS-INFO-DIRECT-API.txt
           ots stamp ots-artifacts/ERX-UTXO-01.json
           test -s ots-artifacts/ERX-UTXO-01.json.ots
-          ots info ots-artifacts/ERX-UTXO-01.json.ots | tee ots-artifacts/OTS-INFO-AT-STAMP.txt
-          sha256sum ots-artifacts/ERX-UTXO-01.json ots-artifacts/ERX-UTXO-01.json.ots | tee ots-artifacts/ARTIFACT-SHA256SUMS.txt
+          ots info ots-artifacts/ERX-UTXO-01.json.ots | tee ots-artifacts/OTS-INFO-CLI.txt
+          sha256sum ots-artifacts/ERX-UTXO-01.json ots-artifacts/ERX-UTXO-01.json.ots ots-artifacts/ERX-UTXO-01-direct-api.json ots-artifacts/ERX-UTXO-01-direct-api.json.ots | tee ots-artifacts/ARTIFACT-SHA256SUMS.txt
       - name: Upload immutable original JSON and initial OTS proof
-        if: inputs.mode == 'stamp' || github.event_name == 'pull_request'
+        if: inputs.mode == 'stamp' || github.event_name != 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: erx-utxo01-ots-pair-${{ github.run_id }}
@@ -88,7 +94,7 @@ jobs:
       - name: Require independent Bitcoin Core RPC for block-header verification
         if: inputs.mode == 'verify'
         env:
-          ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL || vars.ERX_BITCOIN_RPC_URL || 'https://bitcoin-rpc.publicnode.com' }}
+          ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL || vars.ERX_BITCOIN_RPC_URL }}
         run: |
           if [ -z "${ERX_BITCOIN_RPC_URL:-}" ]; then
             echo "::error::Set repository variable ERX_BITCOIN_RPC_URL or use the documented public test endpoint."
@@ -98,7 +104,7 @@ jobs:
         if: inputs.mode == 'verify'
         shell: bash
         env:
-          ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL }}
+          ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL || vars.ERX_BITCOIN_RPC_URL }}
         run: |
           set -euo pipefail
           JSON="verify-artifacts/ERX-UTXO-01.json"
@@ -108,8 +114,14 @@ jobs:
           python -m json.tool "$JSON" >/dev/null
           cp "$OTS" "$OTS.initial"
           sha256sum "$JSON" "$OTS.initial" | tee verify-artifacts/INITIAL-SHA256SUMS.txt
+          DIRECT_OTS="verify-artifacts/ERX-UTXO-01-direct-api.json.ots"
+          test -s "verify-artifacts/ERX-UTXO-01-direct-api.json"
+          test -s "$DIRECT_OTS"
+          cp "$DIRECT_OTS" "$DIRECT_OTS.initial"
           ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" -w upgrade "$OTS"
+          ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" -w upgrade "$DIRECT_OTS"
           test -s "$OTS"
+          test -s "$DIRECT_OTS" 
           sha256sum "$OTS" | tee verify-artifacts/UPGRADED-OTS-SHA256SUM.txt
       - name: Verify original bytes and Bitcoin block header using configured Bitcoin Core
         if: inputs.mode == 'verify'
@@ -121,7 +133,9 @@ jobs:
           JSON="verify-artifacts/ERX-UTXO-01.json"
           OTS="verify-artifacts/ERX-UTXO-01.json.ots"
           ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" verify -f "$JSON" "$OTS" 2>&1 | tee verify-output.txt
+          ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" verify -f verify-artifacts/ERX-UTXO-01-direct-api.json verify-artifacts/ERX-UTXO-01-direct-api.json.ots 2>&1 | tee direct-api-verify-output.txt
           grep -Eq 'Success! Bitcoin block [0-9]+' verify-output.txt
+          grep -Eq 'Success! Bitcoin block [0-9]+' direct-api-verify-output.txt
           python - <<'PY'
           import json, hashlib, datetime, pathlib, re
           root = pathlib.Path("verify-artifacts")
@@ -155,10 +169,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp verify-artifacts/ERX-UTXO-01.json tampered.json
+          cp verify-artifacts/ERX-UTXO-01-direct-api.json tampered.json
           printf ' ' >> tampered.json
           set +e
-          ots verify -f tampered.json verify-artifacts/ERX-UTXO-01.json.ots > tamper-output.txt 2>&1
+          ots verify -f tampered.json verify-artifacts/ERX-UTXO-01-direct-api.json.ots > tamper-output.txt 2>&1
           RC=$?
           set -e
           if [ "$RC" -eq 0 ]; then
@@ -176,8 +190,12 @@ jobs:
             verify-artifacts/ERX-UTXO-01.json
             verify-artifacts/ERX-UTXO-01.json.ots
             verify-artifacts/ERX-UTXO-01.json.ots.initial
+            verify-artifacts/ERX-UTXO-01-direct-api.json
+            verify-artifacts/ERX-UTXO-01-direct-api.json.ots
+            verify-artifacts/ERX-UTXO-01-direct-api.json.ots.initial
             verify-artifacts/ERX-UTXO-01-verification.json
             verify-output.txt
+            direct-api-verify-output.txt
             tampered.json
             tamper-output.txt
           if-no-files-found: error

@@ -1,12 +1,15 @@
-name: WP-0.8 ERX UTXO conformance tests
+name: WP-0.8 ERX UTXO conformance and security evidence checks
 on:
   push:
-    branches: ['wp-0.8-*']
+    branches: ['wp-0.8-*', 'phase-1/security-001-*']
   pull_request:
     branches: [main]
     paths:
       - 'erx_utxo/**'
       - 'tests/**'
+      - 'security/**'
+      - 'docs/security/**'
+      - 'scripts/verify_security_evidence.py'
       - '.github/workflows/wp-0.8-conformance.yml'
 jobs:
   unit-tests:
@@ -16,5 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run UTXO conformance tests
+      - name: Run UTXO conformance and security register tests
         run: python -m unittest discover -s tests -v
+      - name: Verify security evidence SHA-256 manifests
+        run: python scripts/verify_security_evidence.py

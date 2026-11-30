@@ -18,15 +18,14 @@ The project explores how UTXO-style state management can be applied beyond monet
 | Core model | Three call-lifecycle UTXO stages and three phase-evidence OTS commitments |
 | Reference implementation | Python + SQLite, single-authority prototype |
 | Test framework | Python standard-library unittest |
-| CI | GitHub Actions — WP-0.8 conformance workflow |
-| Current documentary phase | Phase 0 — OPEN |
+| CI | GitHub Actions — UTXO conformance and security evidence checks |
+| Documentary phase | Phase 0 closeout/Phase 1 initiation status remains governed by project records |
 
 ## 1. Purpose
 
 ERX structures a 911 communication as a sequence of uniquely identified events and state transitions. Each call has its own lifecycle, ordered event history, phase manifests and evidence commitments.
 
-The design separates four responsibilities:
-
+The design separates:
 - **UTXO state transitions:** authorize operational progression and prevent reuse of consumed states.
 - **Institutional and operator authorization:** establish whether an endpoint, destination or operator is genuinely authorized. This must ultimately be provided by the institution's trusted identity and credential systems.
 - **Call event records and JSON manifests:** preserve the ordered account of what actually happened during the communication.
@@ -56,7 +55,7 @@ A call uses three defined UTXO stage types and three corresponding OTS phase com
 
 ### Simplified flow
 
-~~~text
+```text
 Incoming 911 request
         |
         v
@@ -81,13 +80,11 @@ Operator completes initial protocol?
                     Communication is closed
 
 Operator availability: separate state lifecycle
-~~~
+```
 
 The call's communication closure is distinct from the closure of the emergency incident or any continuing institutional response.
 
 ## 3. Single-spend and integrity principles
-
-The reference design is built around the following invariants:
 
 - **Single consumption:** a valid UTXO input cannot be consumed more than once.
 - **Atomic transition:** consumption and creation of the successor state are committed together in the authoritative store.
@@ -102,8 +99,7 @@ A timestamp commitment does not, by itself, authenticate a 911 center or operato
 
 ## 4. Reference implementation
 
-The repository contains a Python reference prototype in the erx_utxo/ directory:
-
+The repository contains a Python reference prototype in `erx_utxo/`:
 - **ERXUTXOEngine** — single-authority SQLite state-transition engine.
 - **TransitionError** — rejection for invalid, unauthorized, out-of-order or already-consumed operations.
 - SQLite transactions — local atomicity for prototype transitions.
@@ -116,58 +112,63 @@ The prototype uses authorization booleans as test inputs. These booleans are pla
 
 ### Run the tests
 
-Requirements: Python 3.12 or a compatible Python 3 release supporting the code in this repository. The prototype uses Python's standard library; no third-party package installation is required for the current unit tests.
+Requirements: Python 3.12 or compatible.
 
-From the repository root:
-
-~~~bash
+```bash
 python --version
 python -m unittest discover -s tests -v
-~~~
+python scripts/verify_security_evidence.py
+```
 
-The WP-0.8 acceptance record reports a regression suite of **25 test methods** and a successful GitHub Actions conformance run:
-
+The recorded WP-0.8 acceptance baseline reports 25 test methods and a successful GitHub Actions conformance run:
 - [WP-0.8 conformance workflow](.github/workflows/wp-0.8-conformance.yml)
 - [Recorded CI run #16](https://github.com/byLAEV/ERX-911-System-byLAEV/actions/runs/46246884193)
 - [WP-0.8 formal acceptance record](docs/acceptance/WP-0.8-FORMAL-ACCEPTANCE-RECORD-001.md)
 
-The recorded tests cover the normal call lifecycle, early disconnects, single-spend and replay rejection, idempotency, concurrent spend attempts, persistence, event-log closure behavior, pending OTS behavior and the separate availability lifecycle. Passing prototype tests demonstrate the tested behavior in this reference environment; they do not establish production readiness or institutional interoperability.
+Passing prototype tests demonstrate only the tested behavior in this reference environment; they do not establish production readiness or institutional interoperability.
 
-## 5. Repository guide
+## 5. Security evaluation and historical attack evidence
+
+ERX uses a dedicated security evidence framework:
+- [ERX-SECURITY-001 policy](docs/security/ERX-SECURITY-001-POLICY.md)
+- [Security implementation plan](docs/security/ERX-SECURITY-001-IMPLEMENTATION-PLAN.md)
+- [Attack and test register](security/ATTACK-REGISTER.md)
+- [Attack case template](security/ATTACK-CASE-TEMPLATE.md)
+- [Evidence storage rules](security/evidence/README.md)
+- [SHA-256 evidence verifier](scripts/verify_security_evidence.py)
+
+The register distinguishes reproduced vulnerabilities, failed attacks and inconclusive tests. Original evidence is preserved; fixes create linked records and permanent regression coverage. CI checks the evidence manifests and security register tests.
+
+**Baseline declaration:** the initial register contains no reproduced vulnerabilities and no completed adversarial campaign results. Existing unit tests are not retroactively represented as successful attacks or independent security audits. A fix is not considered verified until the original reproduction is rerun against the corrected revision and the relevant regression checks pass.
+
+The planned campaigns cover UTXO single-spend/concurrency/replay, OTS commitment and proof integrity, isolated telecom workflow simulation, and scripted human-trust testing. All testing must use synthetic data and non-production infrastructure.
+
+## 6. Repository guide
 
 | Path | Contents |
 |---|---|
 | erx_utxo/ | UTXO reference implementation |
 | tests/ | Automated regression and conformance tests |
+| scripts/ | Security evidence verification utilities |
+| security/ | Attack register, case templates and evidence rules |
+| docs/security/ | Security policy and implementation plan |
 | .github/workflows/ | GitHub Actions workflow definitions |
 | docs/ | Foundational ERX documents, specifications and source materials |
-| docs/decisions/ | Architecture Decision Records (ADRs) and controlling clarifications |
+| docs/decisions/ | Architecture Decision Records and controlling clarifications |
 | docs/acceptance/ | Formal work-package acceptance records |
 | docs/phase-0/ | Phase 0 governance, requirements, traceability and work-package evidence |
 | docs/foundational/ | Foundational source register and cross-reference material |
 | docs/reports/ | Compliance and readiness reports |
 | registers/ | Controlled registers and traceability data |
-| WORKPLAN-PHASE-0.md | Phase 0 work plan and current work-package status |
+| WORKPLAN-PHASE-0.md | Phase 0 work plan and work-package status |
 
 For interpretation conflicts, use the repository's document-governance and subject-matter authority records, adopted decisions and their explicit scope boundaries. Do not treat an early conceptual document as silently overriding a later, formally adopted clarification.
 
-## 6. Current project status
+## 7. Project status and limits
 
-The recorded status as of **29 November 2026** is:
+The repository's current documentary phase and work-package statuses are governed by the controlling records, not by this README. A commit or file publication does not constitute formal approval or acceptance.
 
-- **WP-0.3 through WP-0.8:** recorded as completed/accepted within their respective documented boundaries.
-- **WP-0.8:** accepted on a scope-limited basis, including the SQLite reference prototype and its regression tests.
-- **WP-0.9:** in progress; risk and dependency semantics, institutional appointments and formal acceptance remain open.
-- **WP-0.10:** in progress; governance approval and independent/institutional role appointments remain open.
-- **WP-0.11:** in progress; change-control approval and historical reconciliation remain open.
-- **WP-0.12:** in progress; Phase 0 verification and formal closure have not been completed.
-
-**Phase 0 remains OPEN.** See the [preliminary compliance report](docs/reports/ERX-PHASE-0-COMPLIANCE-REPORT-001.md) and [work plan](WORKPLAN-PHASE-0.md) for the controlling status and outstanding conditions.
-
-## 7. Explicit scope limits — not yet claimed
-
-The current repository and WP-0.8 acceptance do not claim:
-
+The current repository does not claim:
 - Production cryptographic signatures, key management or institutional credential verification.
 - A finalized production JSON Schema, canonical-byte profile or signature envelope.
 - Live OpenTimestamps submission, proof retrieval or independent proof verification.
@@ -181,11 +182,9 @@ ERX must never become a dependency whose failure prevents the official emergency
 
 ## 8. Security, privacy and responsible evaluation
 
-The design treats caller identity, precise location, medical details, audio and transcripts as institutionally controlled information. Public timestamp commitments should contain cryptographic commitments, not raw sensitive records. Actual retention, access control, lawful processing, credential validation, incident response and deployment safeguards require institutional design and approval.
+Caller identity, precise location, medical details, audio and transcripts are institutionally controlled information. Public timestamp commitments should contain cryptographic commitments, not raw sensitive records. Actual retention, access control, lawful processing, credential validation, incident response and deployment safeguards require institutional design and approval.
 
-Do not use this prototype to route, receive, prioritize, reject or manage real emergency calls. Evaluation should be limited to isolated test data and non-production environments.
-
-If you identify a security issue, avoid publishing sensitive exploit details in a public issue. Use an appropriate private disclosure channel with the repository maintainer.
+Do not use this prototype to route, receive, prioritize, reject or manage real emergency calls. Evaluation must be limited to isolated test data and non-production environments. Do not commit personal data, secrets, credentials, private keys or live operational details.
 
 ## 9. Project authorship
 
@@ -195,4 +194,4 @@ ERX is part of the broader research direction **911 — Sistema de Doble Gasto**
 
 ---
 
-*This README describes the repository's documented design and current reference implementation. It does not expand the authority, acceptance scope or operational status of any project document.*
+*This README describes the documented design and reference implementation. It does not expand the authority, acceptance scope or operational status of any project document.*

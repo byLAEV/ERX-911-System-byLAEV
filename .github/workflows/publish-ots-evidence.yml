@@ -84,7 +84,7 @@ jobs:
               "archive_branch": "security/erx-ots-real-integration-001",
           }
           pathlib.Path(os.environ["TARGET"] + "/PROVENANCE.json").write_text(
-              json.dumps(provenance, indent=2, sort_keys=True) + "\\n",
+              json.dumps(provenance, indent=2, sort_keys=True) + chr(10),
               encoding="utf-8",
           )
           PY

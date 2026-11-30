@@ -14,6 +14,8 @@ from typing import Mapping
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
+from .jti_registry import ReplayDetected
+
 
 def canonical_claims(claims: dict) -> bytes:
     return json.dumps(claims, sort_keys=True, separators=(",", ":"),
@@ -22,9 +24,10 @@ def canonical_claims(claims: dict) -> bytes:
 
 @dataclass(frozen=True)
 class Ed25519AuthorizationVerifier:
-    """Verify signed institutional grants against configured issuer trust roots."""
+    """Verify grants and optionally consume each issuer/JTI exactly once."""
     trust_roots: Mapping[str, bytes]
     clock_skew_seconds: int = 30
+    replay_registry: object | None = None
 
     def verify(self, token: dict, *, action: str, subject: str, resource: str) -> bool:
         if not isinstance(token, dict):
@@ -34,6 +37,8 @@ class Ed25519AuthorizationVerifier:
             claims = token["claims"]
             signature = base64.b64decode(token["signature"], validate=True)
             public_bytes = self.trust_roots[issuer]
+            if not isinstance(issuer, str) or not isinstance(claims, dict):
+                return False
             if set(claims) != {"issuer", "subject", "action", "resource",
                                "issued_at", "expires_at", "jti"}:
                 return False
@@ -53,6 +58,10 @@ class Ed25519AuthorizationVerifier:
             Ed25519PublicKey.from_public_bytes(public_bytes).verify(
                 signature, canonical_claims(claims)
             )
+            if self.replay_registry is not None:
+                self.replay_registry.consume(issuer, claims["jti"], claims)
             return True
+        except ReplayDetected:
+            return False
         except (KeyError, TypeError, ValueError, InvalidSignature):
             return False

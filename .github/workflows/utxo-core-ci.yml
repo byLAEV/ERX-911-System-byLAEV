@@ -1,0 +1,40 @@
+name: ERX UTXO core CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "erx_utxo/**"
+      - "tests/**"
+      - ".github/workflows/utxo-core-ci.yml"
+  pull_request:
+    paths:
+      - "erx_utxo/**"
+      - "tests/**"
+      - ".github/workflows/utxo-core-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erx-utxo-core-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  unit-and-adversarial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run UTXO core tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v

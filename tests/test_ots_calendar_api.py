@@ -83,6 +83,44 @@ class DirectCalendarAPITests(unittest.TestCase):
                 calendars=("http://calendar.example",),
             )
 
+    def test_invalid_calendar_response_does_not_create_proof(self):
+        class InvalidCalendar:
+            def __init__(self, url, user_agent):
+                pass
+
+            def submit(self, commitment, timeout):
+                return b"not-an-OTS-timestamp"
+
+        proof = Path(self.tmp.name) / "invalid-response.ots"
+        with self.assertRaises(OTSCalendarSubmissionError):
+            stamp_manifest_via_calendars(
+                self.manifest,
+                calendars=("https://calendar-a.example",),
+                proof_path=proof,
+                calendar_factory=InvalidCalendar,
+            )
+        self.assertFalse(proof.exists())
+
+    def test_one_calendar_failure_does_not_discard_successful_response(self):
+        class MixedCalendar:
+            def __init__(self, url, user_agent):
+                self.url = url
+
+            def submit(self, commitment, timeout):
+                if self.url.endswith("unavailable.example"):
+                    raise OSError("calendar unavailable")
+                return Timestamp(commitment)
+
+        result = stamp_manifest_via_calendars(
+            self.manifest,
+            calendars=("https://available.example", "https://unavailable.example"),
+            min_success=1,
+            calendar_factory=MixedCalendar,
+        )
+        self.assertEqual(("https://available.example",), result.successful_calendars)
+        self.assertEqual(("https://unavailable.example",), result.failed_calendars)
+        self.assertTrue(result.proof_path.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

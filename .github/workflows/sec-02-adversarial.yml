@@ -3,7 +3,7 @@ on:
   push:
     branches: ['sec-02/**']
   pull_request:
-    branches: [main]
+    branches: ['phase-1/security-001-attack-register']
     paths:
       - 'erx_utxo/**'
       - 'tests/sec02_adversarial.py'

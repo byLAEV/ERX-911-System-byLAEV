@@ -103,9 +103,12 @@ def main(argv: list[str] | None = None) -> int:
         )
         print("Fetched calendar responses:", result.fetched_responses)
         print("New attestations:", result.added_attestations)
-        print("Pending attestations remaining:", result.remaining_pending)
+        print("Pending calendar attestations remaining:", result.remaining_pending)
+        print("Bitcoin block-header attestations:", result.bitcoin_attestations)
         print("Failed or untrusted calendars:", ", ".join(result.failed_calendars) or "none")
-        if result.upgraded_proof_path is None:
+        if result.upgraded_proof_path is None and result.bitcoin_attestations:
+            print("STATUS: BITCOIN-ATTESTED — no new upgrade required; original proof preserved")
+        elif result.upgraded_proof_path is None:
             print("STATUS: PENDING — no new attestation; original proof preserved")
         else:
             print("Upgraded proof:", result.upgraded_proof_path)

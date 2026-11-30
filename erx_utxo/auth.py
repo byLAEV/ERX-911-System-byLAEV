@@ -29,7 +29,7 @@ class Ed25519AuthorizationVerifier:
     clock_skew_seconds: int = 30
     replay_registry: object | None = None
 
-    def verify(self, token: dict, *, action: str, subject: str, resource: str) -> bool:
+    def verify(self, token: dict, *, action: str, subject: str, resource: str, idempotency_key: str | None = None) -> bool:
         if not isinstance(token, dict):
             return False
         try:
@@ -59,7 +59,7 @@ class Ed25519AuthorizationVerifier:
                 signature, canonical_claims(claims)
             )
             if self.replay_registry is not None:
-                self.replay_registry.consume(issuer, claims["jti"], claims)
+                self.replay_registry.consume(issuer, claims["jti"], claims, idempotency_key=idempotency_key)
             return True
         except ReplayDetected:
             return False

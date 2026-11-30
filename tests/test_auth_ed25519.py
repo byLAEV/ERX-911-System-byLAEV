@@ -15,7 +15,7 @@ class Ed25519AuthorizationTests(unittest.TestCase):
             encoding=serialization.Encoding.Raw,
             format=serialization.PublicFormat.Raw,
         )
-        self.verifier = Ed25519AuthorizationVerifier({"institution-A": public})
+        self.verifier = Ed25519AuthorizationVerifier({"institution-A": public}, allow_unsafe_no_replay_registry=True)
 
     def token(self, **overrides):
         now = int(time.time())

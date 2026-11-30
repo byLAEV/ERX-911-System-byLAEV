@@ -42,7 +42,7 @@ class Ed25519AuthorizationVerifier:
                 return False
             if claims["action"] != action or claims["resource"] != resource:
                 return False
-            if not isinstance(claims["issued_at"], int) or not isinstance(claims["expires_at"], int):
+            if type(claims["issued_at"]) is not int or type(claims["expires_at"]) is not int:
                 return False
             if claims["issued_at"] > now + self.clock_skew_seconds:
                 return False

@@ -40,13 +40,14 @@ def _load_ots_api():
         from opentimestamps.calendar import RemoteCalendar
         from opentimestamps.core.op import OpAppend, OpSHA256
         from opentimestamps.core.serialize import StreamSerializationContext
+        from opentimestamps.core.timestamp import Timestamp
         from opentimestamps.timestamp import DetachedTimestampFile
     except ImportError as exc:  # pragma: no cover - exercised without optional extra
         raise RuntimeError(
             "Direct OTS API requires the optional 'ots' dependencies; "
             "install the project with pip install -e '.[ots]'."
         ) from exc
-    return RemoteCalendar, OpAppend, OpSHA256, StreamSerializationContext, DetachedTimestampFile
+    return RemoteCalendar, OpAppend, OpSHA256, StreamSerializationContext, DetachedTimestampFile, Timestamp
 
 
 def stamp_manifest_via_calendars(
@@ -80,6 +81,7 @@ def stamp_manifest_via_calendars(
         OpSHA256,
         StreamSerializationContext,
         DetachedTimestampFile,
+        Timestamp,
     ) = _load_ots_api()
     factory = calendar_factory or RemoteCalendar
     proof_path = Path(proof_path) if proof_path else Path(str(manifest) + ".ots")
@@ -99,30 +101,33 @@ def stamp_manifest_via_calendars(
 
     successful: list[str] = []
     failed: list[str] = []
-    with ThreadPoolExecutor(max_workers=len(urls)) as pool:
-        futures = {
-            pool.submit(
-                factory(url, user_agent="ERX-911-System-byLAEV/0.1").submit,
-                commitment,
-                timeout=timeout,
-            ): url
-            for url in urls
-        }
-        try:
-            for future in as_completed(futures, timeout=timeout):
-                url = futures[future]
-                try:
-                    calendar_timestamp = future.result()
-                    commitment_branch.merge(calendar_timestamp)
-                    successful.append(url)
-                except Exception:
-                    failed.append(url)
-        except TimeoutError:
-            pass
+
+    def submit_one(url):
+        calendar = factory(url, user_agent="ERX-911-System-byLAEV/0.1")
+        return calendar.submit(commitment, timeout=timeout)
+
+    pool = ThreadPoolExecutor(max_workers=len(urls))
+    futures = {pool.submit(submit_one, url): url for url in urls}
+    try:
+        for future in as_completed(futures, timeout=timeout):
+            url = futures[future]
+            try:
+                calendar_timestamp = future.result()
+                if not isinstance(calendar_timestamp, Timestamp):
+                    raise TypeError("Calendar returned an invalid OTS timestamp object")
+                commitment_branch.merge(calendar_timestamp)
+                successful.append(url)
+            except Exception:
+                failed.append(url)
+    except TimeoutError:
+        pass
+    finally:
         for future, url in futures.items():
             if not future.done():
                 future.cancel()
                 failed.append(url)
+        # A slow calendar must not hold the caller indefinitely.
+        pool.shutdown(wait=False, cancel_futures=True)
 
     if len(successful) < min_success:
         raise OTSCalendarSubmissionError(

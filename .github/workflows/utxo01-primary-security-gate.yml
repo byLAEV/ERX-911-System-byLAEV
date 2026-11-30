@@ -4,7 +4,7 @@ on:
   push:
     branches: ["security/utxo01-primary-security-gate-002"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "security/erx-official-candidate-hardening-001"]
   workflow_dispatch:
 
 permissions:

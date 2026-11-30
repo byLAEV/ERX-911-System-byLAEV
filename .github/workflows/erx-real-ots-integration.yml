@@ -113,11 +113,11 @@ jobs:
           test -s "$OTS"
           python -m json.tool "$JSON" >/dev/null
           cp "$OTS" "$OTS.initial"
-          sha256sum "$JSON" "$OTS.initial" verify-artifacts/ERX-UTXO-01-direct-api.json "$DIRECT_OTS.initial" | tee verify-artifacts/INITIAL-SHA256SUMS.txt
           DIRECT_OTS="verify-artifacts/ERX-UTXO-01-direct-api.json.ots"
           test -s "verify-artifacts/ERX-UTXO-01-direct-api.json"
           test -s "$DIRECT_OTS"
           cp "$DIRECT_OTS" "$DIRECT_OTS.initial"
+          sha256sum "$JSON" "$OTS.initial" verify-artifacts/ERX-UTXO-01-direct-api.json "$DIRECT_OTS.initial" | tee verify-artifacts/INITIAL-SHA256SUMS.txt
           ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" -w upgrade "$OTS"
           ots --bitcoin-node "$ERX_BITCOIN_RPC_URL" -w upgrade "$DIRECT_OTS"
           test -s "$OTS"

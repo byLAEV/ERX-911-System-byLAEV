@@ -57,7 +57,7 @@ class DirectCalendarAPITests(unittest.TestCase):
             result.manifest_sha256,
         )
         from opentimestamps.core.serialize import StreamDeserializationContext
-        from opentimestamps.timestamp import DetachedTimestampFile
+        from opentimestamps.core.timestamp import DetachedTimestampFile
         with result.proof_path.open("rb") as proof_file:
             restored = DetachedTimestampFile.deserialize(
                 StreamDeserializationContext(proof_file)
@@ -202,7 +202,7 @@ class DirectCalendarAPITests(unittest.TestCase):
         self.assertEqual(original_bytes, stamped.proof_path.read_bytes())
 
         from opentimestamps.core.serialize import StreamDeserializationContext
-        from opentimestamps.timestamp import DetachedTimestampFile
+        from opentimestamps.core.timestamp import DetachedTimestampFile
         with upgraded.upgraded_proof_path.open("rb") as proof_file:
             restored = DetachedTimestampFile.deserialize(
                 StreamDeserializationContext(proof_file)

@@ -60,7 +60,7 @@ class UTXOTests(unittest.TestCase):
         )
         self.e.append_call_event(
             call_id="call-1", event_id="location-1",
-            event_type="LOCATION_CONFIRMED",
+            event_type="LOCATION_UPDATE",
             payload={"location_ref": "protected-location-1"},
         )
         three = self.e.close_call(

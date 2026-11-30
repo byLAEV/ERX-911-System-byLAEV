@@ -1,0 +1,40 @@
+name: ERX UTXO full regression
+on:
+  push:
+    branches: ['sec-02/**']
+  pull_request:
+    branches: ['phase-1/security-001-attack-register']
+    paths:
+      - 'erx_utxo/**'
+      - 'tests/**'
+      - '.github/workflows/erx-utxo-regression.yml'
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute complete available UTXO test suite
+        shell: bash
+        run: |
+          set -o pipefail
+          python --version | tee ERX-UTXO-environment.txt
+          python -m unittest discover -s tests -v 2>&1 | tee ERX-UTXO-regression.txt
+          sha256sum ERX-UTXO-regression.txt > ERX-UTXO-regression.sha256
+          printf 'commit=%s\n' "$GITHUB_SHA" >> ERX-UTXO-environment.txt
+          printf 'run_id=%s\n' "$GITHUB_RUN_ID" >> ERX-UTXO-environment.txt
+          printf 'runner=%s\n' "$RUNNER_OS" >> ERX-UTXO-environment.txt
+      - name: Preserve regression evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erx-utxo-regression-${{ github.run_id }}
+          path: |
+            ERX-UTXO-environment.txt
+            ERX-UTXO-regression.txt
+            ERX-UTXO-regression.sha256
+          if-no-files-found: warn
+          retention-days: 90

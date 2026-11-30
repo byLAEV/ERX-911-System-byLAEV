@@ -21,7 +21,7 @@ class EventProvenanceHardeningTests(unittest.TestCase):
             format=serialization.PublicFormat.Raw,
         )
         self.engine = ERXUTXOEngine(
-            authorization_verifier=Ed25519AuthorizationVerifier({"institution-A": public})
+            authorization_verifier=Ed25519AuthorizationVerifier({"institution-A": public}, allow_unsafe_no_replay_registry=True)
         )
         now = int(time.time())
         claims = {

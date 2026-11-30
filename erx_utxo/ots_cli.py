@@ -1,17 +1,17 @@
-"""Optional OpenTimestamps command-line bridge for ERX phase manifests.
+"""Optional OpenTimestamps bridge with exact-file verification.
 
-This module never puts OTS on the emergency call path. It exports an exact
-canonical manifest to disk and delegates stamping/verification to the
-official 'ots' executable installed by opentimestamps-client.
+The emergency call path never waits for OTS. Verification must bind the proof
+to the exact manifest file; verifying a detached .ots without its target is
+not accepted by this wrapper.
 """
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import subprocess
-import sys
 from pathlib import Path
+
+COMMAND_TIMEOUT_SECONDS = 120
 
 
 def _ots_binary() -> str:
@@ -24,18 +24,31 @@ def _ots_binary() -> str:
     return binary
 
 
+def _run(command: list[str]) -> int:
+    try:
+        result = subprocess.run(
+            command, check=False, timeout=COMMAND_TIMEOUT_SECONDS,
+            stdin=subprocess.DEVNULL,
+        )
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"OpenTimestamps command timed out after {COMMAND_TIMEOUT_SECONDS}s")
+    return result.returncode
+
+
 def stamp(manifest: Path) -> int:
-    if not manifest.is_file():
-        raise SystemExit(f"Manifest does not exist: {manifest}")
-    result = subprocess.run([_ots_binary(), "stamp", str(manifest)], check=False)
-    return result.returncode
+    if not manifest.is_file() or manifest.is_symlink():
+        raise SystemExit("Manifest must be an existing regular, non-symlink file")
+    return _run([_ots_binary(), "stamp", str(manifest.resolve())])
 
 
-def verify(proof: Path) -> int:
-    if not proof.is_file():
-        raise SystemExit(f"Proof file does not exist: {proof}")
-    result = subprocess.run([_ots_binary(), "verify", str(proof)], check=False)
-    return result.returncode
+def verify(proof: Path, manifest: Path) -> int:
+    if not proof.is_file() or proof.is_symlink():
+        raise SystemExit("Proof must be an existing regular, non-symlink file")
+    if not manifest.is_file() or manifest.is_symlink():
+        raise SystemExit("Manifest must be an existing regular, non-symlink file")
+    return _run([
+        _ots_binary(), "verify", "-f", str(manifest.resolve()), str(proof.resolve())
+    ])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -43,10 +56,14 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     p_stamp = sub.add_parser("stamp", help="submit a manifest commitment to OTS")
     p_stamp.add_argument("manifest", type=Path)
-    p_verify = sub.add_parser("verify", help="verify an .ots proof independently")
+    p_verify = sub.add_parser("verify", help="verify an .ots proof against its exact manifest")
     p_verify.add_argument("proof", type=Path)
+    p_verify.add_argument("--manifest", required=True, type=Path,
+                          help="exact original file that was stamped")
     args = parser.parse_args(argv)
-    return stamp(args.manifest) if args.command == "stamp" else verify(args.proof)
+    if args.command == "stamp":
+        return stamp(args.manifest)
+    return verify(args.proof, args.manifest)
 
 
 if __name__ == "__main__":

@@ -23,6 +23,30 @@ PHASES = {
     3: "CONVERSATION_CLOSED",
 }
 
+# Institutional assertions must be authenticated independently of the event
+# hash chain. Unrecognized event types are observations, not trusted facts.
+TRUSTED_EVENT_TYPES = {
+    "OPERATOR_AUTHENTICATED",
+    "OPERATOR_INITIAL_PROTOCOL_COMPLETED",
+    "LOCATION_CONFIRMED",
+    "DISPATCH_AUTHORIZED",
+    "TRANSFER_ACCEPTED",
+    "INSTITUTIONAL_TRANSFER_ACCEPTED",
+    "INSTITUTIONAL_IDENTITY_VERIFIED",
+}
+
+# Only explicitly classified caller/device observations may be appended
+# without an institutional grant. Unknown event labels fail closed.
+OBSERVATION_EVENT_TYPES = {
+    "CALLER_DECLARATION",
+    "LOCATION",
+    "LOCATION_UPDATE",
+    "LOCATION_OBSERVATION",
+    "DIALOGUE_REFERENCE",
+    "CALLER_AUDIO_REFERENCE",
+    "CALLER_PROVIDED_DATA",
+}
+
 
 class TransitionError(Exception):
     """A transition failed authorization, ordering, replay or UTXO validation."""
@@ -513,8 +537,26 @@ class ERXUTXOEngine:
             return result
 
     def append_call_event(self, *, call_id: str, event_id: str,
-                          event_type: str, payload: dict):
-        """Append location/dialogue/dispatch references without minting UTXOs."""
+                          event_type: str, payload: dict,
+                          actor_id: str | None = None,
+                          event_authorization: dict | None = None):
+        """Append an observation or a signed institutional assertion.
+
+        Trusted event types require a scoped Ed25519 grant. The legacy unsafe
+        boolean test mode is deliberately not accepted for institutional claims.
+        """
+        if not isinstance(payload, dict):
+            raise TransitionError("event payload must be a JSON object")
+        if event_type in TRUSTED_EVENT_TYPES:
+            if not actor_id:
+                raise TransitionError("trusted event requires actor_id")
+            self._authorize(
+                event_authorization, False,
+                action=f"911:EVENT:{event_type}",
+                subject=actor_id, resource=call_id,
+            )
+        elif event_type not in OBSERVATION_EVENT_TYPES:
+            raise TransitionError("unknown event type; explicit classification or institutional grant required")
         with self._transaction():
             old = self.db.execute(
                 "SELECT call_id,event_type,payload,event_hash FROM call_events WHERE event_id=?",

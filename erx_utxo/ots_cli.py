@@ -70,6 +70,21 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "stamp":
         return stamp(args.manifest)
+    if args.command == "stamp-api":
+        from .ots_api import DEFAULT_CALENDARS, stamp_manifest_via_calendars
+        result = stamp_manifest_via_calendars(
+            args.manifest,
+            calendars=args.calendars or DEFAULT_CALENDARS,
+            min_success=args.min_success,
+            timeout=args.timeout,
+            proof_path=args.proof,
+        )
+        print("Direct OTS calendar submission complete")
+        print("Manifest SHA256:", result.manifest_sha256)
+        print("Proof:", result.proof_path)
+        print("Successful calendars:", ", ".join(result.successful_calendars))
+        print("Failed calendars:", ", ".join(result.failed_calendars) or "none")
+        return 0
     return verify(args.proof, args.manifest)
 
 

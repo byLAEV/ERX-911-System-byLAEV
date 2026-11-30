@@ -88,10 +88,10 @@ jobs:
       - name: Require independent Bitcoin Core RPC for block-header verification
         if: inputs.mode == 'verify'
         env:
-          ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL }}
+          ERX_BITCOIN_RPC_URL: ${{ secrets.ERX_BITCOIN_RPC_URL || vars.ERX_BITCOIN_RPC_URL || 'https://bitcoin-rpc.publicnode.com' }}
         run: |
           if [ -z "${ERX_BITCOIN_RPC_URL:-}" ]; then
-            echo "::error::Configure repository secret ERX_BITCOIN_RPC_URL before verify mode."
+            echo "::error::Set repository variable ERX_BITCOIN_RPC_URL or use the documented public test endpoint."
             exit 1
           fi
       - name: Upgrade proof until a Bitcoin attestation is available

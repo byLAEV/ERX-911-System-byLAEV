@@ -6,7 +6,7 @@ must enqueue this work after the authorization transaction has committed.
 """
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturesTimeoutError
 from dataclasses import dataclass
 import hashlib
 import os
@@ -68,8 +68,8 @@ def stamp_manifest_via_calendars(
     if not manifest.is_file() or manifest.is_symlink():
         raise ValueError("Manifest must be an existing regular, non-symlink file")
     urls = tuple(dict.fromkeys(calendars))
-    if not urls or any(not url.startswith("https://") for url in urls):
-        raise ValueError("At least one HTTPS calendar URL is required")
+    if not urls or len(urls) > 16 or any(not url.startswith("https://") for url in urls):
+        raise ValueError("Between 1 and 16 HTTPS calendar URLs are required")
     if not 1 <= min_success <= len(urls):
         raise ValueError("min_success must be between 1 and the number of calendars")
     if timeout <= 0:
@@ -119,7 +119,7 @@ def stamp_manifest_via_calendars(
                 successful.append(url)
             except Exception:
                 failed.append(url)
-    except TimeoutError:
+    except FuturesTimeoutError:
         pass
     finally:
         for future, url in futures.items():

@@ -56,6 +56,13 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     p_stamp = sub.add_parser("stamp", help="submit a manifest commitment to OTS")
     p_stamp.add_argument("manifest", type=Path)
+    p_api = sub.add_parser("stamp-api", help="submit directly through the official OTS calendar API")
+    p_api.add_argument("manifest", type=Path)
+    p_api.add_argument("--calendar", action="append", dest="calendars",
+                       help="HTTPS calendar URL; may be repeated")
+    p_api.add_argument("--min-success", type=int, default=1)
+    p_api.add_argument("--timeout", type=int, default=120)
+    p_api.add_argument("--proof", type=Path, help="output .ots path; never overwrites")
     p_verify = sub.add_parser("verify", help="verify an .ots proof against its exact manifest")
     p_verify.add_argument("proof", type=Path)
     p_verify.add_argument("--manifest", required=True, type=Path,

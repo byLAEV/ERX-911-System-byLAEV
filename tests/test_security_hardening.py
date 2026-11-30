@@ -58,6 +58,16 @@ class EventProvenanceHardeningTests(unittest.TestCase):
             )
         self.assertEqual(before, self.engine.call_events("call-A"))
 
+    def test_unknown_event_type_fails_closed(self):
+        before = self.engine.call_events("call-A")
+        with self.assertRaises(TransitionError):
+            self.engine.append_call_event(
+                call_id="call-A", event_id="unknown-event",
+                event_type="SOMEONE_CLAIMS_OPERATOR_AUTHENTICATED",
+                payload={"operator_id": "attacker"},
+            )
+        self.assertEqual(before, self.engine.call_events("call-A"))
+
     def test_wrong_actor_scope_or_event_type_signature_is_rejected(self):
         token = self.grant("other-operator", "911:EVENT:OPERATOR_AUTHENTICATED",
                            "call-A", "wrong-actor")

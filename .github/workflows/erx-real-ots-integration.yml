@@ -113,7 +113,7 @@ jobs:
           test -s "$OTS"
           python -m json.tool "$JSON" >/dev/null
           cp "$OTS" "$OTS.initial"
-          sha256sum "$JSON" "$OTS.initial" | tee verify-artifacts/INITIAL-SHA256SUMS.txt
+          sha256sum "$JSON" "$OTS.initial" verify-artifacts/ERX-UTXO-01-direct-api.json "$DIRECT_OTS.initial" | tee verify-artifacts/INITIAL-SHA256SUMS.txt
           DIRECT_OTS="verify-artifacts/ERX-UTXO-01-direct-api.json.ots"
           test -s "verify-artifacts/ERX-UTXO-01-direct-api.json"
           test -s "$DIRECT_OTS"
@@ -143,10 +143,15 @@ jobs:
           initial_proof = (root / "ERX-UTXO-01.json.ots.initial").read_bytes()
           upgraded_proof = (root / "ERX-UTXO-01.json.ots").read_bytes()
           output = pathlib.Path("verify-output.txt").read_bytes()
+          direct_original = (root / "ERX-UTXO-01-direct-api.json").read_bytes()
+          direct_initial = (root / "ERX-UTXO-01-direct-api.json.ots.initial").read_bytes()
+          direct_upgraded = (root / "ERX-UTXO-01-direct-api.json.ots").read_bytes()
+          direct_output = pathlib.Path("direct-api-verify-output.txt").read_bytes()
           manifest = json.loads(original)
           blocks = re.findall(rb"Success! Bitcoin block ([0-9]+)", output)
-          if not blocks:
-              raise SystemExit("Bitcoin block attestation missing")
+          direct_blocks = re.findall(rb"Success! Bitcoin block ([0-9]+)", direct_output)
+          if not blocks or not direct_blocks:
+              raise SystemExit("Bitcoin block attestation missing from CLI or direct API proof")
           report = {
               "schema": "ERX-UTXO-01-OTS-01-VERIFICATION-REPORT-002",
               "verification_status": "VERIFIED_BITCOIN_BLOCK_HEADER",
@@ -158,6 +163,11 @@ jobs:
               "upgraded_ots_sha256": hashlib.sha256(upgraded_proof).hexdigest(),
               "verification_output_sha256": hashlib.sha256(output).hexdigest(),
               "bitcoin_block_height": int(blocks[-1]),
+              "direct_api_json_sha256": hashlib.sha256(direct_original).hexdigest(),
+              "direct_api_initial_ots_sha256": hashlib.sha256(direct_initial).hexdigest(),
+              "direct_api_upgraded_ots_sha256": hashlib.sha256(direct_upgraded).hexdigest(),
+              "direct_api_verification_output_sha256": hashlib.sha256(direct_output).hexdigest(),
+              "direct_api_bitcoin_block_height": int(direct_blocks[-1]),
               "verification_command": "ots --bitcoin-node <configured Bitcoin Core RPC> verify -f JSON OTS",
               "note": "Generated after timestamping; this report is not itself covered by the original proof."
           }

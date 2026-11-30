@@ -25,14 +25,15 @@ The verify job uses this node to retrieve the block header at the attested heigh
 1. Open GitHub Actions → **ERX real OpenTimestamps integration** → Run workflow.
 2. Select `stamp`. The job installs the project's `.[ots]` extra, runs deterministic direct-API unit tests, writes two synthetic canonical JSON manifests, submits one through `erx-ots stamp-api` (official library + calendar HTTP API) and the other through `ots stamp` (official CLI), then uploads artifact `erx-utxo01-ots-pair-RUN_ID`.
 3. Record the stamp run ID and exact artifact name.
-4. Run the workflow again, select `verify`, and provide that run ID and artifact name. The workflow preserves both initial proofs as `.ots.initial`, runs `ots -w upgrade` with a bounded GitHub job timeout, and verifies both upgraded proofs using Bitcoin Core RPC.
+4. Run the workflow again, select `verify`, and provide that run ID and artifact name. The workflow first exercises the direct GET API with `erx-ots upgrade-api`, preserving the original proof and writing any upgraded proof to a separate path. It then uses `ots -w upgrade` as an independent compatibility path and verifies both proofs using Bitcoin Core RPC.
 5. The job must print `Success! Bitcoin block HEIGHT attests existence as of DATE`, generate `ERX-UTXO-01-verification.json`, and pass the negative control with `File does not match original`.
 6. Download and retain both artifacts. The verification artifact contains SHA-256 digests for the exact JSON, initial proof, upgraded proof and verification output.
 
 ## Pass criteria
 
 All are required:
-- direct API submission returned at least the configured number of valid calendar timestamps and created a non-empty detached proof;
+- direct API POST submission returned at least the configured number of valid calendar timestamps and created a non-empty detached proof;
+- direct API GET upgrade attempted retrieval for pending attestations using the official calendar allowlist, without mutating the source proof;
 - real `ots stamp` created a second non-empty detached proof;
 - exact original JSON and initial proof are preserved;
 - `ots -w upgrade` obtained a Bitcoin block-header attestation before timeout;
@@ -53,12 +54,13 @@ All are required:
 ## CLI contract
 
 The workflow exercises both supported paths:
-- Direct ERX API: `erx-ots stamp-api FILE --min-success 1 --timeout 20`
+- Direct ERX API submission: `erx-ots stamp-api FILE --min-success 1 --timeout 20`
+- Direct ERX API upgrade: `erx-ots upgrade-api FILE.ots --rounds 2 --timeout 10`
 - Official CLI interoperability: `ots stamp FILE`
 - Upgrade: `ots --bitcoin-node RPC_URL -w upgrade FILE.ots`
 - Verification: `ots --bitcoin-node RPC_URL verify -f FILE FILE.ots`
 
-The direct API adapter uses `RemoteCalendar.submit()` from the official Python library. It sends only the nonce-protected commitment (not the source JSON bytes), validates returned timestamp objects, merges valid calendar responses, and serializes the detached proof using the library format. The default calendar list follows the official client defaults. Calendar fanout is capped at 16, HTTPS is required, responses are bounded by timeout, and an existing proof is never overwritten. The API adapter is a worker-side operation and must be invoked only after the UTXO-01 authorization transaction commits.
+The direct API adapter uses `RemoteCalendar.submit()` and `RemoteCalendar.get_timestamp()` from the official Python library. Submission sends only the nonce-protected commitment (not the source JSON bytes), validates returned timestamp objects, merges valid calendar responses, and serializes the detached proof using the library format. Upgrade fetches only pending-attestation URIs accepted by the official calendar whitelist (or an explicit exact allowlist for controlled deployments); it never contacts arbitrary proof-supplied URLs and never mutates the source proof. The default calendar list follows the official client defaults. Calendar fanout is capped at 16, HTTPS is required, responses are bounded by timeout, manifests are size-bounded, and proof files are never overwritten. Both API operations are worker-side tasks and must be invoked only after the UTXO-01 authorization transaction commits.
 
 The `-f` option on `verify` identifies the original file; the positional argument is the detached timestamp file. Bitcoin block-header validation requires a Bitcoin RPC connection in the client.
 

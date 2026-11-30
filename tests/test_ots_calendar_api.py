@@ -13,6 +13,7 @@ except ImportError:
 from erx_utxo.ots_api import (
     OTSCalendarSubmissionError,
     stamp_manifest_via_calendars,
+    upgrade_proof_via_calendars,
 )
 
 
@@ -156,6 +157,90 @@ class DirectCalendarAPITests(unittest.TestCase):
                 self.manifest,
                 calendars=("https://calendar.example",),
             )
+
+    def test_direct_get_api_upgrades_pending_proof_without_mutating_source(self):
+        from opentimestamps.core.notary import (
+            BitcoinBlockHeaderAttestation,
+            PendingAttestation,
+        )
+
+        calendar_uri = "https://calendar-a.example"
+
+        class SubmitCalendar:
+            def __init__(self, url, user_agent):
+                self.url = url
+
+            def submit(self, commitment, timeout):
+                response = Timestamp(commitment)
+                response.attestations.add(PendingAttestation(self.url))
+                return response
+
+        stamped = stamp_manifest_via_calendars(
+            self.manifest,
+            calendars=(calendar_uri,),
+            calendar_factory=SubmitCalendar,
+        )
+        original_bytes = stamped.proof_path.read_bytes()
+
+        class UpgradeCalendar:
+            def __init__(self, url, user_agent):
+                self.url = url
+
+            def get_timestamp(self, commitment, timeout):
+                response = Timestamp(commitment)
+                response.attestations.add(BitcoinBlockHeaderAttestation(850000))
+                return response
+
+        upgraded = upgrade_proof_via_calendars(
+            stamped.proof_path,
+            allowed_calendars=(calendar_uri,),
+            calendar_factory=UpgradeCalendar,
+        )
+        self.assertEqual(1, upgraded.fetched_responses)
+        self.assertEqual(1, upgraded.bitcoin_attestations)
+        self.assertIsNotNone(upgraded.upgraded_proof_path)
+        self.assertEqual(original_bytes, stamped.proof_path.read_bytes())
+
+        from opentimestamps.core.serialize import StreamDeserializationContext
+        from opentimestamps.timestamp import DetachedTimestampFile
+        with upgraded.upgraded_proof_path.open("rb") as proof_file:
+            restored = DetachedTimestampFile.deserialize(
+                StreamDeserializationContext(proof_file)
+            )
+        self.assertTrue(any(
+            isinstance(attestation, BitcoinBlockHeaderAttestation)
+            for _, attestation in restored.timestamp.all_attestations()
+        ))
+
+    def test_direct_get_api_rejects_untrusted_pending_calendar_uri(self):
+        from opentimestamps.core.notary import PendingAttestation
+
+        class SubmitCalendar:
+            def __init__(self, url, user_agent):
+                self.url = url
+
+            def submit(self, commitment, timeout):
+                response = Timestamp(commitment)
+                response.attestations.add(PendingAttestation(self.url))
+                return response
+
+        stamped = stamp_manifest_via_calendars(
+            self.manifest,
+            calendars=("https://untrusted.example",),
+            calendar_factory=SubmitCalendar,
+        )
+
+        class MustNotBeCalled:
+            def __init__(self, url, user_agent):
+                raise AssertionError("untrusted URI must not be contacted")
+
+        result = upgrade_proof_via_calendars(
+            stamped.proof_path,
+            calendar_factory=MustNotBeCalled,
+        )
+        self.assertIsNone(result.upgraded_proof_path)
+        self.assertEqual(("https://untrusted.example",), result.failed_calendars)
+        self.assertEqual(0, result.fetched_responses)
 
 
 if __name__ == "__main__":

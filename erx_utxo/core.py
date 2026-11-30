@@ -116,11 +116,11 @@ class ERXUTXOEngine:
                 "ALTER TABLE ots_outbox ADD COLUMN manifest_json TEXT NOT NULL DEFAULT '{}'"
             )
 
-    def _authorize(self, token, legacy_test_flag: bool, *, action: str, subject: str, resource: str):
+    def _authorize(self, token, legacy_test_flag: bool, *, action: str, subject: str, resource: str, idempotency_key: str | None = None):
         """Fail closed in production; booleans work only in explicit test mode."""
         if self.authorization_verifier is not None:
             if self.authorization_verifier.verify(
-                token, action=action, subject=subject, resource=resource
+                token, action=action, subject=subject, resource=resource, idempotency_key=idempotency_key
             ):
                 return
             raise TransitionError("institutional cryptographic authorization invalid")
@@ -235,9 +235,9 @@ class ERXUTXOEngine:
         regional destination has authenticated and accepted the transfer.
         """
         self._authorize(locals().get("endpoint_authorization"), endpoint_authorized,
-                        action="911:INGRESS", subject=endpoint_id, resource=call_id)
+                        action="911:INGRESS", idempotency_key=f"911:INGRESS:{event_id}", subject=endpoint_id, resource=call_id)
         self._authorize(locals().get("destination_authorization"), destination_authorized,
-                        action="911:ROUTE", subject=destination_id, resource=call_id)
+                        action="911:ROUTE", idempotency_key=f"911:ROUTE:{event_id}", subject=destination_id, resource=call_id)
         body = payload or {}
         request = {
             "call_id": call_id, "endpoint_id": endpoint_id,
@@ -269,7 +269,7 @@ class ERXUTXOEngine:
                         destination_acceptance: dict | None = None, payload: dict | None = None):
         """Consume UTXO-01 only after the authorized regional destination accepts."""
         self._authorize(locals().get("destination_acceptance"), destination_acceptance_authorized,
-                        action="911:ACCEPT_TRANSFER", subject=call_id, resource=previous.get("txid", ""))
+                        action="911:ACCEPT_TRANSFER", idempotency_key=f"911:ACCEPT_TRANSFER:{event_id}", subject=call_id, resource=previous.get("txid", ""))
         request = {
             "call_id": call_id, "previous": previous,
             "payload": payload or {},
@@ -358,7 +358,7 @@ class ERXUTXOEngine:
                                     payload: dict | None = None):
         """Issue UTXO-02 only after transfer acceptance and initial protocol."""
         self._authorize(locals().get("operator_authorization"), actor_authorized,
-                        action="911:OPERATOR_PROTOCOL", subject=actor_id, resource=call_id)
+                        action="911:OPERATOR_PROTOCOL", idempotency_key=f"911:OPERATOR_PROTOCOL:{event_id}", subject=actor_id, resource=call_id)
         if not operator_name.strip() or not protocol_id.strip():
             raise TransitionError("operator name and approved protocol_id are required")
         if not greeting_completed or not intake_started:
@@ -419,7 +419,7 @@ class ERXUTXOEngine:
         OTS-02 still records NOT_REACHED when that protocol never occurred.
         """
         self._authorize(locals().get("closure_authorization"), actor_authorized,
-                        action="911:CLOSE", subject=actor_id, resource=call_id)
+                        action="911:CLOSE", idempotency_key=f"911:CLOSE:{event_id}", subject=actor_id, resource=call_id)
         if not closure_event.strip():
             raise TransitionError("a terminal communication event is required")
         request = {
@@ -554,6 +554,7 @@ class ERXUTXOEngine:
                 event_authorization, False,
                 action=f"911:EVENT:{event_type}",
                 subject=actor_id, resource=call_id,
+                idempotency_key=f"911:EVENT:{event_type}:{event_id}",
             )
         elif event_type not in OBSERVATION_EVENT_TYPES:
             raise TransitionError("unknown event type; explicit classification or institutional grant required")

@@ -338,6 +338,11 @@ class ERXUTXOEngine:
             old = self._existing_operation(event_id, request)
             if old is not None:
                 return old
+            if self.db.execute(
+                "SELECT 1 FROM call_events WHERE call_id=? AND event_type='CONVERSATION_CLOSED'",
+                (call_id,),
+            ).fetchone():
+                raise TransitionError("call is already terminally closed")
             incoming = self.db.execute(
                 "SELECT txid,output_index,spent_by FROM utxos WHERE call_id=? AND phase=1", (call_id,)
             ).fetchone()
@@ -385,6 +390,21 @@ class ERXUTXOEngine:
                 "actor_id": actor_id, "closure_event": closure_event, "phase_01": phase_one_state,
                 "phase_02": phase_two_state, **(payload or {}),
             })
+            if not accepted:
+                incoming_event = self.db.execute(
+                    "SELECT event_hash FROM call_events WHERE call_id=? AND event_type='INCOMING_911_REQUEST'",
+                    (call_id,),
+                ).fetchone()
+                self._queue_ots(call_id, 1, {
+                    "schema": "ERX-CALL-PHASE-MANIFEST-0.1",
+                    "call_id": call_id, "phase": 1,
+                    "state": "TRANSFER_FAILED_FINAL",
+                    "transfer_state": "FAILED",
+                    "incoming_utxo": {"txid": incoming["txid"], "vout": incoming["output_index"]},
+                    "incoming_event_hash": incoming_event["event_hash"] if incoming_event else None,
+                    "failure_event": ev,
+                    "reason_code": "COMMUNICATION_DISCONNECTED_BEFORE_TRANSFER_ACCEPTANCE",
+                })
             log_rows = self.db.execute(
                 "SELECT sequence,event_hash FROM call_events WHERE call_id=? ORDER BY sequence", (call_id,)
             ).fetchall()

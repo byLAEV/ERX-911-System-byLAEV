@@ -575,7 +575,15 @@ class ERXUTXOEngine:
             except (TypeError, ValueError, json.JSONDecodeError):
                 return {"valid": False, "checked": checked, "reason": "INVALID_EVENT_ENCODING"}
             if calculated != row["event_hash"]:
-                return {"valid": False, "checked": checked, "reason": "EVENT_HASH_MISMATCH"}
+                # Legacy v1 records did not include created_at in the hash.
+                legacy_body = {
+                    "call_id": row["call_id"], "sequence": row["sequence"],
+                    "event_id": row["event_id"], "event_type": row["event_type"],
+                    "payload": body["payload"], "previous_hash": row["previous_hash"],
+                }
+                if digest(legacy_body) != row["event_hash"]:
+                    return {"valid": False, "checked": checked, "reason": "EVENT_HASH_MISMATCH"}
+                calculated = row["event_hash"]
             previous = calculated
             checked += 1
         return {"valid": True, "checked": checked, "head": previous}
